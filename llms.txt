@@ -1,0 +1,13 @@
+# Local insertion of finite-time singularities for inviscid surface quasi-geostrophic flow
+
+> Finite-time blow-up and local insertion of singularities for the inviscid surface quasi-geostrophic (SQG) equation in the plane.
+
+Author: Ziming Wang. Preprint, 2026. The PDF matches the Zenodo deposit.
+
+## Paper
+- [Abstract and theorems](https://wzm924.github.io/inviscid-sqg-local-singularities/)
+- [English and Chinese research summary](https://wzm924.github.io/inviscid-sqg-local-singularities/paper.md)
+- [Full text PDF](https://wzm924.github.io/inviscid-sqg-local-singularities/main.pdf)
+- [LaTeX source](https://wzm924.github.io/inviscid-sqg-local-singularities/main.tex)
+- [Zenodo DOI](https://doi.org/10.5281/zenodo.25473357)
+- [BibTeX](https://wzm924.github.io/inviscid-sqg-local-singularities/citation.bib)

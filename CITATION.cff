@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "Please cite the preprint listed below. The PDF matches the Zenodo deposit."
+title: "Local insertion of finite-time singularities for inviscid surface quasi-geostrophic flow"
+authors:
+  - family-names: Wang
+    given-names: Ziming
+    orcid: "https://orcid.org/0009-0006-0071-3395"
+    affiliation: "Beijing University of Posts and Telecommunications"
+url: "https://wzm924.github.io/inviscid-sqg-local-singularities/"
+preferred-citation:
+  type: unpublished
+  title: "Local insertion of finite-time singularities for inviscid surface quasi-geostrophic flow"
+  authors:
+    - family-names: Wang
+      given-names: Ziming
+      orcid: "https://orcid.org/0009-0006-0071-3395"
+      affiliation: "Beijing University of Posts and Telecommunications"
+  year: 2026
+  doi: "10.5281/zenodo.25473357"
+  url: "https://wzm924.github.io/inviscid-sqg-local-singularities/"
+  notes: "Preprint, 21 December 2026"

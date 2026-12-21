@@ -1,0 +1,2932 @@
+\documentclass[11pt,twoside,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsfonts,amsthm,mathtools}
+\usepackage{anysize,mathrsfs,txfonts,latexsym,indentfirst}
+\usepackage{color,booktabs,graphicx}
+\usepackage[expansion=false]{microtype}
+\usepackage[unicode,hyperfootnotes=false]{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+linktoc=all,pdfauthor={Ziming Wang},pdftitle={Local insertion of finite-time singularities for inviscid surface
+quasi-geostrophic flow}}
+\allowdisplaybreaks
+\textwidth=15cm
+\textheight=24.129cm
+\oddsidemargin=0.46cm
+\evensidemargin=0.46cm
+\topmargin=-15.36449pt
+\headheight=12pt
+\headsep=25pt
+\setlength{\parindent}{17pt}
+\setlength{\emergencystretch}{1.8em}
+\setcounter{tocdepth}{2}
+\pagestyle{myheadings}
+\raggedbottom
+\markboth{\normalfont\footnotesize\scshape Ziming Wang}
+{\normalfont\footnotesize\scshape Local Insertion of Singularities for Inviscid SQG}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{\normalfont(\theenumi)}
+\renewcommand{\theenumii}{\alph{enumii}}
+\renewcommand{\labelenumii}{\normalfont(\theenumii)}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\U}{\mathcal U}
+\newcommand{\M}{\mathcal M}
+\newcommand{\mh}{\widehat{\mathcal M}}
+\newcommand{\ma}{\mathcal M^{\rm obs}}
+\newcommand{\vv}{\mathcal V}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dd}{\,d}
+\newcommand{\la}{\lesssim}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\der}{D_z}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\Sref}{\cite{S}}
+
+\begin{document}
+\title{\bfseries\Large Local insertion of finite-time singularities for inviscid surface
+quasi-geostrophic flow%
+\footnotetext{\hspace{-0.35cm}2020 \textit{Mathematics Subject Classification}. Primary 35B44. Secondary 35Q35, 35Q86.\endgraf
+\textit{Key words and phrases.} Inviscid surface quasi-geostrophic equation, finite-time singularities, localization, smooth initial data.}}
+\author{Ziming Wang\thanks{E-mail: \texttt{Zimingwang@bupt.edu.cn}.}}
+\date{}
+\maketitle
+\vspace{-0.8cm}
+\begin{center}
+\begin{minipage}{13cm}
+\small\textbf{Abstract}\quad
+We construct nonnegative initial data in $C^\infty_c(\R^2)$ for which the unforced inviscid surface
+quasi-geostrophic equation develops a singularity in finite time. This answers the planar blow-up question
+discussed by Castro, C\'ordoba and Zheng \cite[Section~1.1]{CCZ} using estimates from the periodic
+construction communicated by Silvestre \cite{S}. We can also perturb any real centrally even Schwartz
+function to obtain arbitrarily short smooth lifespan while preserving its Fourier transform on any
+prescribed ball about zero. Such short-lifespan data are dense in the real centrally even subspace of
+$H^s$ for every $s<2$.
+\end{minipage}
+\end{center}
+
+\tableofcontents
+
+\section{Introduction}\label{introduction}
+\subsection{Background and motivation}
+We consider the unforced inviscid surface quasi-geostrophic (SQG) equation on $\R^2$,
+\begin{equation}\label{eq}
+\partial_t\theta+u\cdot\nabla\theta=0,\quad
+u=\U\theta=J\nabla(-\Delta)^{-1/2}\theta,\quad J(x_1,x_2)=(-x_2,x_1),
+\end{equation}
+with real initial datum $\theta(0)=f$. For $f\in\mathcal S(\R^2)$, let $T_*(f)$ denote the maximal
+forward lifespan of the smooth solution. Can $T_*(f)$ be finite for some $f\in C_c^\infty(\R^2)$?
+This is the compactly supported case of the smooth blow-up problem discussed by Castro, C\'ordoba and
+Zheng \cite[Section 1.1]{CCZ}.
+
+Let $\Phi$ be the flow of $u$. Differentiating $\theta(t,\Phi(t,z))=f(z)$ gives
+$\nabla\theta(t,\Phi(t,z))=D\Phi(t,z)^{-\mathsf T}\nabla f(z)$.
+Since $u$ is divergence free, $v=J\nabla\theta$ satisfies the stretching equation
+$(\partial_t+u\cdot\nabla)v=(v\cdot\nabla)u$ \cite[Section 2]{CMT}.
+The continuation criterion of Constantin, Majda and Tabak \cite[Theorem 2.1]{CMT} implies that
+$\int_0^{T_*(f)}\|\nabla\theta(t)\|_\infty\dd t$ diverges if $T_*(f)<\infty$.
+
+Derivative growth \cite{HK} and norm inflation \cite{CM,JK,CMX,CHR} can occur while the solution remains
+smooth. Data of finite regularity can also lose regularity instantaneously \cite{CMO,CMX,CHR}.
+For solutions of infinite planar energy and for blow-up in a forced generalized SQG equation,
+see \cite{CC} and \cite{CDLM}, respectively.
+
+A preliminary manuscript communicated by Luis Silvestre \cite[Theorem 1.1]{S} gives a smooth,
+centrally even datum of mean zero on $\T^2$ with finite lifespan. The construction uses nested strips.
+The velocity induced by one strip stretches the next, and incompressibility narrows the latter,
+increasing its contribution to the velocity gradient \cite[Section 1.2]{S}.
+
+Cutting off a centrally even periodic profile $W$ on the plane can change the velocity even where
+the radial cutoff $\eta$ equals one, since $\U(\eta W)-\U W=\U((\eta-1)W)$.
+A single compactly supported datum requires control of
+this error for one fixed cutoff throughout the construction. We localize the first strip and contract
+all subsequent strips by a common factor. The proof uses the moving rectangles and projected fixed
+point of \Sref\ together with the two strip theorems and the finite-dimensional stretching theorem
+from revision \texttt{755e0e1} of \cite{lean}.
+
+\subsection{Main results}
+Throughout, evenness means $f(-x)=f(x)$. Our first result answers the planar question affirmatively.
+\begin{theorem}\label{main}
+There exists an even nonnegative $f\in C^\infty_c(\R^2)$ with $0<T_*(f)<\infty$ and
+$$
+\int_0^{T_*(f)}\|\nabla\theta(t)\|_\infty\dd t=\infty .
+$$
+Its unique maximum is at the origin, where all derivatives of strictly positive order vanish.
+\end{theorem}
+
+The velocity is odd for even data, so the flow fixes the origin. The maximum in Theorem~\ref{main}
+remains flat as long as the solution is smooth. As in \cite[Theorem 1.1]{S}, the location of the first
+singularity remains open.
+
+To control the cutoff error we use the oddness of the velocity kernel and a weighted estimate for
+transported mass of one sign. Two moving weights control the errors from the current and subsequent
+strips. If all candidate solutions remain smooth through time $T$, a fixed point argument selects
+the profiles of all strips at once. At this fixed point the projections act as the identity and
+stretching gives
+$$
+|\ma_j(T)|\ge cH_j\to\infty,
+$$
+where $H_j$ is the cumulative amplification factor. The matrix $\ma_j$ measures the contribution
+of the first $j$ strips to the velocity gradient at zero after subtracting their central values and
+excluding a small disk. Smooth transport bounds these matrices uniformly in $j$, a contradiction.
+
+For $N,\lambda>0$, the rescaled solution $N\lambda\theta(Nt,x/\lambda)$ has lifespan $T_*(f)/N$.
+Can we achieve the same time scale near a prescribed even Schwartz function $b$?
+Since $\nabla b(0)=0$,
+$$
+\frac{b(\lambda z)-b(0)}{N\lambda}
+=\frac{\lambda}{N}\int_0^1 (1-s)\,z\tr D^2 b(s\lambda z)z\dd s .
+$$
+Thus the rescaled background varies little on fixed balls. The main difficulty is to keep the signed
+exterior scalar separated from the central scalar as both evolve under their common velocity.
+\begin{theorem}\label{thm:insertion}
+For each real even Schwartz function $b$ there exist positive constants $T,N_0,\lambda_0$ such that for every
+$N\ge N_0$ and $0<\lambda\le\lambda_0$ there is a real even Schwartz function $d_\lambda$ (also depending on
+$N$) with
+$$
+T_*\left(b+N\lambda d_\lambda(\cdot/\lambda)\right)\le T/N,\quad
+\sup_{N,\lambda}\|d_\lambda\|_{H^j}<\infty\quad(j\ge0).
+$$
+One can impose any one of the following conditions, with constants chosen for that condition.
+\begin{enumerate}
+\item The profiles $d_\lambda$ have a common compact support. If $b\ge0$ the data can be taken
+nonnegative.
+\item The profiles have a common compact support and all their moments up to any fixed finite degree
+vanish.
+\item $\widehat d_\lambda=0$ on a fixed ball about zero of positive radius. Thus the physical data
+agree with $b$ in frequency on $|\xi|\le c_b/\lambda$ for a fixed $c_b>0$.
+\end{enumerate}
+\end{theorem}
+
+By analyticity, a compactly supported profile satisfying (iii) must vanish. For any of the three choices,
+the perturbation $u_\lambda=N\lambda d_\lambda(\cdot/\lambda)$ satisfies
+$$
+\norm{D^i u_\lambda}_2=N\lambda^{2-i}\norm{D^i d_\lambda}_2,\quad 0\le i\le2.
+$$
+We first choose $N$ to bound the lifespan and then let $\lambda\downarrow0$. The perturbations converge
+to zero weakly in $H^2$ and strongly in every $H^s$ with $s<2$.
+
+\subsection{Organization}
+Section~\ref{sec:prelim} gives the preliminary estimates. Sections~\ref{sec:construction}
+and~\ref{sec:comparison} prove Theorem~\ref{main}. Section~\ref{sec:background} proves
+Theorem~\ref{thm:insertion} and Corollaries~\ref{cor:dense} and~\ref{cor:osgood}.
+Appendix~\ref{sec:strip-interface} records the results used from \cite{lean}.
+
+\subsection{Notation}
+We use the following notation throughout the paper.
+\begin{itemize}
+\item We write $B_r=\{z\in\R^2:|z|<r\}$ and denote the indicator of a set $E$ by $\ind_E$. We take $\T=\R/(2\pi\Z)$ in the periodic estimates.
+\item We denote the transpose of a matrix $A$ by $A\tr$. Unless otherwise specified, we use the Euclidean norm on vectors and on the entries of matrices.
+\item Our Fourier transform is $\widehat f(\xi)=\int_{\R^2}e^{-iz\cdot\xi}f(z)\dd z$. With this convention the Sobolev norm is given by $\norm f_{H^s}^2=(2\pi)^{-2}\int_{\R^2}(1+|\xi|^2)^s|\widehat f(\xi)|^2\dd\xi$.
+\item We write $A\la B$ if $A\le CB$ and $A\sim B$ if $A\la B$ and $B\la A$. Unless otherwise indicated, the constants in the strip estimates are uniform in the layer index and in all sufficiently large values of $L_1$.
+\end{itemize}
+
+\section{Smooth solutions, planar velocities and strip estimates}\label{sec:prelim}
+
+\subsection{Smooth solutions and continuation}\label{sec:smooth}
+The local theory for $s>2$ is given in \cite[Theorem 1.1]{Inci}. We record the common existence interval and
+continuous dependence needed in Subsection~\ref{choice} for $H^\infty=\bigcap_{m\ge0}H^m(\R^2)$. For integers
+$m\ge4$ we use
+\begin{equation}\label{energy}
+\frac{d}{dt}\norm{\theta}_{H^m}
+\le C_m(\norm{\nabla u}_\infty+\norm{\nabla\theta}_\infty)\norm{\theta}_{H^m}.
+\end{equation}
+Use the equivalent derivative norm from the multinomial expansion of $(1+|\xi|^2)^m$. Incompressibility gives
+$$
+\frac12\frac d{dt}\norm{D^\alpha\theta}_2^2
+=-\sum_{0<\beta\le\alpha}\binom{\alpha}{\beta}
+\langle D^\beta u\cdot\nabla D^{\alpha-\beta}\theta,D^\alpha\theta\rangle .
+$$
+For $k=|\alpha|\ge2$ set $\alpha_0=(|\beta|-1)/(k-1)$. Interpolation gives
+$$
+\begin{aligned}
+\norm{D^\beta u}_{2/\alpha_0}
+&\la_m\norm{\nabla u}_\infty^{1-\alpha_0}\norm{D^ku}_2^{\alpha_0},\\
+\norm{\nabla D^{\alpha-\beta}\theta}_{2/(1-\alpha_0)}
+&\la_m\norm{\nabla\theta}_\infty^{\alpha_0}\norm{D^k\theta}_2^{1-\alpha_0}
+\end{aligned}
+$$
+with the usual infinite exponents at the endpoints. H\"older, $\norm{D^ku}_2\le C\norm{D^k\theta}_2$ and the
+weighted arithmetic-geometric mean inequality give
+$$
+\begin{aligned}
+\norm{D^\beta u\,\nabla D^{\alpha-\beta}\theta}_2
+&\la_m\norm{\nabla u}_\infty^{1-\alpha_0}
+\norm{\nabla\theta}_\infty^{\alpha_0}\norm{\theta}_{H^m}\\
+&\le\left((1-\alpha_0)\norm{\nabla u}_\infty
++\alpha_0\norm{\nabla\theta}_\infty\right)\norm{\theta}_{H^m}.
+\end{aligned}
+$$
+For $k=1$ use $\norm{\nabla u}_\infty$ directly. At order four the right side of \eqref{energy} is at most
+$C\norm{\theta}_{H^4}^2$ by Sobolev embedding.
+
+For an integer $n\ge1$ let $J_n$ denote the orthogonal Fourier projection onto $|\xi|\le n$. Given
+$\theta_0\in H^\infty$, solve on the closed subspace $J_n H^4$ the equation
+$$
+\partial_t\theta_n=-J_n(u_n\cdot\nabla\theta_n),\quad
+u_n=\U\theta_n,\quad \theta_n(0)=J_n\theta_0 .
+$$
+For $v,w\in J_n H^4$, the $H^4$ algebra estimate gives
+$$
+\norm{J_n(\U v\cdot\nabla w)}_{H^4}
+\le C\norm v_{H^4}\norm{\nabla w}_{H^4}
+\le Cn\norm v_{H^4}\norm w_{H^4}.
+$$
+Thus the truncated vector field is locally Lipschitz. Fourier support gives $\theta_n\in H^\infty$ and
+$J_n^*=J_n$, $[D^\alpha,J_n]=0$ give
+$$
+\langle D^\alpha J_n(u_n\cdot\nabla\theta_n),D^\alpha\theta_n\rangle
+=\langle D^\alpha(u_n\cdot\nabla\theta_n),D^\alpha\theta_n\rangle .
+$$
+Thus \eqref{energy} holds with the same constants for all $n$.
+
+Set $M_0=1+\norm{\theta_0}_{H^4}$, $t_0=(2CM_0)^{-1}$. Integrating at order four, then using \eqref{energy},
+gives for $0\le t\le t_0$ while the solution exists
+$$
+\begin{aligned}
+\norm{\theta_n(t)}_{H^4}
+&\le M_0(1-CM_0t)^{-1}\le 2M_0,\\
+\norm{\theta_n(t)}_{H^m}
+&\le \norm{\theta_0}_{H^m}\exp(C_m M_0 t)\quad(m\ge4).
+\end{aligned}
+$$
+The first bound ensures continuation through $t_0$ uniformly in $n$. On $I=[0,t_0]$ the discarded frequencies
+satisfy
+$$
+\begin{aligned}
+(\partial_t+u_n\cdot\nabla)\theta_n&=R_n=(1-J_n)(u_n\cdot\nabla\theta_n),\\
+\norm{R_n(t)}_2&\le n^{-1}\norm{u_n\cdot\nabla\theta_n}_{H^1}
+\le Cn^{-1}\norm{u_n}_{W^{1,\infty}}\norm{\theta_n}_{H^2}
+\le Cn^{-1}M_0^2 .
+\end{aligned}
+$$
+For another integer $l\ge1$, set $v=\theta_n-\theta_l$. Subtracting the equations and using
+$\operatorname{div}u_n=0$ yields
+$$
+\begin{aligned}
+(\partial_t+u_n\cdot\nabla)v
+&=-\U v\cdot\nabla\theta_l+R_n-R_l,\\
+\frac12\frac{d}{dt}\norm v_2^2
+&\le C M_0\norm v_2^2+C M_0^2(n^{-1}+l^{-1})\norm v_2 .
+\end{aligned}
+$$
+After division by $(\norm v_2^2+\varepsilon^2)^{1/2}$, Gronwall's inequality and $\varepsilon\downarrow0$ give
+$$
+\sup_I\norm v_2\le e^{CM_0t_0}
+\left(\norm{(J_n-J_l)\theta_0}_2+C t_0M_0^2(n^{-1}+l^{-1})\right).
+$$
+The first term tends to zero by Plancherel. For each integer $k\ge1$ choose $m>\max(k,4)$. The common high
+order bound gives
+$$
+\sup_I\norm v_{H^k}\le
+\left(\sup_I\norm v_2\right)^{1-k/m}
+\left(\sup_I\norm v_{H^m}\right)^{k/m}\longrightarrow0
+\quad(n,l\longrightarrow\infty).
+$$
+The limits in $C(I,H^k)$ agree by the continuous inclusions into $C(I,L^2)$. Denote their common value by
+$\theta$ and set $u=\U\theta$.
+
+For any integer $k\ge2$, the algebra property of $H^k$ now gives
+$$
+\begin{aligned}
+\norm{u_n\cdot\nabla\theta_n-u\cdot\nabla\theta}_{H^k}
+&\la_k \norm{\theta_n-\theta}_{H^k}\norm{\theta_n}_{H^{k+1}}
++\norm{\theta}_{H^k}\norm{\theta_n-\theta}_{H^{k+1}},\\
+\norm{R_n}_{H^k}
+&\le n^{-1}\norm{u_n\cdot\nabla\theta_n}_{H^{k+1}}
+\la_k n^{-1}\norm{\theta_n}_{H^{k+2}}^2 .
+\end{aligned}
+$$
+Both bounds tend to zero uniformly on $I$. Passing to the limit in the integrated equation gives
+$$
+\theta(t)=\theta_0-\int_0^t u(s)\cdot\nabla\theta(s)\dd s
+\quad\text{in every }H^k .
+$$
+The same estimates give convergence of $\partial_t\theta_n$ to $\partial_t\theta$ in every $C(I,H^k)$.
+Induction on $l$ using
+$$
+\partial_t^{l+1}\theta=
+-\sum_{r=0}^l\binom lr\U(\partial_t^r\theta)\cdot\nabla\partial_t^{l-r}\theta
+$$
+gives smoothness.
+
+For the difference $f=\theta-\Theta$ from a fixed smooth solution $\Theta$,
+$$
+(\partial_t+u\cdot\nabla)f=-\U f\cdot\nabla\Theta,\quad
+\frac12\frac{d}{dt}\norm f_2^2
+\le\norm{\nabla\Theta}_\infty\norm f_2^2 ,
+$$
+since $\norm{\U f}_2=\norm f_2$. This proves uniqueness. In $H^m$ with $m\ge4$, the algebra bound on the right
+and the same commutator estimate give
+$$
+\frac{d}{dt}\norm f_{H^m}\le
+C_m(\norm\Theta_{H^{m+1}}+\norm f_{H^m})\norm f_{H^m}.
+$$
+Fix $[0,t_1]$ in the interval of smooth existence for $\Theta$. While $\norm f_{H^m}\le1$ we have
+$$
+\norm{f(t)}_{H^m}\le C_{\Theta,m,t_1}\norm{f(0)}_{H^m},\quad
+C_{\Theta,m,t_1}=\exp\left(C_m\int_0^{t_1}(1+\norm{\Theta(s)}_{H^{m+1}})\dd s\right).
+$$
+Thus $\norm{f(0)}_{H^m}<(2C_{\Theta,m,t_1})^{-1}$ improves the bound to $1/2$. The uniform $H^4$ restarting
+time extends it through $t_1$ and gives continuous dependence at every order.
+
+The flow $\Phi$ of $u$ satisfies
+$$
+\det D\Phi(t,z)=\exp\left(\int_0^t\operatorname{div}u(s,\Phi(s,z))\dd s\right)=1,\quad
+\theta(t,\Phi(t,z))=\theta_0(z).
+$$
+Hence $\norm{\theta(t)}_p=\norm{\theta_0}_p$ for $1\le p\le\infty$, and
+$$
+\operatorname{supp}\theta_0\subset B_R
+\ \Longrightarrow\
+\operatorname{supp}\theta(t)\subset B_{R+\int_0^t\norm u_\infty\dd s}.
+$$
+Reflection preserves \eqref{eq}. For even data, uniqueness gives even $\theta$, odd $u$ and $\Phi(t,0)=0$.
+
+Let $P_{<1},P_j$ be smooth low and dyadic frequency cutoffs with $P_j$ localized at $2^j$. Bernstein and the
+uniform $L^1$ kernel bound for localized Riesz transforms give $\norm{P_{<1}\nabla
+u}_\infty\la\norm{\theta_0}_2,\quad \norm{P_j\nabla u}_\infty\la\norm{\nabla\theta}_\infty$. The contribution
+above $2^n$ is bounded by
+$$
+C\left(\int_{|\xi|>2^n} |\xi|^{-6}\,d\xi\right)^{1/2}\norm\theta_{H^4}
+\le C2^{-2n}\norm\theta_{H^4}.
+$$
+Choose $n=\lceil\log_2(2+\norm\theta_{H^4})\rceil$. The three ranges give
+$$
+\begin{aligned}
+\norm{\nabla u}_\infty
+&\le C\left(\norm{\theta_0}_2+n\norm{\nabla\theta}_\infty
++2^{-2n}\norm\theta_{H^4}\right)\\
+&\le C\left(1+\norm{\theta_0}_2+
+\norm{\nabla\theta}_\infty\log(2+\norm\theta_{H^4})\right).
+\end{aligned}
+$$
+Substituting in \eqref{energy} at order four yields
+$$
+\frac d{dt}\log(2+\norm\theta_{H^4})\le
+C(1+\norm{\theta_0}_2)+C\norm{\nabla\theta}_\infty\log(2+\norm\theta_{H^4}).
+$$
+Writing $y=\log(2+\norm\theta_{H^4})$, for $t<T_*$ we obtain
+$$
+y(t)\le \left(y(0)+Ct(1+\norm{\theta_0}_2)\right)
+\exp\left(C\int_0^t\norm{\nabla\theta}_\infty\dd s\right).
+$$
+If the integral stayed bounded at a finite $T_*$, the uniform restarting time would extend the solution beyond
+$T_*$. This proves the criterion in Theorem~\ref{main}.
+
+\subsection{The velocity of even data}\label{kernel}
+With our Fourier convention, the kernels
+$$
+G(z)=\frac1{2\pi|z|},\quad k(z)=J\nabla G(z)
+=-\frac{Jz}{2\pi |z|^3}\quad (z\ne0)
+$$
+give $\widehat G(\xi)=|\xi|^{-1}$ and $\widehat k(\xi)=iJ\xi/|\xi|$ as distributions, with the principal value
+convention for $k$. To see the normalization, let $H_t(z)=(4\pi t)^{-1}e^{-|z|^2/(4t)}$. Substitution of
+$|z|^2/(4t)$ and $t|\xi|^2$, respectively, gives
+$$
+\int_0^\infty H_t(z)\frac{\dd t}{\sqrt{\pi t}}=\frac1{2\pi|z|},\quad
+\int_0^\infty e^{-t|\xi|^2}\frac{\dd t}{\sqrt{\pi t}}=\frac1{|\xi|}.
+$$
+Both limits pair absolutely with Schwartz functions, justifying Fubini. The boundary term in the
+distributional derivative tends to zero since, with $n$ the unit normal and $\varphi$ a test function,
+$$
+\left|\int_{|z|=\varepsilon}G(z)n\varphi(z)\dd S\right|
+=\left|\int_{|z|=\varepsilon}G(z)n(\varphi(z)-\varphi(0))\dd S\right|
+\le\varepsilon\norm{\nabla\varphi}_\infty .
+$$
+
+For an annulus $A_{r,R}=\{r<|z|<R\}$ and $\xi\ne0$, split at $|\xi|^{-1}$. On the inner part, use oddness to
+subtract one from the exponential. On an outer annulus with $r\ge|\xi|^{-1}$, integrate by parts in the
+direction $\xi/|\xi|$. The two estimates are
+$$
+\begin{aligned}
+\int_{|z|<|\xi|^{-1}}|k(z)|\,|e^{-iz\cdot\xi}-1|\dd z
+&\le C|\xi|\int_0^{|\xi|^{-1}}\dd s\le C,\\
+\left|\int_{A_{r,R}} k(z)e^{-iz\cdot\xi}\dd z\right|
+&\le\frac{C}{|\xi|}\left(r^{-1}+R^{-1}+\int_r^Rs^{-2}\dd s\right)
+\le\frac{C}{r|\xi|}.
+\end{aligned}
+$$
+Thus $m_{r,R}=\widehat{k\ind_{A_{r,R}}}$ is uniformly bounded and converges locally uniformly off zero to the
+distributional multiplier $m=iJ\xi/|\xi|$. By Plancherel and dominated convergence,
+$$
+\norm{(k\ind_{A_{r,R}})*f-\U f}_2^2
+=(2\pi)^{-2}\int |m_{r,R}-m|^2|\widehat f|^2\dd\xi\longrightarrow0
+\quad (f\in L^2,\ r\downarrow0,\ R\uparrow\infty).
+$$
+
+For bounded centrally even $f$, use balls about the origin for the outer cutoff of $\U f$, and the principal
+value at the observation point $z$. The latter can be taken in local $L^2$, or pointwise wherever $f$ is
+locally $C^1$. The subtracted term below vanishes on every centered annulus. For $|z|\le R/2$,
+\begin{equation}\label{tail}
+\left|\int_{|y|>R}\left(k(z-y)-k(-y)\right)f(y)\dd y\right|
+\le C\norm f_\infty |z|/R .
+\end{equation}
+Indeed $|Dk(y)|\la |y|^{-3}$ and changing the center of the outer cutoff costs $C\norm f_\infty
+R^{-2}|B_R(z)\mathbin\triangle B_R(0)| \la\norm f_\infty |z|/R$. This prescription kills constants and agrees
+with $\U$ on smooth compactly supported even inputs. On any disk of constancy subtract the constant first,
+then differentiate in the interior using $D^n k\in L^1(\{|z|>1\})$ for $n\ge1$.
+
+The moment estimates of Adams \cite{Adams} and the treatment of nondecaying symmetric data in \cite[Section
+2.1]{AB} provide related background. We give the precise estimates used here.
+\begin{lemma}\label{weighted}
+Let $\omega(z)=(1+|z|^2)^{-3/2}$ and $\norm f_\omega^2=\int_{\R^2}|f|^2\omega\dd z$. For bounded centrally
+even data,
+$$
+\norm{\U f}_\omega\le C\norm f_\omega .
+$$
+For such data of class $C^1$ and period $2\pi$ in each variable, $\U f$ agrees with the periodic velocity
+$\U_{\rm per}f$ of multiplier $iJ\xi/|\xi|$ on nonzero modes and zero on constants, and $\norm{\U_{\rm
+per}f}_\infty\le C\norm f_{C^1}$.
+\end{lemma}
+\begin{proof}
+Use $A_1=B_1$, $A_r=B_r\setminus B_{r/2}$ for $r=2^j$, $j\ge1$, and $f_r=f\ind_{A_r}$. For comparable radii
+apply Plancherel. Otherwise the kernel size and the subtraction in \eqref{tail} give
+$$
+\norm{\U f_r}_{L^2(A_s)}\la
+s\norm{f_r}_1\begin{cases}s^{-2},&s\ge4r,\\sr^{-3},&r\ge4s\end{cases}
+\la \norm{f_r}_2\begin{cases}r/s,&s\ge4r,\\(s/r)^2,&r\ge4s.\end{cases}
+$$
+For $\omega_a=(1+|z|^2)^{-a/2}$ the square root weight ratio is comparable to $(r/s)^{a/2}$. Thus
+$$
+\norm{\ind_{A_s}\U f_r}_{L^2(\omega_a)}
+\la_a \norm{f_r}_{L^2(\omega_a)}
+\begin{cases}
+(r/s)^{1+a/2},&s\ge4r,\\
+(s/r)^{2-a/2},&r\ge4s,\\
+1,&\text{otherwise}.
+\end{cases}
+$$
+For $a=3,7/2$ both exponents are positive. Young on dyadic indices gives
+$$
+\norm{\U f}_{L^2(\omega_a)}
+\la_a \norm{(2^{-|j|/4})_{j\in\Z}}_{\ell^1}
+\left(\sum_r\norm{f_r}_{L^2(\omega_a)}^2\right)^{1/2}.
+$$
+Pass from finite sums by completeness and identify the local limit by \eqref{tail}. The second weight will be
+used in \S\ref{sec:insertion}.
+
+On a fixed period cell, subtracting $f(z)$ near $z$ and applying \eqref{tail} at infinity give, for $r$ small
+and $R$ large, $\norm{\U f-(k\ind_{A_{r,R}})*f}_\infty\la r\norm{\nabla f}_\infty+R^{-1}\norm f_\infty$. Fixed
+truncations thus give the asserted supremum bound. Fourier coefficients of the truncations are
+$m_{r,R}(k)\widehat f(k)$, tending to $m(k)\widehat f(k)$ for $k\ne0$ and zero at $k=0$. Uniqueness identifies
+the periodic velocity.
+\end{proof}
+
+Fix the cutoff $\varrho$ from the strip theorem of \cite{lean}. It is even and smooth, takes values in
+$[0,1]$, equals one on $[-1/2,1/2]$, is compactly supported in $(-1,1)$ and satisfies
+$\norm{\varrho^{(n)}}_\infty\le C^{n+1}(n!)^2$. For $d>0$ in the oriented orthonormal frame of each
+application set
+$$
+G_d(z)=\varrho(z_1/d)\varrho(z_2/d)G(z),\quad
+k_d=J\nabla G_d,\quad K_df=k_d*f.
+$$
+This is the potential cutoff of \cite[(2.2)]{S}. Thus $K_df$ is divergence free. The kernel difference
+vanishes on $|z|\le d/2$ and
+\begin{align}
+|D^n k(z)|&\le C^{n+1}n! |z|^{-2-n},\label{ker1}\\
+|D^n(k-k_d)(z)|&\le C^{n+1}(n!)^2(d+|z|)^{-2-n}.\label{ker2}
+\end{align}
+Use analyticity away from zero, the cutoff bounds, the product rule and dilation. Expanding rotated
+derivatives costs at most a fixed exponential in $n$. Uniformly in $d$ and orientation we have
+\begin{equation}\label{Lp}
+\norm{K_d f}_p+\norm{\U f}_p\le Cp\norm f_p,\quad 2\le p<\infty .
+\end{equation}
+By dilation $\norm{k_d-k\ind_{\{|z|<d/2\}}}_1\la1$. The annular multiplier bounds give $L^2$ boundedness. The
+Calder\'on--Zygmund size and first derivative bounds give weak type one, hence by interpolation and duality,
+for $T=K_d,\U$,
+$$
+\norm{T}_{L^p\to L^p}=\norm{T^*}_{L^{p'}\to L^{p'}}\la (p'-1)^{-1}\le p
+\quad (2\le p<\infty).
+$$
+
+\subsection{Strip parameters and the local input}\label{inputs}
+We use the statements of \cite{lean} in the notation of \Sref, with a common change of physical scale. Set
+$$
+T=L_1^{12},\quad L_j=L_{j-1}^{5/4}\ (j\ge2),\quad
+Q_j=e^{(\log L_j)^2},\quad H_1=1,\quad H_j=Q_jH_{j-1}\ (j\ge2).
+$$
+Since $\log Q_{j-1}=(16/25)\log Q_j$,
+$$
+\log H_j=\sum_{i=2}^j\log Q_i\le
+\sum_{k\ge0}(16/25)^k\log Q_j=\frac{25}9\log Q_j,\quad H_j\le Q_j^3.
+$$
+Distinguish the scalar $M_j$ from the matrix $\M_j$ by setting
+$$
+M_j=Q_j^{10000},\quad \rho_j=e^{-L_j^{1/10}},\quad I_j=[T-\tau L_j^{12}/H_j,T]
+$$
+for a small fixed $0<\tau\le1/4$. We have $I_1=[(1-\tau)T,T]$. For $L_1$ sufficiently large and $j\ge2$,
+$$
+H_j\ge Q_j=L_j^{\log L_j}\ge L_j^{12},\quad
+|I_j|=\tau L_j^{12}/H_j\le\tau\le T .
+$$
+Thus all the intervals lie in $[0,T]$. We use the following bounds for the wave matrices $A_j$. In the layer
+time $s$ set
+$$
+h=\lambda_f L_j^{-12},\quad r(s)=L_j^{-22}e^{hs},\quad
+S=(\log Q_j)^2/h,\quad \lambda_f\sim1.
+$$
+The continuous trace-free matrices obey, for a fixed large $n_0$ and $\beta_0>0$,
+$$
+\left|A_j(s)-\begin{pmatrix}0&\beta_0\\0&0\end{pmatrix}\right|
+\le Q_j^{-n_0}\quad(s\le-S).
+$$
+On $-S\le s\le0$ the bounds are
+\begin{equation}\label{wave}
+c_*\le(A_j)_{12}\le C_*,\quad |(A_j)_{11}|\le C_*r+L_j^{-100},\quad
+c_*r-L_j^{-100}\le (A_j)_{21}\le C_*r+L_j^{-100}.
+\end{equation}
+Their Lipschitz constant in $s$ on the last $2\tau L_j^{12}$ units is at most $C_*L_j^{-22}$. These intervals
+are intersected with the domain of $s$.
+
+\subsubsection{The first wave}\label{sec:firstjoint}
+Use the joint existence and strip theorems of \cite{lean} to fix $\varrho$ and one tuple
+$(c_*,C_*,\beta_0,\gamma)$ for both assertions, with $0<c_*\le C_*$, $\beta_0>0$, $0<\gamma\le1/8$. In
+\texttt{FirstStripProp}, corresponding to \cite[Proposition 2.2]{S}, take zero exterior field. All size,
+symmetry, periodicity and continuity requirements hold with $c_1$ and the derivative constants equal to one.
+
+For $L_1$ sufficiently large this gives $a_1\in[c_*,C_*]$ and a centrally even, $2\pi$-periodic scalar $W_1$
+on $[0,T]$, jointly $C^1$ with smooth initial value. It satisfies
+$$
+\partial_t W_1+b\cdot\nabla W_1=0\quad (0<t<T),\quad
+b=a_1\U_{\rm per}W_1,\quad
+0\le W_1\le 1,\quad \norm{\nabla W_1}_\infty\le Q_1^{100}.
+$$
+The Fourier coefficients in \texttt{IsSQGVelocity} of \texttt{Sqg/Defs.lean} agree with Lemma~\ref{weighted}.
+The source derivative norm for the maximum product norm dominates the Euclidean gradient norm. Thus
+$$
+\norm b_\infty\la Q_1^{100},\quad
+\norm{b(t)-b(t')}_\infty\la
+\norm{W_1(t)-W_1(t')}_{C^1}\longrightarrow0\quad(t'\to t).
+$$
+
+We have $W_1(t,z)=1$ for $|z_2|\le4\gamma$. The continuous function $F(t)=\sup_{|z_2|\le3\gamma}|b_2(t,z)|$ is
+bounded by the integrable majorant in \texttt{FirstStripSolution.drift}. Consequently
+\begin{equation}\label{drift1}
+\int_0^T F(t)\dd t\le\gamma/4 .
+\end{equation}
+The plateau gives ordinary spatial differentiability of $b$ near zero by kernel separation. In the notation of
+\texttt{FirstStripSolution.wave}, $A_1=\der b(t,0)$ is $a_1$ times the Jacobian of the unscaled velocity. The
+supplied \texttt{WaveHyp} with $s=t-T$, $\lambda_f=1$ and time parameter one gives \eqref{wave}, the trace and
+continuity assertions, and the Lipschitz bound for every $0<\tau\le1$. Here $S>T$ for large $L_1$, so no early
+shear estimate is needed at this step.
+
+\subsubsection{The recursive data}
+Set $\mh_1=A_1$. After each prediction $\mh_j$ we may set
+\begin{equation}\label{errors}
+\M_j=\mh_j+E_j,\quad
+\norm{E_j}_\infty\le\rho_j,\quad
+{\rm Lip}_{I_j}E_j\le H_j^2 L_j^4,
+\end{equation}
+where $E_j$ is continuous and trace free. Matrix norms are Euclidean norms of the entries. Define $\dot
+F_j=\M_j F_j$, $F_j(0)={\rm Id}$, $g_j=|F_je_1|$ with $e_1=(1,0)\tr$, and $g_0=1$.
+
+At a step $j\ge2$ omit the index $j$ on scalar parameters and write
+$$
+\begin{gathered}
+\ell=L_{j-1}=L^{4/5},\quad H_p=H_{j-1},\quad
+D=e^{.001\sqrt{\ell}},\quad D_*=D^{100},\\
+d=\frac{D}{100M},\quad d_1=\gamma/4,\quad R_b=DQ^{1000}.
+\end{gathered}
+$$
+Write $B=\M_{j-1},\ g=g_{j-1},\ R=g(T),\ e=F_{j-1}e_1/g$, $O=(e,Je)$, $\chi=e\cdot Be,\quad b_*=e\cdot
+BJe+Je\cdot Be$. Use $b_0$ given by this expression for $b_*$ with $B$ replaced by $\mh_{j-1}$ in the same
+frame. The admissibility bounds of \cite[(2.12)--(2.14)]{S} are
+\begin{equation}\label{old}
+\begin{aligned}
+|B|&\le CH_p,\quad e^{c\ell}\le R\le e^{C\ell},\quad
+\sup_{0\le u\le t\le T}g(u)/g(t)\le L,\\
+\chi&\sim H_p/\ell^{11},\quad b_*\sim H_p,\quad
+|b_*-b_0|\le2\rho_{j-1},\quad
+{\rm Lip}_{I_{j-1}} b_0\le CH_p^2/\ell^{22}\quad(t\in I_{j-1}).
+\end{aligned}
+\end{equation}
+Let $t_p=\min I_{j-1}$. Trace zero and \eqref{old} give
+$$
+\det F_{j-1}=1,\quad \dot g/g=\chi,\quad L^{-1}\le g(t)\le LR,\quad
+\log\frac{R}{g(t_p)}=\int_{t_p}^T\chi\dd t\ge c\tau\ell.
+$$
+For large $L_1$ the sharper bound follows from
+$$
+\frac{g(t)}R\le
+\begin{cases}
+L g(t_p)/R\le Le^{-c\tau\ell}<1,&t<t_p,\\
+1,&t\in I_{j-1}\quad(\chi>0).
+\end{cases}
+$$
+
+\subsubsection{A common change of scale}\label{scalechange}
+We use a single factor $\sigma$ for all layers after the first. Set
+\begin{equation}\label{sigma}
+\begin{gathered}
+\sigma=e^{-Q_1^{300}},\quad w_j=\sigma e^{-\sqrt{\ell}},\quad
+\delta=\delta_j=w_j/g,\\
+\widetilde a_j=Hw_j/R,\quad
+\nu=\widetilde a_j/\delta=Hg/R,\quad s(t)=-\int_t^T\nu(u)\dd u .
+\end{gathered}
+\end{equation}
+Here $\widetilde a_j$ is the output amplitude. We write $a_j$ for the input and use the equality
+$a_j=\widetilde a_j$ only at a fixed point. Let $\delta_1=1$. The local coordinates and the comparison
+rectangles are
+\begin{equation}\label{rect}
+\begin{aligned}
+(X,Y)\tr&=O\tr z/\delta,\quad
+B_*(t)=g(t)^2/R^2+\int_t^T(2+2Q^{100})g(t)^2/g(u)^2\dd u,\\
+\Omega_\xi(t)&=\{z: |X|<\xi B_*(t),\ |Y|<\xi\}.
+\end{aligned}
+\end{equation}
+The ratio bound and differentiation yield
+$$
+B_*\le1+(2+2Q^{100})TL^2\le Q^{500},\quad
+\dot B_*=2\chi B_*-(2+2Q^{100}),\quad B_*(T)=1.
+$$
+At $B_*=1/2$, $\dot B_*\le CH_p-2-2Q^{100}<0$. Following backwards gives $B_*\ge1/2$.
+
+Set $b_{21}=Je\cdot Be$. Then $\dot e=b_{21}Je$, $O\tr\dot O=b_{21}J$ and $\dot\delta/\delta=-\chi$. Along
+$\dot z=Bz$, the coefficient matrix for $Z=O\tr z/\delta$ is
+$$
+O\tr BO-b_{21}J+\chi\,{\rm Id}
+=\begin{pmatrix}2\chi&b_*\\0&0\end{pmatrix}.
+$$
+Thus the corresponding transport operator is $\calA=\partial_t+(2\chi X+b_*Y)\partial_X$.
+
+\subsubsection{The local strip input}
+Use \texttt{SQG.OneStripProp} of \cite{lean}, corresponding to \cite[Proposition 2.1]{S}. Fix the same
+$\lambda_f(L)\in[c_*,C_*]$ at all later layers and the exact constants $c,C$ of the stretching theorem in
+\eqref{old}. The Lipschitz bounds on $A_j,b_0$ use $s$ and physical time on $I_{j-1}$, respectively. See
+Appendix~\ref{sec:strip-interface}. For odd, divergence-free $V_0,V_1\in C([0,T],C^\infty([-2R_b,2R_b]^2))$
+require
+\begin{equation}\label{fields}
+|D^n V_0|\le D^{-9/10} C_G^{n+1}(n!)^2 d^{-n},\quad
+|D^n V_1|\le e^{-c_1L} C_G^{n+1}(n!)^2,\quad n\ge0.
+\end{equation}
+Under \eqref{old} and \eqref{fields} the theorem supplies an even continuous scalar $W$ on $|X|,|Y|<R_b/10$
+with bounded first derivatives on each of three time intervals. It satisfies
+$$
+0\le W\le1,\quad W|_{\{|Y|\le4\gamma\}}=1,\quad W|_{\{|Y|\ge3\}}=0.
+$$
+On $\Omega_{3D}$ set $V=\nu K_dW+V_0+V_1$. Then
+\begin{equation}\label{local}
+\begin{aligned}
+|\nabla_{X,Y}W|&\le Q^{100},\quad
+|\calA W+ V\cdot\nabla_{X,Y}W|\le e^{-2M},\\
+\int_0^T\sup_{\Omega_{3D}\cap\{|Y|\le3\gamma\}}|V_2|\dd t&\le\gamma/4 .
+\end{aligned}
+\end{equation}
+In \eqref{local}, $V_2$ is the vertical component of the total $V$. The residual is used away from the joining
+times only. The output $A_j=D_{X,Y}K_dW(t,0)$ satisfies the matrix bounds stated above. There is also a smooth
+even initial profile $\widetilde q_j^0$ in the physical variables with
+\begin{equation}\label{match}
+\begin{gathered}
+0\le\widetilde q_j^0\le1,\quad
+\operatorname{supp}\widetilde q_j^0\subset\{|z|\le R_bw_j,\ |z_2|\le3w_j\},\quad
+\widetilde q_j^0=1\text{ on }B_{3\gamma w_j},\\
+|\widetilde q_j^0(z)-W(0,z/w_j)|\le e^{-2M}\quad(z\in\Omega_{2D}(0)).
+\end{gathered}
+\end{equation}
+Fix the old constants, $\tau,c_1,C_G$. The choices have order
+$$
+\exists\, (C_i)_{i\ge0},L_{\min}\quad
+\forall\,m\in\mathbb N\quad \exists\,L(m).
+$$
+If $L_1\ge L_{\min}$ and $L=L_j\ge L(m)$, there are bounds $(B_{j,m,i})_{i\ge0}$ independent of the compact
+family of admissible histories. On each such family the theorem gives a selection with
+$$
+w_j^i\norm{D^i\widetilde q_j^0}_\infty
+\le B_{j,m,i}\quad(i\ge0),\quad
+w_j^i\norm{D^i\widetilde q_j^0}_\infty
+\le C_i\quad(0\le i\le m).
+$$
+The $B_{j,m,i}$ may depend on $L_1,j,m$. The selection has early accuracy $Q^{-m}$, with profiles continuous
+in every uniform derivative norm and matrices in $C([0,T])$. The topology on histories is given by the
+seminorms
+$$
+\norm B_{C([0,T])}+\norm{b_0}_{C(I_{j-1})}
++\sum_{l=0}^1\sum_{i=0}^n\norm{D^iV_l}_{C([0,T]\times[-2R_b,2R_b]^2)}
+\quad(n\ge0).
+$$
+
+To check the change of scale \eqref{sigma}, use the original width $w_j^\circ=e^{-\sqrt\ell}$ and the same
+histories on the dimensionless square. Write $\delta^\circ=w_j^\circ/g$ and $a^\circ=Hw_j^\circ/R$ for this
+step. For the resulting profiles keep $W$ and $A_j$ and set
+$$
+\widetilde q_j^0(z)=(q_j^\circ)^0(z/\sigma),\quad
+\frac{\widetilde a_j}{\delta}
+=\frac{\sigma a^\circ}{\sigma\delta^\circ}=\frac{Hg}{R},\quad
+\frac{O\tr z}{\delta}=\frac{O\tr(z/\sigma)}{\delta^\circ}.
+$$
+We identify the compactly supported initial profile with its zero extension. The physical rectangles in
+\eqref{rect} contract by $\sigma$, whereas $\nu,s,\calA$ and $B_*$ are unchanged. The initial match and
+derivative bounds follow from
+$$
+\widetilde q_j^0(w_j Z)=(q_j^\circ)^0(w_j^\circ Z),\quad
+w_j^iD^i\widetilde q_j^0(z)=(w_j^\circ)^iD^i(q_j^\circ)^0(z/\sigma).
+$$
+The same identities preserve continuity at every order. This proves \eqref{local}--\eqref{match} for
+prescribed admissible fields. For the fields generated by a planar solution we will verify \eqref{fields}
+separately.
+
+\subsubsection{Propagation of the linear hypotheses}\label{stretchpart}
+
+For the first layer set $\mh_1=A_1$. For $j\ge2$ use the prediction
+\begin{equation}\label{prediction}
+\mh_j=\M_{j-1}+\nu O A_j O\tr .
+\end{equation}
+The finite-dimensional estimate in \cite[Lemma 3.1]{S} is the theorem \texttt{SQG.stretch} of \cite{lean}. We
+use the version in \texttt{Sqg/\allowbreak Skeleton/\allowbreak LinearFlow.lean} in the following form.
+
+\begin{lemma}\label{growth}
+For the fixed joint wave constants one can choose $0<\tau\le1/4$, the pair of constants $c,C$ in \eqref{old},
+an order $n_0$ and a threshold for $L_1$ such that the following holds. Use $\lambda_f=1$ at the first layer
+and the fixed function $\lambda_f(L_j)\in[c_*,C_*]$ at later layers. Starting at the first layer, use the
+stated wave bounds with early accuracy at least $n_0$ and any continuous trace-free errors obeying
+\eqref{errors}. At each completed step $j$ the hypotheses \eqref{old}, with the same $c,C$, hold for step
+$j+1$, and
+\begin{equation}\label{stretch}
+|\M_j(T)|\ge cH_j,\quad
+{\rm Lip}_{I_j}\mh_j\le CH_j^2/L_j^{22},\quad
+g_{j-1}/g_j\le C .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix $\tau$ within the cited threshold and at most $1/4$, and keep its \texttt{OldConsts} and $n_0$ throughout.
+Since
+$$
+\lambda_f=1,\quad s=t-T,\quad [-2\tau L_1^{12},0]\subset[-2L_1^{12},0],
+$$
+restriction of the first \texttt{WaveHyp} preserves the Lipschitz bound. The first conclusion applies to the
+flow of $\mh_1+E_1$.
+
+At a later step the cited theorem requires a bound for the full matrix on the preceding terminal interval. By
+\eqref{errors} and the already proved part of \eqref{stretch}, as in \texttt{matLipOn\_next} of \cite{lean},
+$$
+\begin{aligned}
+{\rm Lip}_{I_{j-1}}B
+&\le {\rm Lip}_{I_{j-1}}\mh_{j-1}+{\rm Lip}_{I_{j-1}}E_{j-1}\\
+&\le C H_p^2/\ell^{22}+H_p^2\ell^4 .
+\end{aligned}
+$$
+Thus we control the full preceding matrix. At $m_j\ge n_0$, $Q^{-m_j}\le Q^{-n_0}$ gives \texttt{WaveHyp}.
+Equation \eqref{prediction} gives \texttt{newMatrix}, since contraction leaves $\nu,s,O$ unchanged for a given
+history. Apply the second conclusion of \texttt{stretch} to $\mh_j+E_j$. The field \texttt{next} of
+\texttt{StretchConclusion} uses $\mh_j$ in the new flow frame for \eqref{old}. The other three fields yield
+\eqref{stretch}.
+\end{proof}
+
+The choice of $\tau$, $c,C$ and $n_0$ depends only on the joint wave constants. We choose the amplitude window
+and the field constants below before fixing $L_1$.
+\section{Localization and the projected fixed point}\label{sec:construction}
+We first estimate the error caused by cutting off the periodic wave. We then keep this wave fixed and vary all
+later amplitudes and profiles in a compact convex set.
+
+\subsection{Localization of the first strip}\label{base}
+
+\subsubsection{A mass estimate with a single moving cutoff}
+The following estimate will be used twice. It improves a small mass bound on an outer set to a much smaller
+one in an interior region initially free of mass. We first record a weighted cancellation.
+
+\begin{lemma}\label{lem:oddweighted}
+Suppose that $0\le P'\le C_0$ is compactly supported, $\int P'\le m_0$, and $A$ is a bounded measurable vector
+field satisfying
+$$
+|A(x)-A(y)|\le \Lambda |x-y|\left(w(x)+w(y)\right)
+$$
+for a bounded nonnegative measurable $w$. Then
+\begin{equation}\label{odd}
+\left|\int_{\R^2} P' A\cdot\U P'\right|
+\le C\Lambda\sqrt{C_0m_0}\int_{\R^2} wP' .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Set $k_{r,R}=k\ind_{A_{r,R}}$. By oddness and Fubini,
+$$
+\begin{aligned}
+\int P'A\cdot(k_{r,R}*P')
+&=\frac12\iint P'(x)P'(y)(A(x)-A(y))\cdot k_{r,R}(x-y)\dd x\dd y,\\
+\left|\int P'A\cdot(k_{r,R}*P')\right|
+&\le C\Lambda\int w(x)P'(x)\left(\int\frac{P'(y)}{|x-y|}\dd y\right)\dd x .
+\end{aligned}
+$$
+Here the truncated kernel is bounded, $P'\in L^1$ and the two weight terms agree after interchange. Letting
+$r\downarrow0$, $R\uparrow\infty$ is valid by $L^2$ convergence and $P'A\in L^2$. For $r>0$ the inner integral
+satisfies
+$$
+\begin{aligned}
+\int\frac{P'(y)}{|x-y|}\dd y
+&\le C_0\int_{|h|<r}\frac{\dd h}{|h|}
++\frac1r\int_{|x-y|\ge r}P'(y)\dd y\\
+&\le 2\pi C_0r+m_0/r .
+\end{aligned}
+$$
+Choose $r=\sqrt{m_0/(2\pi C_0)}$ if $m_0C_0>0$ and use $P'=0$ otherwise. No symmetry of $P'$ enters.
+\end{proof}
+
+\begin{lemma}\label{lem:masscut}
+Let $P$ be smoothly transported on $[0,T]$ by a smooth divergence-free velocity $u$. Let $0\le\zeta\le1$ be a
+cutoff with common compact spatial support, $C^1$ in time and $C^2$ in space, and suppose
+$$
+(\partial_t+u_0\cdot\nabla)\zeta\le0,\quad
+|\nabla\zeta|\le C_0/d_0,\quad |D^2\zeta|\le C_0/d_0^2
+$$
+for a continuous length $d_0=d_0(t)>0$. Set $P'=P\ind_{\mathcal B(t)}$ for a bounded measurable region
+$\mathcal B(t)$ containing $\operatorname{supp}\zeta(t)$. Assume $0\le P'\le C_0$ and $\int P'\le m_0\le1$ at
+every time. On $\operatorname{supp}\nabla\zeta$ suppose
+$$
+u-u_0=c\U P'+V+Z,\quad |c|\le C_0.
+$$
+Here $c=c(t)$ is spatially constant, and all fields and regions are measurable in space and time. For an
+integer $p\ge4$ set $m(t)=\int\zeta^p P$. If $m(0)=0$, then
+\begin{equation}\label{eq:masscut}
+m(t)^{2/p}\le C\int_0^t
+\left(\frac{p\sqrt{m_0}}{d_0^2}+
+\frac{\norm V_\infty+\norm Z_p}{d_0}\right)\dd s ,
+\end{equation}
+where the norms may be taken on the support of the cutoff gradient and $C$ depends only on $C_0$.
+\end{lemma}
+\begin{proof}
+Incompressibility and compact support of the test function give
+$$
+m'=\int P(\partial_t+u\cdot\nabla)\zeta^p
+\le\int P'\nabla(\zeta^p)\cdot(u-u_0) .
+$$
+Since $P=P'\ge0$ on the test support, the indicator is never differentiated. For $A=p\zeta^{p-1}\nabla\zeta$
+and $z_*=\max(\zeta(x),\zeta(y))$ we have
+$$
+|A(x)-A(y)|
+\le Cp\left((p-1)z_*^{p-2}+z_*^{p-1}\right)|x-y|/d_0^2 .
+$$
+Thus Lemma~\ref{lem:oddweighted} applies with $w=\zeta^{p-2}$ and $\Lambda=Cp^2/d_0^2$. By H\"older with
+respect to $P'\,dz$ and the bound $(P')^{p/(p-1)}\le C_0^{1/(p-1)}P'$,
+$$
+\int \zeta^{p-2}P'\le m^{1-2/p}m_0^{2/p},\quad
+\|\zeta^{p-1}P'\|_1+\|\zeta^{p-1}P'\|_{p/(p-1)}
+\le C m^{1-1/p}.
+$$
+Consequently, with the norms restricted as in the statement,
+$$
+m'\le C\frac{p^2}{d_0^2}\sqrt{m_0}\,m^{1-2/p}
++C\frac p{d_0}(\norm V_\infty+\norm Z_p)m^{1-1/p}.
+$$
+To integrate through zeros of $m$, set $m_\eta=(m+\eta)^{2/p}$ for $\eta>0$. Since $0\le m\le m_0\le1$, we
+obtain
+$$
+\begin{aligned}
+m_\eta'
+&\le C\left(\frac{m}{m+\eta}\right)^{1-2/p}
+\left(\frac{p\sqrt{m_0}}{d_0^2}
++m^{1/p}\frac{\norm V_\infty+\norm Z_p}{d_0}\right)\\
+&\le C\left(\frac{p\sqrt{m_0}}{d_0^2}
++\frac{\norm V_\infty+\norm Z_p}{d_0}\right).
+\end{aligned}
+$$
+Integrate from $m_\eta(0)=\eta^{2/p}$ and let $\eta\downarrow0$. This proves \eqref{eq:masscut}. The same
+proof applies to cutoffs absolutely continuous in time with integrably bounded time derivative on their common
+spatial support.
+\end{proof}
+
+\subsubsection{Cutting off the periodic lift}
+Set $R_{\rm cut}=\sigma^{-4}$ and $q_1^0(z)=\eta(z/R_{\rm cut})W_1(0,z)$ with a smooth radial $\eta$ between
+zero and one, equal to one on the unit ball and supported in the open ball of radius two. This datum is smooth
+by the initial regularity in the first strip theorem. Consider any smooth planar solution on $[0,T]$ with
+initial value $a_1q_1^0+\Theta^0$, where $\Theta^0$ is smooth, compactly supported and centrally even with
+$\norm{\Theta^0}_1+\norm{\Theta^0}_\infty\le C\sigma$. Write $q_1,\Theta$ for the two transported profiles, so
+$\theta=a_1q_1+\Theta$. Fix a smooth radial $\psi_1$ between zero and one, zero on $B_{\gamma/2}$ and one off
+$B_\gamma$. Set
+$$
+P_1=a_1(q_1-1),\quad \ma_1(t)=\der\U(P_1\psi_1)(t,0).
+$$
+\begin{proposition}\label{baseclaim}
+Uniformly over these solutions, for sufficiently large $L_1$,
+$$
+\sup_{0\le t\le T}\int_{B_\gamma}|P_1|\dd z\le e^{-M_1^2},
+\quad \norm{\ma_1-A_1}_\infty<\rho_1/2 .
+$$
+\end{proposition}
+\begin{proof}
+Write $f=q_1-W_1$ using the periodic lift. Both terms take values in $[0,1]$, so $|f|\le1$. The true velocity
+is odd, hence both transported profiles remain centrally even. By Lemma~\ref{weighted},
+$$
+u=b+a_1\U f+\U\Theta,\quad
+(\partial_t+u\cdot\nabla)f=-(a_1\U f+\U\Theta)\cdot\nabla W_1 .
+$$
+Area preservation, interpolation and \eqref{Lp} give $\norm{\U\Theta}_p\le Cp\sigma$ for $2\le p<\infty$. In
+particular $\norm{\U\Theta}_\omega\le C\sigma$. Set $h(t)=\norm{f(t)}_\omega$. Since $|\nabla\omega|\le
+C\omega$, integration by parts gives
+$$
+(h^2)'\le C\norm b_\infty h^2+
+C(1+\norm{\nabla W_1}_\infty)h\left(\norm{\U f}_\omega+\norm{\U\Theta}_\omega\right).
+$$
+Use $|f|^2\le |f|$ for the terms with $\U f,\U\Theta$ and weighted Cauchy--Schwarz. The boundary error from a
+cutoff at radius $R$ satisfies, for each solution, $|\mathrm{error}|\le C R^{-1}\sup_{[0,T]}\norm u_\infty
+\int_{|z|>R}\omega\dd z\longrightarrow0$. By Lemma~\ref{weighted} and the initial cutoff,
+$$
+h_\eta=(h^2+\eta^2)^{1/2},\quad
+h_\eta'\le C Q_1^{100}(h_\eta+\sigma),\quad
+h(0)^2\le\int_{|z|\ge R_{\rm cut}}\omega\dd z\la R_{\rm cut}^{-1}.
+$$
+Gronwall and $\eta\downarrow0$ give
+\begin{equation}\label{weakerr}
+\sup_t h(t)\le C e^{CTQ_1^{100}}\left(R_{\rm cut}^{-1/2}+\sigma\right)
+\le \sigma^{1/2}.
+\end{equation}
+Here $R_{\rm cut}^{-1/2}=\sigma^2$ and $TQ_1^{100}=o(Q_1^{300})$. Use $(W_1-1)\psi_1=W_1-1$ and differentiate
+away from the singularity to get $\ma_1-A_1=a_1\int_{\R^2}Dk(-z)\psi_1(z)f(z)\dd z$. Consequently
+$$
+\norm{\ma_1-A_1}_\infty
+\la \left(C_\gamma+\int_1^\infty r^{-2}\dd r\right)^{1/2}
+\sup_t h(t)\la_\gamma\sigma^{1/2}=o(\rho_1).
+$$
+
+For the mass bound set $P=1-q_1$. Let $\mathcal B(t)$ be the centered axis-parallel rectangle with half-widths
+$$
+l_1(t)=2+C_1 Q_1^{100}(T-t),\quad
+l_2(t)=3\gamma-\int_0^t F(s)\dd s ,
+$$
+where $C_1Q_1^{100}\ge\norm{b_1}_\infty$ and $F$ is as in \eqref{drift1}. By \eqref{drift1},
+$l_2\ge11\gamma/4$. The rectangle lies in the plateau of $W_1$ and has diameter at most $A=CQ_1^{101}$ for
+large $L_1$. On it $f=-P$, so for $P'=P\ind_{\mathcal B(t)}$ we have
+$$
+\int P'\le C A^{5/2}\sup_t h(t)\le\sigma^{1/3}=:m_0.
+$$
+Take a smooth nondecreasing cutoff $\varphi$ equal to zero up to $1/4$ and one from $1/2$ on. Use
+$\zeta(t,z)=\prod_{i=1}^2\varphi\left((l_i(t)-|z_i|)/\gamma\right)$. We have $\zeta|_{B_\gamma}=1$,
+$P(0)|_{\mathcal B(0)}=0$ by $A<R_{\rm cut}$ and, on each transition,
+$$
+(\partial_t+b\cdot\nabla)(l_i(t)-|z_i|)
+=l_i'(t)-\operatorname{sign}(z_i)b_i\le0.
+$$
+Thus Lemma~\ref{lem:masscut} applies with $u_0=b$, $d_0=\gamma$ and
+$$
+u-b=-a_1\U P'+V+Z,\quad
+V=a_1\U(f\ind_{\mathcal B(t)^c}),\quad Z=\U\Theta .
+$$
+On the support of $\nabla\zeta$, $|V|\le C(A^{3/2}\gamma^{-1}+A^{1/2})h(t)$. Indeed, Cauchy--Schwarz uses
+separation by $\gamma/4$ locally and \eqref{tail} in the exterior. The squared dual kernel norms are bounded
+by
+$$
+C A^3\int_{\gamma/4}^\infty r^{-3}\dd r\la A^3/\gamma^2,\quad
+C A^2\int_{2A}^\infty r^{-2}\dd r\la A.
+$$
+Taking $p=\lceil M_1^2\rceil$ in \eqref{eq:masscut} gives
+$$
+\left(\int_{B_\gamma}P\dd z\right)^{2/p}\le
+C_\gamma T\left(p\sigma^{1/6}+A^{3/2}\sigma^{1/2}+p\sigma\right)\le e^{-4}
+$$
+uniformly in time. The final inequality uses $\sigma=e^{-Q_1^{300}}$ and only fixed powers of $Q_1$ outside
+the small factors. Raising to $p/2$ absorbs the bounded factor $a_1$ and proves the claim.
+\end{proof}
+\subsection{Choosing the data}\label{choice}
+
+\subsubsection{A compact product}
+Keep $a_1,q_1^0$ fixed. For $j\ge2$ let the amplitudes and profiles vary independently. Use the amplitude
+intervals
+\begin{equation}\label{amps}
+\sigma e^{-C_2 L_{j-1}}\le a_j\le \sigma e^{-c_2 L_{j-1}}
+\end{equation}
+with $C_2$ sufficiently large and $c_2>0$ sufficiently small that \eqref{old} places $\widetilde a_j$ in this
+interval. Indeed $\log H+\sqrt\ell=o(\ell)$. Then
+\begin{equation}\label{smalltail}
+\sum_{i>j}a_i\le\sigma e^{-c_2 L_j/2}\quad(j\ge1).
+\end{equation}
+Indeed the consecutive upper bounds have ratio $e^{-c_2(L_i-L_{i-1})}\le1/2$. For $L_1$ large,
+$$
+\begin{aligned}
+\sum_{i>j}a_i&\le2\sigma e^{-c_2L_j}\le \sigma e^{-c_2 L_j/2},\\
+\sum_{l>i+1}a_l&\le\sigma e^{-c_2 L_{i+1}/2}\le \sigma e^{-C_2L_i}\le a_{i+1},
+\quad\sum_{l>i}a_l\le 2a_{i+1}.
+\end{aligned}
+$$
+Choose $0<c_1<c_2/4$ and $C_G$ large enough for the kernel and Taylor estimates. They depend only on the
+kernels, wave constants and amplitude bounds, so this precedes the choice of $C_i$ and the strip thresholds.
+
+For $q_j^0$ impose the range, evenness, support and plateau in \eqref{match} and the derivative bounds of the
+local strip theorem. At this stage we impose neither the equation nor the matching condition. As in
+\cite[Sections 5.2 and 13.5]{S}, replace the thresholds $L(m)$ by their running maxima. Fix
+$m_0\ge\max(7,n_0)$, where $n_0$ is given by Lemma~\ref{growth}, and take $L_1$ large enough to allow $m_0$.
+Set
+$$
+m_j=\max\{m\in\mathbb N:m_0\le m\le j+m_0,\ L_j\ge L(m)\}.
+$$
+The set contains $m_0$ and
+$$
+j\ge i-m_0,\quad L_j\ge L(i),\quad i\ge m_0
+\quad\Longrightarrow\quad m_j\ge i .
+$$
+Thus $m_j\to\infty$ at any threshold growth rate. Impose
+$$
+w_j^i\norm{D^iq_j^0}_\infty\le
+\begin{cases}
+\min(C_i,B_{j,m_j,i}) & 0\le i\le m_j,\\
+B_{j,m_j,i} & i>m_j .
+\end{cases}
+$$
+Enlarge both bounds to include one even smooth cutoff of $z/w_j$ supported in $B_1$ in scaled variables and
+equal to one on $B_{3\gamma}$, possible since $3\gamma<1$. Each factor is closed and convex. At fixed $j$ the
+order $i+1$ bound gives equicontinuity at order $i$ on the common support, hence compactness in all derivative
+norms by Arzel\`a--Ascoli and diagonal extraction.
+
+Use the product $\mathcal X$ of these sets and intervals. The map $\mathcal X\ni (a_j,q_j^0)_{j\ge2}
+\longmapsto \theta_0=\sum_{j\ge1}a_j q_j^0$ is continuous in all $H^i$. In fact for each fixed $i$ and all
+sufficiently large $j$, $a_j\norm{D^i q_j^0}_\infty \le C_i\sigma^{1-i}\exp(-c_2 L_{j-1}+i\sqrt{L_{j-1}})$.
+Fixing $L_1,\sigma$ first, the exponent is at most $-c_2L_{j-1}/2$ eventually. Use $B_{j,m_j,i}$ for the
+finite exceptions. Moreover $\log(R_b w_j/\sigma)=-.999\sqrt\ell+1000(\log L)^2\longrightarrow-\infty$,
+uniformly over $j\ge2$ as $L_1$ increases. Thus
+$$
+\bigcup_{j\ge2}\operatorname{supp}q_j^0\subset B_\sigma,\quad
+\sum_{j\ge2}\sup_{\mathcal X}a_j\norm{q_j^0}_{H^i}
+\le C_{i,\sigma}\sum_{j\ge2}\sup_{\mathcal X}a_j\norm{q_j^0}_{C^i}<\infty .
+$$
+The series is a uniform limit of continuous finite sums. Local constancy of each summand at zero and termwise
+differentiation give, for $|\alpha|\ge1$, $z\ne0$,
+$$
+D^\alpha\theta_0(0)=\sum_{j\ge1}a_jD^\alpha q_j^0(0)=0,\quad
+\theta_0(0)-\theta_0(z)=\sum_{j\ge1}a_j(1-q_j^0(z))>0 .
+$$
+Indeed all the summands in the difference are nonnegative, and $z$ lies outside the support of $q_j^0$ for
+every sufficiently large $j$.
+
+\subsubsection{A map on arbitrary candidates}
+Assume for contradiction that all these data generate smooth solutions through time $T$. For each candidate
+transport the profiles by its common flow and set
+$$
+P_i=\sum_{l\le i} a_l(q_l-1),\quad v_i^+=\sum_{l>i}a_lq_l,\quad
+\theta=\sum_{l\ge1}a_lq_l .
+$$
+Thus $P_i\le0$ and all profiles are even. Subsection~\ref{sec:smooth} gives compactness of the solution family
+in every $C([0,T],H^m)$. The common velocity bound gives a common bounded support for $q_i,v_i^+,\theta$. Each
+$P_i$ is constant outside that set.
+
+For convergent candidates Sobolev embedding gives $u_n\to u$ uniformly with all spatial derivatives. For their
+backward trajectories $X_n,X$ and $0\le s\le t$,
+$$
+\begin{aligned}
+X_n(s;t,z)&=z-\int_s^t u_n(r,X_n(r;t,z))\dd r,\\
+|X_n(s;t,z)-X(s;t,z)|
+&\le T\norm{u_n-u}_\infty
++\norm{\nabla u}_\infty\int_s^t |X_n(r;t,z)-X(r;t,z)|\dd r .
+\end{aligned}
+$$
+Gronwall gives uniform convergence, including at $s=0$. For $i\ge1$, the chain rule gives, with tensor
+contractions understood,
+$$
+\begin{aligned}
+\partial_s D_z^i X_n&=(D u_n)(s,X_n)D_z^iX_n+\mathcal R_{n,i},\\
+\mathcal R_{n,i}&=
+\sum_{\substack{\pi\ \text{partition of }\{1,\ldots,i\}\\|\pi|\ge2}}
+(D^{|\pi|}u_n)(s,X_n)\left[D_z^{|A|}X_n:A\in\pi\right].
+\end{aligned}
+$$
+The remainder converges inductively, using one further velocity derivative for the moving argument. The
+terminal derivatives are fixed, so Gronwall gives convergence at order $i$. Composing $q_i^0,\theta_0$ with
+$X_n(0;t,\cdot)$ for the respective candidates gives continuity for $q_i,\theta$ and hence for
+$P_i,v_i^+=\theta-\sum_{l\le i}a_l q_l$ at every order.
+
+At step $i$ set $r_i=\gamma\delta_i$, let $\psi_i$ be a fixed smooth radial cutoff scaled to be zero on
+$B_{r_i/2}$ and one off $B_{r_i}$, with values in $[0,1]$, and set
+\begin{equation}\label{project}
+\ma_i=\der\U(P_i\psi_i)(t,0),\quad
+\M_i=\mh_i+\Pi_i(\ma_i-\mh_i).
+\end{equation}
+The observations are trace free by incompressibility. For $i=1$ the radius is constant. For $i\ge2$ continuous
+dependence of the preceding flow gives
+$$
+r_{\min}=\min_{\mathcal X\times[0,T]}r_i>0,\quad
+\ma_i=\int Dk(-z)P_i\psi_i\dd z,\quad
+|Dk(-z)P_i\psi_i|\la |z|^{-3}\ind_{\{|z|\ge r_{\min}/2\}} .
+$$
+Dominated convergence gives joint continuity and hence continuity into $C([0,T])$ by compactness.
+
+To define $\Pi_i$, let $\pi$ be projection onto the radius $\rho_i$ ball in the trace-free matrix space. For a
+continuous trace-free path $A$, set $A_0=\pi\circ A$ and $s_i=\min I_i$. Let $\mathcal C_i$ be the set of
+continuous trace-free paths on $I_i$ satisfying both bounds of \eqref{errors}. Choose
+$$
+A_{\rm min}\in\mathcal C_i,\quad
+\norm{A_{\rm min}-A_0}_{L^2(I_i)}
+=\min_{D\in\mathcal C_i}\norm{D-A_0}_{L^2(I_i)}.
+$$
+The Lipschitz and size bounds make $\mathcal C_i$ compact in the uniform norm. It is convex and contains zero.
+Hilbert projection gives unique continuous representatives and
+$$
+\norm{A_{\rm min}-\widetilde A_{\rm min}}_{L^2(I_i)}
+\le\norm{A_0-\widetilde A_0}_{L^2(I_i)}.
+$$
+On the compact image this implies uniform convergence for uniformly convergent inputs. Extend to earlier times
+by
+$$
+(\Pi_i A)(t)=
+\begin{cases}
+\pi\left(A_0(t)+A_{\rm min}(s_i)-A_0(s_i)\right),&0\le t<s_i,\\
+A_{\rm min}(t),&s_i\le t\le T .
+\end{cases}
+$$
+The pieces agree at $s_i$. This gives a continuous map which fixes every path already satisfying
+\eqref{errors}, as in \cite[(5.5)]{S}. At $i=1$ we start with $\mh_1=A_1$ in the wave notation of
+Subsection~\ref{inputs}.
+
+To go from $j-1$ to $j$, compute the quantities of Subsection~\ref{inputs} and $\widetilde a_j$. At $z=\delta
+O(X,Y)\tr$ on the square in \eqref{fields}, use the near kernels oriented by $O$ and set
+\begin{equation}\label{truefields}
+\begin{aligned}
+V_0^o&=\delta^{-1}O\tr\left[\U(P_{j-1}\ind_{\Omega_{D_*}^c})(z)
+-Bz+a_j(\U-K_{\delta d})q_j(z)\right],\\
+V_1&=\delta^{-1}O\tr(\U-K_{\delta d_1})v_j^+(z).
+\end{aligned}
+\end{equation}
+The physical cutoff is a rotated product cutoff. Set $Z=(X,Y)\tr$ and $\widetilde f(Z)=f(\delta OZ)$. In the
+notation of \cite[(2.2)]{S} the oriented potential satisfies
+$$
+G^O_{\delta d}(\delta OZ)=\delta^{-1}G_d(Z),\quad
+(G^O_{\delta d}*f)(\delta OZ)=\delta(G_d*\widetilde f)(Z).
+$$
+The Jacobian in the convolution is $\delta^2$. Applying $J\nabla_z$ and then differentiating once more at the
+origin gives
+$$
+(K^O_{\delta d}f)(\delta OZ)=O K_d\widetilde f(Z),\quad
+\der(K^O_{\delta d}f)(0)=\delta^{-1}O D_Z(K_d\widetilde f)(0)O\tr .
+$$
+Here $JO=OJ$ and the product cutoff rotates with $O$. We suppress the superscript. In \eqref{truefields}
+$a_j,q_j$ are inputs and $B$ may differ from $\ma_{j-1}$. Since $B_*\ge1/2$ and $R_b\ll D_*$,
+$$
+|z|\le 2\sqrt2\,\delta R_b,\quad
+y\notin\Omega_{D_*}\ \Longrightarrow\
+|y|\ge\delta D_*/2,\quad |z-y|\ge\delta D_*/4 .
+$$
+For fixed $j$ the frames and side lengths depend continuously on $\mathcal X\times[0,T]$ with $\inf\delta>0$.
+For converging parameters, boundedness of the rectangles and null boundaries give
+$$
+\ind_{\Omega_n}\to\ind_\Omega\quad\text{a.e.},\quad
+|\Omega_n\mathbin\triangle\Omega|\to0,\quad
+\int_{\Omega_n\mathbin\triangle\Omega}|D^i k(z-y)|\dd y
+\le C_{i,j}|\Omega_n\mathbin\triangle\Omega|
+$$
+on the separated square for all sufficiently large $n$. At infinity an even bounded source may have a constant
+tail. For $S\ge2|z|$, $n\ge1$, \eqref{tail} and \eqref{ker1} give
+$$
+\begin{aligned}
+\left|\int_{|y|>S}(k(z-y)-k(-y))f(y)\dd y\right|
+&\le C\norm f_\infty |z|/S,\\
+\int_{|y|>S}|D^n k(z-y)f(y)|\dd y
+&\le C_n\norm f_\infty\int_S^\infty r^{-1-n}\dd r
+\le C_n\norm f_\infty S^{-n}.
+\end{aligned}
+$$
+The other kernels in \eqref{truefields} are regular at the origin. Thus those fields depend jointly
+continuously on candidate and time in the smooth topology. They are odd and divergence free by symmetry and
+$\operatorname{tr}B=0$.
+
+Set $h(t,x)=\sigma^{-1}v_j^+(t,\sigma x)$, $\delta^\circ=\delta/\sigma$. Area preservation gives
+$|\operatorname{supp}v_j^+|\le C\sigma^2$. Thus
+$$
+\norm h_1+\norm h_\infty\le C e^{-c_2 L/2},\quad
+V_1=(\delta^\circ)^{-1}O\tr(\U-K_{\delta^\circ d_1})h(\delta^\circ O(X,Y)\tr).
+$$
+Use physical lengths in kernel subscripts and set $r=\delta^\circ d_1$. By \eqref{old}, $|\log\delta^\circ|\le
+C\ell$. The order zero integral costs
+$$
+\norm h_\infty\int_{|y|\le1}(r+|y|)^{-2}\dd y+\norm h_1
+\la_\gamma (1+\ell)\norm h_\infty+\norm h_1 .
+$$
+For $n\ge1$, \eqref{ker2} and
+$$
+(\delta^\circ)^n\int_{\R^2}(r+|y|)^{-2-n}\,dy
+=\frac{2\pi d_1^{-n}}{n(n+1)}
+$$
+give the bound uniformly in $\delta^\circ$. Including the exterior factor $(\delta^\circ)^{-1}$ and the
+rotations, we obtain $\norm{D^n V_1}_\infty \le C_\gamma^{n+1}(n!)^2(1+\ell)\exp(C\ell-c_2L/2)$. Since
+$\ell=L^{4/5}$ and $c_1<c_2/4$, this proves the second estimate of \eqref{fields} at every order with a single
+fixed base.
+
+Let $\mathcal V_0$ be the set of odd divergence-free fields on the square satisfying the first estimate of
+\eqref{fields}. As for $\Pi_i$, convexity, nonemptiness and compactness in the smooth topology by diagonal
+extraction give a unique projection
+$$
+V_0=\operatorname*{arg\,min}_{V\in\mathcal V_0}\norm{V-V_0^o}_2,\quad
+V_{0,n}^o\to V_0^o\text{ in }L^2
+\ \Longrightarrow\ V_{0,n}\to V_0\text{ in }C^\infty.
+$$
+Thus $V_0$ is continuous in the candidate and in time.
+
+Assume continuity of the matrices through $j-1$. Continuous dependence of the linear flows and $g>0$ give
+continuity of $B,b_0,O$. The history map $\mathcal X\longrightarrow\mathfrak h_j(\mathcal X),\quad
+x\longmapsto \mathfrak h_j(x)=(B,b_0,V_0,V_1)$ has compact image in the topology of Subsection~\ref{inputs}.
+All histories satisfy \eqref{old} and \eqref{fields}. Use the continuous selection of initial profiles and
+matrices on this image, then \eqref{prediction} and \eqref{project}. Lemma~\ref{growth} gives admissibility at
+the next step for every projected error. No continuity of $W$ in the candidate is required. By \eqref{amps}
+and the derivative bounds chosen before the histories, $\mathcal T:\mathcal X\to\mathcal X,\quad
+x\mapsto(\widetilde a_j(x),\widetilde q_j^0(x))_{j\ge2}$ is coordinatewise continuous, hence continuous in the
+product topology. This product is nonempty, compact and convex in a locally convex space. Schauder--Tychonoff
+gives $x_*=\mathcal T(x_*)$.
+
+\subsubsection{Scale comparisons at the fixed point}
+We now have $a_j/\delta_j=\nu_j$ for $j\ge2$. In particular $a_i/r_i\le C_\gamma H_i$ for every $i$. We will
+use the following bounds.
+\begin{equation}\label{tiny}
+\begin{aligned}
+\delta_j/\delta_{j-1}&\le e^{-.9\sqrt\ell},&
+|\log\delta_j|&\le Q_1^{300}+C\ell\le Q_j^{192}+C\ell,\\
+M_{j-1}&=Q_j^{6400},&
+Q_j^C&=o(D_j^\varepsilon)\quad(C,\varepsilon>0\text{ fixed}).
+\end{aligned}
+\end{equation}
+For $j>2$, the first estimate follows from
+$$
+\frac{\delta_j}{\delta_{j-1}}
+=\exp(-\sqrt\ell+\ell^{2/5})\frac{g_{j-2}}{g_{j-1}}
+\le C\exp(-\sqrt\ell+\ell^{2/5})
+$$
+by \eqref{stretch}. For $j=2$, $\delta_2/\delta_1\le L_2\sigma e^{-\sqrt{L_1}}$. By \eqref{old} and $\log
+Q_1\le(16/25)\log Q_j$, $|\log\delta_j|\le Q_1^{300}+\sqrt\ell+|\log g| \le Q_j^{192}+C\ell$. In particular
+for fixed $A,c>0$,
+$$
+\sup_{t\in[0,T]}\delta_j(t)^{-A}e^{-c\sqrt{M_j}}
+\le\exp\left(A(Q_j^{192}+C\ell)-cQ_j^{5000}\right).
+$$
+Thus fixed inverse powers of $\delta_j$ are harmless against $e^{-c\sqrt{M_j}}$. Against a power of $D_j^{-1}$
+we shall instead use the ratio of successive widths.
+\section{Removing the projections and proving finite lifespan}\label{sec:comparison}
+
+\subsection{Restoring the fields on the plane}\label{restoration}
+
+For the fixed point we prove inductively
+\begin{equation}\label{ind}
+\mu_i:=\sup_t\int_{B_{r_i(t)}}|P_i|\dd z\le e^{-M_i/30},\quad
+\norm{\ma_i-\mh_i}_\infty<\rho_i/2,\quad \M_i=\ma_i .
+\end{equation}
+We adapt the comparisons of \cite[Sections 4--5]{S}, allowing $|\log\delta_j|$ to exceed $O(\ell)$. We first
+control the observed strain, then verify the field bounds before comparing the transported scalars.
+
+\subsubsection{A summable bound for the observed strain}
+\begin{lemma}\label{derivative}
+Assume the mass bounds of \eqref{ind} for $i<j$. Then $\operatorname{Lip}_{[0,T]}\ma_j\le C_\gamma H_j^2$.
+\end{lemma}
+\begin{proof}
+At a fixed time write $F=\theta-\theta(t,0)$ and for $r=2^k r_j/2$, $k=0,1,\ldots$, set
+$$
+Z(r)=r^{-2}\left(\norm{P_j}_{L^2(B_{2r})}+\norm F_{L^2(B_{2r})}\right).
+$$
+For $r\ge r_1/2$, $Z(r)\la1/r$. For $r_{i+1}/2\le r<r_i/2$, $i<j$, use $q_l(t,0)=1$,
+\eqref{amps}--\eqref{smalltail} and the fixed point relation to get
+$$
+\begin{aligned}
+\norm{P_i}_{L^2(B_{2r})}&\le C\sqrt{\mu_i}\la r_{i+1}^2,\\
+\norm{P_j-P_i}_\infty+\norm{F-P_i}_\infty
+&\le 2\sum_{l>i}a_l\le4a_{i+1}\la_\gamma H_{i+1}r_{i+1}.
+\end{aligned}
+$$
+Multiplying the second line by $Cr$ to take the local $L^2$ norm gives
+$$
+Z(r)\le C_\gamma\left[(r_{i+1}/r)^2+H_{i+1}r_{i+1}/r\right],
+\quad \sum_r Z(r)\le C_\gamma \sum_{i\le j}H_i\le C'_\gamma H_j .
+$$
+To justify the small mass comparison here, \eqref{tiny} gives
+$$
+\sqrt{\mu_i}\,r_{i+1}^{-2}
+\le C_\gamma\exp\left(-Q_{i+1}^{6400}/60+
+2Q_{i+1}^{192}+CL_i\right)=o(1).
+$$
+The summation uses only
+$$
+\sum_{r\ge r_1/2}\frac1r\le\frac4{r_1},\quad
+\sum_{r\ge r_{i+1}/2}\left(\frac{r_{i+1}}r\right)^a
+\le\frac{2^a}{1-2^{-a}}\quad(a=1,2),\quad
+\frac{H_i}{H_{i+1}}=\frac1{Q_{i+1}}\le\frac12 .
+$$
+Since constants have zero velocity, $u=\U F$. The part from $B_{2r}$ costs at most $Cr^2Z(r)$ in $L^2(B_r)$.
+On each outer annulus $s\le|y|<2s$ with $s\ge2r$, subtract the value at the origin by evenness. For $|z|\le r$
+the contribution is bounded by
+$$
+Cr s^{-3}\int_{s\le|y|<2s}|F(y)|\dd y
+\le Cr s^{-2}\norm F_{L^2(B_{2s})}\le CrZ(s).
+$$
+The square root of the area of $B_r$ is $O(r)$. Consequently
+$$
+\norm u_{L^2(B_r)}
+\le Cr^2\left(Z(r)+\sum_{s\ge2r}Z(s)\right)\le C_\gamma H_jr^2.
+$$
+
+Set $K_j(t,z)=Dk(-z)\psi_j(t,z)$. Using the transport equation for $P_j$ and integrating by parts
+componentwise gives
+$$
+\frac{d}{dt}\ma_j
+=\int P_j Dk(-z)\partial_t\psi_j\dd z+
+\int P_j(u\cdot\nabla_z)K_j\dd z .
+$$
+We justify the integration at infinity below. The first integrand is supported on $r_j/2\le|z|\le r_j$. There
+$|\partial_t\psi_j|\le C|\dot r_j/r_j|$ and $|Dk(-z)|\le Cr_j^{-3}$. Hence
+$$
+\left|\int P_j Dk(-z)\partial_t\psi_j\dd z\right|
+\le C|\dot r_j/r_j|r_j^{-2}\norm{P_j}_{L^2(B_{r_j})}
+\le C_\gamma H_j^2,
+$$
+since $\dot r_j/r_j=-\chi$ for $j\ge2$, and $r_1$ is fixed. On the annulus of radius $r$ the derivative of
+$K_j$ is bounded by $Cr^{-4}$. The second integral on that annulus is therefore bounded by
+$$
+Cr^{-4}\norm{P_j}_{L^2(B_{2r})}\norm u_{L^2(B_{2r})}
+\le C_\gamma H_j Z(r).
+$$
+Summing proves the assertion. One can first integrate in time with an outer cutoff. Its boundary error has the
+same estimate on the last annulus and tends to zero by $Z(r)\le C/r$ there.
+\end{proof}
+
+More explicitly, the preceding mass bounds suffice to give
+$$
+{\rm Lip}_{I_j}(\ma_j-\mh_j)
+\le (C_\gamma+CL_j^{-22})H_j^2\le H_j^2L_j^4 .
+$$
+Thus the Lipschitz bound in \eqref{errors} uses only earlier masses. For $j=1$ there are none. By
+\eqref{smalltail},
+$$
+\Theta^0=\sum_{i>1}a_iq_i^0,\quad \operatorname{supp}\Theta^0\subset B_\sigma,\quad
+\norm{\Theta^0}_1+\norm{\Theta^0}_\infty\le
+(1+\pi\sigma^2)\sum_{i>1}a_i\la\sigma .
+$$
+Proposition~\ref{baseclaim} now gives \eqref{ind} at $j=1$.
+
+\subsubsection{The older scalar}
+Assume \eqref{ind} for $i<j$ with $j\ge2$. Suppress $j$ as in Subsection~\ref{inputs}. Write
+$$
+P=P_{j-1},\quad q=q_j,\quad a=a_j,\quad
+a\ve=\sum_{i>j}a_i,\quad a\ve v=v_j^+,\quad r_*=r_{j-1},\quad\psi=\psi_{j-1}.
+$$
+Here $0<\ve\le e^{-cL}$ by \eqref{amps}--\eqref{smalltail}. We have $u=\U(P+aq+a\ve v)$, $-C\le P\le0$, $0\le
+q,v\le1$. The last two functions have support of bounded area at all times. By \eqref{tiny},
+\begin{equation}\label{oldmass}
+\delta/r_*\le C_\gamma D^{-900},\quad
+\int_{B_{r_*}} |P|\dd z\le e^{-\sqrt M},\quad
+\der\U(P\psi)(0)=B .
+\end{equation}
+Indeed $M_{j-1}=Q^{6400}$ and $\sqrt M=Q^{5000}$. At time zero,
+$$
+\begin{aligned}
+Cw_j D_* Q^{500}\ll r_*(0)&\ \Longrightarrow\
+P|_{\Omega_{2D_*}(0)}=0,\\
+R_{b,j+1}w_{j+1}\ll w_j&\ \Longrightarrow\
+v|_{\{|Y|\ge\gamma\}}=0,\quad q|_{\{|Y|\ge3\}}=0 .
+\end{aligned}
+$$
+Here we used the older plateaus, the decreasing supports and \eqref{match}.
+
+Set $V_{\rm old}=\U(P\psi)$. On $|z|\le r_*/4$ we claim for $n\ge2$
+\begin{equation}\label{taylor}
+\delta^{n-1}|D^n V_{\rm old}(z)|
+\le C^{n+1}n! Q^{100}(\delta/r_*)^{n-1}.
+\end{equation}
+Indeed the telescoping identity of \cite[Section 5.4]{S} is
+$$
+P\psi=\sum_{i<j} a_i(q_i-1)\psi_i+
+\sum_{2\le i<j}P_{i-1}(\psi_i-\psi_{i-1}).
+$$
+Each coefficient telescopes to $\psi_l+\sum_{i=l+1}^{j-1}(\psi_i-\psi_{i-1})=\psi$. Since $|z-y|\ge|y|/2$ on
+the sources, \eqref{ker1} yields, after removing $C^{n+1}n!$,
+$$
+\begin{aligned}
+a_i\int_{|y|\ge r_i/2}|y|^{-2-n}\dd y&\le C^{n+1} a_i r_i^{-n},\\
+\int_{r_i/2\le |y|\le r_{i-1}}
+|P_{i-1}(y)||y|^{-2-n}\dd y&\le C^{n+1}\mu_{i-1}r_i^{-2-n}.
+\end{aligned}
+$$
+Thus the normalized sum, up to an enlarged $C^{n+1}n!$, is bounded by
+$$
+\sum_{i<j}\frac{a_i}{r_i}\left(\frac\delta{r_i}\right)^{n-1}
++\sum_{2\le i<j}\frac{\mu_{i-1}}{r_i^3}
+\left(\frac\delta{r_i}\right)^{n-1}
+\la_\gamma H_p(\delta/r_*)^{n-1}.
+$$
+Indeed $r_i\ge r_*$ and $a_i/r_i\le C_\gamma H_i$. For $i\ge2$, \eqref{tiny} and the mass bound at step $i-1$
+give
+$$
+\frac{\mu_{i-1}}{r_i^3}
+\le C_\gamma\exp\left(-Q_i^{6400}/30+3Q_i^{192}+CL_{i-1}\right)\le1 .
+$$
+Since each $H_i\ge1$ and $\sum_{i<j}H_i\le2H_p\le2Q^3$, this proves \eqref{taylor}. Oddness and
+\eqref{oldmass} give the first two Taylor coefficients $V_{\rm old}(0)=0$ and $D V_{\rm old}(0)=B$. Thus
+\begin{equation}\label{linear}
+\delta^{-1}|V_{\rm old}(z)-Bz|\le D_*^{-2}
+\quad (|z|\le\delta D_*),
+\end{equation}
+by the integral remainder estimate
+$$
+\begin{aligned}
+\delta^{-1}|V_{\rm old}(z)-Bz|
+&\le\delta^{-1}|z|^2\int_0^1(1-t)|D^2V_{\rm old}(tz)|\dd t\\
+&\le C Q^{100}(|z|/\delta)^2\delta/r_*.
+\end{aligned}
+$$
+Here $Q^{100}D_*^4\delta/r_*\le C_\gamma Q^{100}D^{-500}\to0$.
+
+On the observation square, Taylor's formula and \eqref{taylor} bound the normalized remainder by
+$$
+\frac{d^n|D_Z^n[\delta^{-1}O\tr(V_{\rm old}(\delta OZ)-B\delta OZ)]|}{C^{n+1}n!}
+\le Q^{100}(\delta/r_*)\!
+\begin{cases}
+C R_b^2 & n=0,\\
+C R_b d & n=1,\\
+d^2(d\delta/r_*)^{n-2} & n\ge2 .
+\end{cases}
+$$
+This is $o(D^{-9/10})$ uniformly in $n$, since $d\delta/r_*\le1$, $R_b=DQ^{1000}$ and $\delta/r_*\la_\gamma
+D^{-900}$. To replace $P\psi$ by $P\ind_{\Omega_{D_*}^c}$, note that
+$$
+B_{\delta D_*/2}\subset\Omega_{D_*}
+\subset B_{C\delta D_*Q^{500}}\subset B_{r_*/2}.
+$$
+The difference has mass at most $\mu_{j-1}$ in $B_{r_*}\setminus\Omega_{D_*}$, separated by $c\delta D_*$. By
+\eqref{ker1} the normalized $n$th derivative times $d^n$ costs at most
+$$
+C^{n+1}n!\mu_{j-1}\delta^{n-1}d^n(\delta D_*)^{-2-n}
+=C^{n+1}n!\mu_{j-1}\delta^{-3}D_*^{-2}(d/D_*)^n.
+$$
+Now $\mu_{j-1}\delta^{-3}=o(1)$ by \eqref{oldmass} and \eqref{tiny}. The constants exponential in $n$ are
+absorbed into a single choice of $C_G$.
+
+\subsubsection{Mass entering the larger rectangle}
+Set $P_{\rm in}=P\ind_{\Omega_{D_*}}$. We prove
+\begin{equation}\label{inner}
+\sup_t\norm{P_{\rm in}}_1\le e^{-M^2}.
+\end{equation}
+For a smooth nonincreasing cutoff $\vartheta$ on $[0,\infty)$, equal to one up to $1$ and zero from $3/2$ on,
+use $\zeta=\vartheta\left(|X|/(B_*D_*)\right)\vartheta\left(|Y|/D_*\right)$. Thus $\zeta|_{\Omega_{D_*}}=1$
+and for $\mathcal B=\Omega_{2D_*}$,
+$$
+\operatorname{dist}(\operatorname{supp}\zeta,\mathcal B^c)\ge c\delta D_*,
+\quad |D_z^i\zeta|\la(\delta D_*)^{-i}\quad(i=1,2)
+$$
+by $B_*\ge1/2$. Since $\calA Y=0$, it suffices to check on the horizontal transition
+$$
+\calA(|X|/B_*)=B_*^{-1}\left[(2+2Q^{100})|X|/B_*+
+\operatorname{sign}(X)b_*Y\right]\ge0
+$$
+since $|X|/B_*\ge D_*$, $|Y|\le3D_*/2$ and $|b_*|\le C H_p$. The nonincreasing horizontal cutoff thus
+contributes with the required sign. The same argument applies with $D_*$ replaced by $D$ and any fixed
+enlargement factors strictly between one and two.
+
+By \eqref{oldmass}, $\mathcal B(t)\subset B_{r_*/2}$, since its radius is at most $C\delta D_* Q^{500}$. Apply
+Lemma~\ref{lem:masscut} to $-P\ge0$, with $P'=-P\ind_{\mathcal B(t)}$, $m_0=e^{-\sqrt M}$, comparison velocity
+$Bz$ and length $\delta D_*$. The initial mass vanishes as above. As $\psi=0$ throughout $\mathcal B(t)$,
+$$
+u-Bz=-\U P'+V+Z,\quad
+V=V_{\rm old}-Bz+\U\left(P(1-\psi)\ind_{\mathcal B(t)^c}\right),\quad
+Z=a\U(q+\ve v).
+$$
+The radius bound for $\mathcal B$ includes the factor $Q^{500}$, so we use \eqref{taylor} there to get
+$$
+\delta^{-1}|V_{\rm old}-Bz|
+\le C Q^{1100}D_*^2(\delta/r_*)\le D_*^{-2}.
+$$
+The complementary source in $V$ has mass at most $m_0$ and distance at least $c\delta D_*$ from the cutoff
+gradient. Thus on the support of $\nabla\zeta$ $|V|\le \delta D_*^{-2}+C(\delta D_*)^{-2}m_0,\quad \norm
+Z_p\le Cpa$ by \eqref{Lp} and the area bounds for $q,v$. Since $a/\delta=\nu\le H$, taking $p=\lceil
+M^2\rceil$ in \eqref{eq:masscut} gives
+$$
+\norm{P_{\rm in}(t)}_1^{2/p}\le
+CT\sup_{[0,T]}\left(
+\frac{p e^{-\sqrt M/2}}{(\delta D_*)^2}
++D_*^{-3}+\frac{e^{-\sqrt M}}{(\delta D_*)^3}
++\frac{pH}{D_*}\right)\le e^{-4}.
+$$
+By \eqref{tiny} the two types of error obey
+$$
+\begin{aligned}
+CTp(\inf\delta)^{-3}e^{-\sqrt M/2}
+&\le\exp\left(-\sqrt M/2+3(Q^{192}+C\ell)+O(\log Q)\right)=o(1),\\
+CTpH/D_*&\la Q^{20004}D^{-100}=o(1).
+\end{aligned}
+$$
+One threshold in $L_1$ thus suffices. Raising to $p/2$ gives $e^{-2p}\le e^{-M^2}$.
+\subsubsection{The far velocity of the current strip}
+On $|X|+|Y|\le D_*^{3/4}$, separation and \eqref{linear} imply $|\U(P-P_{\rm in})-Bz|\le \delta
+D_*^{-2}+C\delta^{-2}e^{-\sqrt M}$. Let $\Phi_{s,t}(z)$ be the position at $s$ of the trajectory ending at $z$
+at a fixed time $t$. By Minkowski and area preservation,
+$$
+\mathcal I_t(U)(z)=\int_0^t\frac{|U(s,\Phi_{s,t}(z))|}{\delta(s)}\dd s,\quad
+\norm{\mathcal I_t(U)}_p\le\int_0^t\frac{\norm{U(s)}_p}{\delta(s)}\dd s .
+$$
+For $p=M^2$, \eqref{Lp}, \eqref{inner}, $a/\delta\le H$ and bounded support area of $q,v$ give
+$$
+\begin{aligned}
+\norm{\mathcal I_t(a\U(q+\ve v))}_p&\le CpTH,\\
+\norm{\mathcal I_t(\U P_{\rm in})}_2&\la
+T\sup_s\norm{P_{\rm in}(s)}_1^{1/2}/\inf\delta
+\le Te^{-M^2/2}/\inf\delta .
+\end{aligned}
+$$
+Discard endpoints where the two integrals exceed $M^4$ or $1$, respectively. By Chebyshev the area discarded
+is at most
+$$
+\left(\frac{CpTH}{M^4}\right)^p+
+\left(\frac{CTe^{-M^2/2}}{\inf\delta}\right)^2\le e^{-M^{3/2}},
+$$
+since $TH/M^2=o(1)$ and $|\log\inf\delta|\ll M$ by \eqref{tiny}. Fubini gives these controls along almost
+every remaining trajectory. Inside the larger observation region the cutoff jump is separated, so the remote
+velocity is an ordinary integral and the split agrees with the smooth velocity.
+
+Follow such a trajectory backwards from $|X(t)|+|Y(t)|\le D_*^{1/2}$. Until exit from the larger region the
+normalized error $E_0$ relative to the affine velocity has integral at most $M^4+2$, since the old exterior
+part costs at most $T(D_*^{-2}+C(\inf\delta)^{-3}e^{-\sqrt M})<1$. Hence $|Y(u)|\le D_*^{1/2}+M^4+2$ and
+variation of constants gives
+$$
+X(u)=\frac{g(u)^2}{g(t)^2}X(t)
+-\int_u^t\frac{g(u)^2}{g(s)^2}
+\left(b_*(s)Y(s)+(E_0)_1(s)\right)\,ds.
+$$
+By \eqref{old} each ratio of squares here is at most $L^2$. Thus $|X(u)|+|Y(u)|$ is bounded by $C L^2(1+T
+H_p)(D_*^{1/2}+M^4+2)\ll D_*^{3/4}$. There is no exit. If $|Y(t)|\ge M^5$, then $|Y(0)|>3$ and $q$ is zero on
+that trajectory. We conclude that
+\begin{equation}\label{leak}
+\int_{\{|X|+|Y|\le D_*^{1/2},\, |Y|\ge M^5\}}q(t,z)\dd z
+\le e^{-M^{3/2}} .
+\end{equation}
+
+Set $Z=(X,Y)\tr$. On $|X|,|Y|\le2R_b$, \eqref{ker2} gives
+\begin{equation}\label{far}
+\left|D_Z^n[(\U-K_{\delta d})q](\delta OZ)\right|
+\le C^{n+1}(n!)^2 d^{-n}
+\left(\frac{M^5}{d}+\frac{R_b}{D_*^{1/2}}+e^{-M}\right).
+\end{equation}
+In normalized source coordinates $Z'=(X',Y')$, the area, derivative and kernel factors cancel as
+$\delta^2\delta^n\delta^{-2-n}=1$. Suppress $C^{n+1}(n!)^2$. On the diamond of \eqref{leak}, $|Y'|\le M^5$
+contributes at most
+$$
+\int_{-M^5}^{M^5}\int_\R(d+|X-X'|)^{-2-n}\,dX'\,dY'
+\le 4M^5 d^{-1-n}.
+$$
+The rest of the diamond costs at most $d^{-2-n}\delta^{-2}e^{-M^{3/2}}\le d^{-n}e^{-M}$ by \eqref{tiny}.
+Outside, $|Z-Z'|\ge c|Z'|$ since $R_b\ll D_*^{1/2}$. For $n\ge1$, radial integration costs $C^{n+1}D_*^{-n/2}$
+and $D_*^{-n/2}=d^{-n}(d/D_*^{1/2})^n \le d^{-n}R_b/D_*^{1/2}$. For $n=0$, subtract the value at the
+observation point $Z=0$ by evenness. The first derivative gives $CR_b\int_{cD_*^{1/2}}^\infty r^{-2}\dd r\la
+R_b/D_*^{1/2}$. This proves \eqref{far} without logarithmic loss.
+
+Multiplying \eqref{far} by $a/\delta=\nu\le H$ gives the remaining contribution to the first estimate of
+\eqref{fields}. Indeed, $M=Q^{10000}$ and $d=D/(100M)$, so
+$$
+\begin{aligned}
+H\left(\frac{M^5}{d}+\frac{R_b}{D_*^{1/2}}+e^{-M}\right)
+&\le Q^3\left(\frac{100 Q^{60000}}{D}+\frac{Q^{1000}}{D^{49}}+e^{-M}\right)\\
+&=o(D^{-9/10})
+\end{aligned}
+$$
+by \eqref{tiny}. Together with the older scalar estimates this proves that $V_0=V_0^o$. All factors growing
+exponentially in the derivative order are absorbed into the single base $C_G$ chosen in
+Subsection~\ref{choice}. We have verified this equality before using the equation of $W$ for comparison.
+
+\subsection{Comparison and contradiction}\label{last}
+Write $W$ also in physical coordinates. By $V_0=V_0^o$, $a=\delta\nu$ and the rotated kernel identity, the
+$Bz$ terms in \eqref{truefields} cancel on $\Omega_{2D}$. For $z=\delta OZ$, $u^\sharp=Bz+\delta O(\nu
+K_dW+V_0+V_1)(t,Z)$, so
+$$
+u^\sharp=\U(P-P_{\rm in})+a(\U-K_{\delta d})q+a K_{\delta d}W
++a\ve(\U-K_{\delta d_1})v .
+$$
+The near terms are local to the square on which $W$ is given. Thus
+\begin{equation}\label{diff}
+u-u^\sharp=\U P_{\rm in}+a K_{\delta d}(q-W)+a\ve K_{\delta d_1}v .
+\end{equation}
+We have
+$$
+|(\partial_t+u^\sharp\cdot\nabla_z)W|\le e^{-2M},\quad
+|\nabla_z W|\le Q^{100}/\delta .
+$$
+To compare $q,W$ to accuracy better than $\ve$, we combine an exponential weight with a vertical test,
+replacing the nested comparisons in \cite[Lemma 4.3]{S}.
+
+\subsubsection{Comparison with two moving weights}
+We give a single energy argument for the two conclusions needed from the comparison. As in
+Subsection~\ref{restoration}, use product cutoffs made from $|X|/B_*$ and $|Y|$, now on the scale $D$. Take
+smooth cutoffs $\chi_0,\eta_0$ with values in $[0,1]$, nonincreasing in both arguments, such that
+$$
+\chi_0=1\text{ on }\Omega_D,\quad \operatorname{supp}\chi_0\subset\Omega_{4D/3},
+\quad \eta_0=1\text{ on }\Omega_{3D/2},\quad
+\operatorname{supp}\eta_0\subset\Omega_{7D/4}.
+$$
+Their physical gradients are bounded by $C/(\delta D)$ and $\calA\chi_0,\calA\eta_0\le0$. Set
+$$
+h=e^{-M(1-\chi_0)},\quad \alpha=\eta_0 h,\quad
+\gamma_0(t)=\gamma+\int_0^t f_2(s)\dd s ,
+$$
+where $f_2$ is the supremum in the drift bound of \eqref{local}. Use an integrable nonnegative majorant there
+if necessary. For a smooth nondecreasing $0\le\varphi\le1$ equal to zero up to zero and to one from one on,
+set $\beta_*(t,z)=\exp\left[-M\left(1-\varphi((|Y|-\gamma_0(t))/\gamma)\right)\right]$. These are test
+functions in physical variables. We have
+\begin{equation}\label{eq:cutw}
+\begin{aligned}
+&\calA\alpha\le0,\quad
+|\nabla_z\alpha|\le \frac{CM}{\delta D}(\alpha+e^{-M}),
+\quad |\nabla_z\log h|\le\frac{CM}{\delta D},\\
+&(\partial_t+u^\sharp\cdot\nabla_z)\beta_*\le0
+\text{ on }\operatorname{supp}\alpha,\quad
+|\nabla_z\beta_*|\le C_\gamma M\beta_*/\delta .
+\end{aligned}
+\end{equation}
+Indeed $\nabla_z\eta_0$ is supported where $h=e^{-M}$, and $\gamma\le\gamma_0\le5\gamma/4$ by \eqref{local}.
+On the vertical transition we have $\gamma\le|Y|\le9\gamma/4<3\gamma$, so
+$(\partial_t+u^\sharp\cdot\nabla_z)(|Y|-\gamma_0) =\operatorname{sign}(Y)V_2-f_2\le0$. The chain rule gives
+the inequality for $\beta_*$ since $\varphi$ is nondecreasing. The cutoff is constant across $Y=0$, and its
+time dependence is absolutely continuous. The inequalities hold almost everywhere.
+
+\paragraph{The two near operators.}
+For $r=\delta d$ or $\delta d_1$ one has, uniformly in the layer and time,
+\begin{equation}\label{eq:cutnear}
+\|h^{1/2}K_r F\|_2\le C\|h^{1/2}F\|_2 .
+\end{equation}
+Indeed $Mr/(\delta D)\in\{1/100,M\gamma/(4D)\}$ is bounded. On $|z-y|\le2r$, \eqref{eq:cutw} gives
+$$
+\begin{aligned}
+|\log h(z)-\log h(y)|&\le C|z-y|/r\le2C,\\
+\left|\sqrt{h(z)/h(y)}-1\right||k_r(z-y)|
+&\le C|z-y|\,|k_r(z-y)|/r\la (r|z-y|)^{-1}.
+\end{aligned}
+$$
+Schur's test applied first with a deleted central disk gives
+$$
+\norm{h^{1/2}K_r h^{-1/2}-K_r}_{2\to2}
+\la \frac1r\int_{|z|\le2r}|z|^{-1}\dd z\la1 .
+$$
+Pass to the $L^2$ limit and apply \eqref{Lp}.
+
+Define
+$$
+E=\int\alpha |q-W|^2\dd z,\quad m=\int\alpha\beta_* v\dd z,\quad
+\xi=e^{-M}.
+$$
+By $\delta\le Lw_j$, $|\Omega_{2D}|\la Q^{500}D^2\delta^2\la1$. Since $B_*\ge1/2$, in normalized coordinates
+$$
+\operatorname{dist}(\operatorname{supp}\alpha,\Omega_{2D}^c)\ge D/8>2\max(d,d_1).
+$$
+Truncate both inputs to $\Omega_{2D}$ and apply \eqref{eq:cutnear} to get
+\begin{equation}\label{eq:cutlocal}
+\begin{aligned}
+\|\alpha^{1/2}K_{\delta d}(q-W)\|_2
+&\le C\sqrt{E+\xi},\\
+\|\alpha^{1/2}\ind_{\{\nabla_z W\ne0\}} K_{\delta d_1}v\|_2
+&\le C\sqrt{m+\xi}.
+\end{aligned}
+\end{equation}
+Indeed $\alpha\le h\le\alpha+\xi$ gives $\int_{\Omega_{2D}}h|q-W|^2\le E+\xi|\Omega_{2D}|$. For the second
+estimate the rotating product cutoff gives
+$$
+\nabla_z W\ne0\ \Longrightarrow\ |Y|\ge4\gamma
+\ \Longrightarrow\ |Y'|\ge4\gamma-d_1=15\gamma/4>9\gamma/4
+$$
+for every contributing input. Restricting to these inputs, where $\beta_*=1$, costs at most
+$\int_{\Omega_{2D}}h\beta_* v^2\le m+\xi|\Omega_{2D}|$.
+
+\paragraph{The energy inequalities.}
+Both initial integrals are $O(\xi)$, by \eqref{match} and the initial support $|Y|\le\gamma$ of the later
+tail. We claim that almost everywhere
+\begin{align}
+E'&\le C Q^{600}(E+\ve^2 m+\xi),\label{pair1}\\
+m'&\le C_\gamma Q^{600}
+\left(m+\xi+M\sqrt{(E+\xi)m}\right).\label{pair2}
+\end{align}
+Write $\mathcal D=\partial_t+u\cdot\nabla_z$, $\mathcal D^\sharp=\partial_t+u^\sharp\cdot\nabla_z$ and set
+$f=q-W$, $\mathcal R=\mathcal D^\sharp W$. Since $\mathcal Dq=\mathcal Dv=0$, the two exact transport
+identities are
+$$
+\begin{aligned}
+E'&=\int (\mathcal D\alpha)|f|^2\,dz
+-2\int\alpha f\left(\mathcal R+(u-u^\sharp)\cdot\nabla_z W\right)\,dz,\\
+m'&=\int(\mathcal D\alpha)\beta_*v\,dz
++\int\alpha v\left(\mathcal D^\sharp\beta_*+
+(u-u^\sharp)\cdot\nabla_z\beta_*\right)\,dz .
+\end{aligned}
+$$
+Integration by parts uses the divergence-free true velocity. Compact test support and matching traces at the
+two joins give absolutely continuous energies on $[0,T]$. Take $p=\lceil M^2\rceil$.
+
+First treat the derivative of $\alpha$ in either integral, writing $x=E$ or $m$ and $G=|q-W|^2$ or $\beta_*
+v$. On $\Omega_{2D}$ one has $0\le G\le1$. The positive contribution is bounded by
+$$
+\frac{CM}{\delta D}
+\int_{\Omega_{2D}}(\alpha+\xi)G\,|u-Bz|\dd z .
+$$
+Set $G_0=(\alpha+\xi)G\ind_{\Omega_{2D}}$. By \eqref{linear}, \eqref{oldmass}, separation and the area
+estimate,
+$$
+|\U(P-P_{\rm in})-Bz|\le\delta D_*^{-2}+C\delta^{-2}e^{-\sqrt M},\quad
+0\le G_0\le2,\quad \norm{G_0}_1\le x+C\xi.
+$$
+Thus the remote term costs at most $C(M/D)(D_*^{-2}+\delta^{-3}e^{-\sqrt M})(x+C\xi)\la x+\xi$. Also $\norm{\U
+P_{\rm in}}_2\le C e^{-M^2/3}$ by \eqref{inner}. Cauchy--Schwarz bounds its contribution by $CM(\delta
+D)^{-1}e^{-M^2/3}\sqrt{x+C\xi}\la x+\xi$, since the coefficient is $o(\sqrt\xi)$ by \eqref{tiny}. For the
+remaining velocity, $\norm{a\U(q+\ve v)}_p\le Cpa$ by \eqref{Lp}. Combining this with
+$\norm{G_0}_{p/(p-1)}\le2^{1/p}(x+C\xi)^{1-1/p}$ bounds its cost by $C(Mp\nu/D)(x+C\xi)^{1-1/p}\le C(x+\xi)$.
+Here $(x+\xi)^{-1/p}\le e^{M/p}$ and $Mp\nu/D\le C Q^{30003}/D=o(1)$.
+
+In the equation for $q-W$ the forcing has modulus at most $e^{-2M}+|u-u^\sharp||\nabla_z W|$. By \eqref{diff}
+and \eqref{eq:cutlocal} the resulting cost in $E'$ is bounded by
+$$
+C\sqrt E\left(e^{-2M}+Q^{100}\delta^{-1} e^{-M^2/3}
++Q^{100}\nu(\sqrt{E+\xi}+\ve\sqrt{m+\xi})\right).
+$$
+The first two terms in parentheses are $O(\sqrt\xi)$ by \eqref{tiny}. For the last term use $\nu\le H\le Q^3$
+and $2\ve\sqrt{E(m+\xi)}\le E+\ve^2(m+\xi)$. This proves \eqref{pair1}.
+
+For $m'$ it remains to differentiate $\beta_*$. By \eqref{eq:cutw} and \eqref{diff} the positive contribution
+is at most $C_\gamma M\left(\delta^{-1}e^{-M^2/3}\sqrt m+ \nu\sqrt{(E+\xi)m}+\ve\nu p\,m^{1-1/p}\right)$. For
+the first two terms combine \eqref{eq:cutlocal} with $\norm{\alpha^{1/2}\beta_*v}_2\le\sqrt m$. On the
+transition of $\beta_*$ the earlier separation may fail, so for the last term use \eqref{Lp} and
+$$
+\norm{K_{\delta d_1}v}_p\la p,\quad
+\norm{\alpha\beta_*v}_{p/(p-1)}\le m^{1-1/p},\quad
+Mp\ve\la Q^{30000}e^{-cL}=o(1).
+$$
+Even at $m=0$, $m^{1-1/p}\le(m+\xi)^{1-1/p}\le e^{M/p}(m+\xi)$. The coefficient of $\sqrt m$ is $o(\sqrt\xi)$,
+proving \eqref{pair2}.
+
+Set $U=E+\ve^2m+\xi$. Since $\ve$ is constant in time and $\ve\le1$, \eqref{pair1} and \eqref{pair2} give
+$$
+\begin{aligned}
+U'&\le C_\gamma Q^{600}\left(U+M\ve^2\sqrt{(E+\xi)m}\right),\\
+2M\ve^2\sqrt{(E+\xi)m}
+&\le M\ve\left(E+\xi+\ve^2m\right)=M\ve U .
+\end{aligned}
+$$
+Here one power of $\ve$ remains after pairing the two square roots. Thus
+$$
+U(t)\le U(0)\exp\left(C_\gamma TQ^{600}(1+M\ve/2)\right)
+\le C\exp(-M+C'_\gamma TQ^{600})\le e^{-M/2},
+$$
+where $U(0)\le C\xi$, $M\ve=o(1)$ and $TQ^{600}=o(M)$. Since $\alpha=1$ on $\Omega_D$, in particular
+\begin{equation}\label{matched}
+\int_{\Omega_D}|q-W|^2\dd z\le e^{-M/8}.
+\end{equation}
+\subsubsection{Restoring the matrices}
+Since $B_{r_j}\subset\Omega_D\subset\Omega_{D_*}$ and $W=1$ on $B_{r_j}$, the identity $P_j=P+a(q-1)$ and
+\eqref{inner}--\eqref{matched} give $\mu_j\le e^{-M^2}+Ca\sup_t r_j(t)e^{-M/16}\le e^{-M/30}$. Set
+$\Delta\psi=\psi_j-\psi_{j-1}$. The older source costs
+$$
+|\der\U(P\Delta\psi)(0)|
+\la\int_{r_j/2\le|z|\le r_*}|P||z|^{-3}\dd z
+\la\mu_{j-1}r_j^{-3}
+$$
+by \eqref{ker1}. Since $k-k_{\delta d}$ vanishes near $B_{r_j}$ and the operators kill constants, the far
+derivative for $a(q-1)\psi_j$ equals $a\der(\U-K_{\delta d})q(0)$. Thus \eqref{far} bounds it by $C\nu
+d^{-1}\left(M^5/d+R_b/D_*^{1/2}+e^{-M}\right)\le D^{-9/10}$. For the near part use $(W-1)\psi_j=W-1$ on the
+kernel support. Then
+$$
+\begin{aligned}
+a\der K_{\delta d}((q-1)\psi_j)(0)
+&=\nu O A_j O\tr+a\der K_{\delta d}((q-W)\psi_j)(0),\\
+\norm{(Dk_{\delta d})\psi_j}_2^2
+&\la\int_{\gamma\delta/2}^\infty r^{-6}r\dd r\la_\gamma\delta^{-4}
+\end{aligned}
+$$
+by \eqref{ker1}--\eqref{ker2}. This kernel is supported in $\Omega_D$. Cauchy--Schwarz and \eqref{matched}
+give
+$$
+|\ma_j-\mh_j|\le C_\gamma\left(
+\mu_{j-1} r_j^{-3} +a\delta^{-2}e^{-M/16}+D^{-9/10}\right)<\rho_j/2 .
+$$
+Indeed \eqref{tiny} gives
+$$
+\begin{aligned}
+\mu_{j-1} r_j^{-3}+a\delta^{-2}e^{-M/16}
+&\la_\gamma e^{-\sqrt M}\delta^{-3}+H\delta^{-1}e^{-M/16}=o(\rho_j),\\
+\log\frac{D^{-9/10}}{\rho_j}&=-.0009L^{2/5}+L^{1/10}\to-\infty .
+\end{aligned}
+$$
+Lemma~\ref{derivative} and \eqref{stretch} supply the Lipschitz bound in \eqref{errors} using only earlier
+masses. Thus $\M_j=\ma_j$ by \eqref{project}, completing \eqref{ind}.
+
+\subsubsection{End of the proof}
+At this single fixed point $|\ma_j(T)|\ge c H_j\to\infty$ by \eqref{stretch}. On the other hand the derivative
+estimates of Subsection~\ref{choice} give $C_*'=\sup_j\norm{P_j(0)}_{C^2}<\infty$ for the fixed $L_1,\sigma$.
+Write $\Psi$ for the inverse flow at $T$. Its first two derivatives are bounded. Since
+$P_j(T)=P_j(0)\circ\Psi$, the chain rule gives $\norm{D^2P_j(T)}_\infty \le
+C_*'\left(\norm{D\Psi}_\infty^2+\norm{D^2\Psi}_\infty\right)$. The lower derivatives are uniformly bounded. By
+evenness,
+$$
+P_j(T,0)=0,\quad DP_j(T,0)=0,\quad
+|P_j(T,z)|\le C_T\min\{|z|^2,1\}.
+$$
+Therefore
+$$
+|\ma_j(T)|\le C_T\int_{|z|\le1}|z|^{-1}\dd z
++ C\int_{|z|>1}|z|^{-3}\dd z <\infty
+$$
+uniformly in $j$, a contradiction. Thus some candidate has maximal smooth lifetime $T_*\le T$. The
+continuation criterion gives the divergence stated in Theorem~\ref{main}. No constant is subtracted from the
+compactly supported initial datum.
+\section{Local insertion and approximation}\label{sec:background}
+We now allow a signed background. First we separate its transported exterior part from the positive central
+scalar. We then construct corrections that preserve specified moments or Fourier modes.
+
+\subsection{A positive scalar and a signed background}\label{sec:outer}
+\subsubsection{Separation from an exterior scalar}\label{sec:backgeneral}
+In normalized coordinates let $R$ be a large exterior radius independent of the strip index. Use smooth radial
+Littlewood--Paley cutoffs with
+$$
+\widehat{\Delta_k F}=\psi_k\widehat F,\quad
+\psi_k(\xi)=\psi(2^{-k}\xi),\quad
+\operatorname{supp}\psi\subset\{1/2\le|\xi|\le2\},\quad
+\sum_{k\in\Z}\psi_k(\xi)=1\quad(\xi\ne0).
+$$
+Set $Y_*(F)=\sum_{k\in\Z}2^{2k}\|\Delta_k F\|_2$. This $\dot B^2_{2,1}$ seminorm kills constants. For a
+constant plus an $H^\infty$ function and $2^m\le\lambda<2^{m+1}$,
+$$
+\psi_k(\xi)\psi_l(\xi/\lambda)\ne0
+\ \Longrightarrow\ |k-l-m|\le3.
+$$
+Plancherel and dilation give
+$$
+\begin{aligned}
+\norm{\Delta_k(F(\lambda\cdot))}_2
+&\le C\lambda^{-1}\sum_{|k-l-m|\le3}\norm{\Delta_l F}_2,\\
+Y_*(F(\lambda\cdot))
+&\le C\lambda^{-1}\sum_l\norm{\Delta_lF}_2
+\sum_{|k-l-m|\le3}2^{2k}\le C\lambda Y_*(F).
+\end{aligned}
+$$
+We also use
+\begin{equation}\label{eq:critinterp}
+Y_*(F)\le C\|F\|_2^{1/3}\||D|^3F\|_2^{2/3}
+\end{equation}
+for $F\in H^3$. For an integer $m$, the low and high frequencies satisfy
+$$
+\begin{aligned}
+\sum_{k\le m}2^{2k}\norm{\Delta_k F}_2&\le C2^{2m}\norm F_2,\\
+\sum_{k>m}2^{2k}\norm{\Delta_k F}_2
+&\le C\sum_{k>m}2^{-k}\norm{|D|^3 F}_2
+\le C2^{-m}\norm{|D|^3 F}_2.
+\end{aligned}
+$$
+When $F\ne0$, $\norm{|D|^3F}_2>0$ by Plancherel. Taking $2^m\sim(\norm{|D|^3F}_2/\norm F_2)^{1/3}$ gives
+\eqref{eq:critinterp}. The zero function satisfies it directly.
+
+\begin{proposition}\label{prop:critical}
+Fix $T>0$, $K\ge1$ and a requested smallness $\epsilon>0$. Take $R$ sufficiently large in terms of $T,K$ and
+$\eta>0$ sufficiently small in terms of $T,K,\epsilon$. Suppose that
+\begin{enumerate}
+\item $\Theta_c^0$ is smooth, nonnegative, supported in $B_{R/8}$, and
+$\|\Theta_c^0\|_1+\|\Theta_c^0\|_\infty\le K$,
+\item $G^0$ is a constant plus a Schwartz function, vanishes on $B_{5R}$ and satisfies
+$Y_*(G^0)\le\eta$,
+\item both profiles are centrally even.
+\end{enumerate}
+If the smooth solution from $\Theta_c^0+G^0$ exists through $T$, write $\Theta_c$ and $G$ for the profiles
+transported by its common velocity $u$. Then throughout $[0,T]$,
+\begin{equation}\label{eq:separated}
+\operatorname{supp}\Theta_c(t)\subset B_{R/2},\quad
+G(t)=0\ \text{on }B_{4R},\quad Y_*(G(t))\le\epsilon.
+\end{equation}
+A spatial constant may be added to or removed from the total scalar. The assertion is uniform over all
+profiles satisfying these bounds. Thus $G^0$ can depend continuously on a candidate before solving the
+equation, with fixed constant part and continuous dependence in $H^\infty$ for the remainder. In addition for
+any $r_0>0$ we have
+\begin{equation}\label{eq:criticalY}
+\|\nabla\U G(t)\|_\infty+
+\sum_{r\in r_0 2^\Z}r^{-1}\sup_{|z|\le2r}|G(t,z)|
+\le C Y_*(G(t)) .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Both profiles remain even under the common odd velocity. Write $c_\infty$ for the initial constant at
+infinity. For each fixed solution let $L_T=\int_0^T\norm{u(t)}_\infty\dd t$. The flow and its inverse satisfy
+$$
+\sup_{0\le t\le T}\norm{\Phi_t-\mathrm{Id}}_\infty\le L_T,\quad
+\sup_{0\le t\le T}\norm{D^j\Phi_t^{-1}}_\infty<\infty\quad(j\ge1).
+$$
+The first estimate follows by integration along trajectories. For the second, differentiate the backward flow
+equation and apply Gronwall successively, using the bounded spatial derivatives of $u$. Since
+$\operatorname{supp}(\Theta_c^0\circ\Phi_t^{-1})\subset B_{R/8+L_T}$, the chain rule and dominated convergence
+give
+$$
+\Theta_c^0\circ\Phi_t^{-1}\in C([0,T],H^\infty),\quad
+G-c_\infty=(\Theta_c+G-c_\infty)-\Theta_c^0\circ\Phi_t^{-1}
+\in C([0,T],H^\infty).
+$$
+Only membership is needed here, without uniform bounds in $R$ or the candidates.
+
+For a constant plus an $H^\infty$ remainder, write $\widehat F$ for the transform of the remainder only in the
+following integral. Cauchy--Schwarz on each frequency annulus and Plancherel give
+$$
+\begin{aligned}
+\int|\xi|\,|\widehat F(\xi)|\dd\xi
+&\le\sum_k\left(\int_{2^{k-1}\le|\xi|\le2^{k+1}}|\xi|^2\dd\xi\right)^{1/2}
+\norm{\psi_k\widehat F}_2\\
+&\le C\sum_k2^{2k}\norm{\Delta_k F}_2=C Y_*(F).
+\end{aligned}
+$$
+This controls the gradients of $F$ and $\U F$ in the supremum norm. In addition, the true flow fixes the
+origin, so $G(t,0)=0$. Suppressing time, evenness gives
+$$
+G(z)=G(z)-G(0)=(2\pi)^{-2}
+\int_{\R^2}(\cos(z\cdot\xi)-1)\widehat G(\xi)\dd\xi .
+$$
+The remainder has integrable Fourier transform by its $H^2$ bound. For $|z|\le2r$, $|\cos(z\cdot\xi)-1|\le
+C\min(1,r^2|\xi|^2)$. For $\xi\ne0$, splitting at $r=|\xi|^{-1}$ gives
+$$
+\sum_{r\in r_0 2^\Z}r^{-1}\min(1,r^2|\xi|^2)
+\le|\xi|^2\sum_{r\le|\xi|^{-1}}r+
+\sum_{r>|\xi|^{-1}}r^{-1}
+\le 4|\xi|.
+$$
+The summand vanishes at $\xi=0$. Thus Tonelli yields, uniformly in $r_0$,
+$$
+\sum_{r\in r_0 2^\Z}r^{-1}\sup_{|z|\le2r}|G(z)|
+\la \int|\xi|\,|\widehat G(\xi)|\dd\xi\la Y_*(G),
+$$
+proving \eqref{eq:criticalY}.
+
+Consider any interval starting at zero on which
+$$
+\operatorname{supp}\Theta_c(t)\subset B_R,\quad
+G(t)=0\quad\text{on }B_{4R}.
+$$
+Take a smooth radial $\chi$ zero on $B_2$ and one off $B_3$. Set $V(t,z)=\chi(z/R)\U\Theta_c(t,z),\quad U=\U
+G+V$. The change of velocity is supported where $G$ vanishes. In particular, $(\partial_t+U\cdot\nabla)G
+=(\chi(z/R)-1)\U\Theta_c\cdot\nabla G=0$. We continue to use the true incompressible flow for the mass and
+supremum bounds on $\Theta_c$. By separation and \eqref{ker1},
+\begin{equation}\label{eq:Vremote}
+|D^j V(t,z)|\le C K |z|^{-2-j}\quad (|z|\ge2R,\ 0\le j\le3),
+\quad
+\|D^j V(t)\|_2\le C K R^{-1-j}.
+\end{equation}
+Indeed $|z-y|\ge |z|/2$ on the source and the cutoff derivatives cost $C_i|z|^{-i}$ on the transition. Hence
+$\norm{D^jV}_2^2\la K^2\int_{2R}^\infty r^{-3-2j}\dd r\la K^2R^{-2-2j}$. Apply \eqref{eq:critinterp} at orders
+zero and three and the multiplier bound on each block to get
+$$
+Y_*(V)\le CK(R^{-1})^{1/3}(R^{-4})^{2/3}=CKR^{-3},\quad
+Y_*(U)\le C\left(Y_*(G)+KR^{-3}\right).
+$$
+To control the transport equation for $G$, we claim
+\begin{equation}\label{eq:critcomm}
+\sum_k2^{2k}\|[\Delta_k,U\cdot\nabla]G\|_2\le C Y_*(U)Y_*(G) .
+\end{equation}
+Write $\theta=\xi-\nu$ for the velocity frequency, $\nu$ for the scalar frequency. We bound the Fourier
+integrand by a constant times $|\psi_k(\xi)-\psi_k(\nu)|\,|\nu|\, |\widehat U(\theta)|\,|\widehat G(\nu)|$. On
+$|\theta|\le|\nu|/4$ a nonzero difference implies $|\nu|\sim|\xi|\sim2^k$. By the mean value theorem
+$|\psi_k(\xi)-\psi_k(\nu)|\,|\nu|\la|\theta|$. Young bounds the sum by
+$$
+C\norm{|\theta|\widehat U(\theta)}_1
+\sum_j\norm{\Delta_jG}_2\sum_{|j-k|\le C}2^{2k}
+\la Y_*(U)Y_*(G).
+$$
+On $|\theta|>|\nu|/4$ localize $U$ to $|\theta|\sim2^l$. Then
+$$
+|\nu|+|\xi|\la2^l,\quad \psi_k(\xi)\ne\psi_k(\nu)
+\ \Longrightarrow\ k\le l+C.
+$$
+Bounding the difference by a constant and reversing the roles in Young gives
+$$
+C\norm{|\nu|\widehat G(\nu)}_1
+\sum_l\norm{\Delta_l U}_2\sum_{k\le l+C}2^{2k}
+\la Y_*(U)Y_*(G).
+$$
+Both estimates use absolute convolutions. The last geometric sum includes arbitrarily low output frequencies,
+proving \eqref{eq:critcomm}.
+
+Set $g_k=\Delta_kG$. Applying $\Delta_k$ to the equation with the modified velocity $U$ gives
+$$
+\frac12\frac{d}{dt}\norm{g_k}_2^2
+=\frac12\int(\operatorname{div}U)|g_k|^2\,dz
+-\langle g_k,[\Delta_k,U\cdot\nabla]G\rangle .
+$$
+The cutoff in $V$ may introduce divergence. The Fourier gradient estimate gives
+$\norm{\operatorname{div}U}_\infty\le CY_*(U)$. Divide by $(\norm{g_k}_2^2+\varepsilon^2)^{1/2}$, integrate in
+time and let $\varepsilon\downarrow0$ at fixed $k$. This gives
+$$
+\begin{aligned}
+\norm{g_k(t)}_2
+&\le\norm{g_k(0)}_2+C\int_0^t Y_*(U(s))\norm{g_k(s)}_2\dd s\\
+&\quad+\int_0^t\norm{[\Delta_k,U(s)\cdot\nabla]G(s)}_2\dd s .
+\end{aligned}
+$$
+Multiply by $2^{2k}$ and sum, using \eqref{eq:critcomm} and the preceding bound on $Y_*(U)$. We obtain
+\begin{equation}\label{eq:criticalode}
+Y_*(G(t))\le Y_*(G^0)+ C\int_0^t
+\left(Y_*(G(s))+K R^{-3}\right)Y_*(G(s))\dd s .
+\end{equation}
+Tonelli justifies summation and \eqref{eq:critinterp} on differences gives continuity. Choose
+$\epsilon_0\in(0,\min(1,\epsilon)]$, $R$ and $\eta$ with
+$$
+5C\epsilon_0\le\frac1{32(T+1)},\quad KR^{-3}\le1,\quad
+\eta<\epsilon_0 e^{-2CT}/2 ,
+$$
+using the constants of \eqref{eq:criticalY} and \eqref{eq:criticalode}, respectively. Then Gronwall gives
+$$
+\sup_{s\le t}Y_*(G(s))\le\epsilon_0
+\ \Longrightarrow\ Y_*(G(t))\le\eta e^{2Ct}<\epsilon_0/2 .
+$$
+Continuity closes this bound, with the same $\eta$ for all larger $R$. Oddness gives $|\U G(t,z)|\le
+C\epsilon_0|z|$, hence
+\begin{equation}\label{eq:slowout}
+\sup_{|z|\le5R}|\U G(t,z)|\le v_0/2,\quad v_0=\frac{R}{16(T+1)} .
+\end{equation}
+
+\paragraph{Confinement by the sign of the central scalar.}
+For $4R\le |z|\le5R$ the true velocity has modulus at most $v_0/2+CK/R^2\le v_0$, by \eqref{eq:slowout} and
+separation. If a trajectory from outside $B_{5R}$ first reached radius $9R/2$ at $t$, let $s$ be its last time
+at radius $5R$ before $t$. On the intervening interval,
+$$
+R/2=|\Phi(s,z)|-|\Phi(t,z)|
+\le\int_s^t|u(r,\Phi(r,z))|\dd r\le v_0T<R/16 .
+$$
+This contradiction proves that $G$ remains zero on $B_{9R/2}$. We now confine $\Theta_c$ by means of
+\eqref{eq:slowout} and kernel cancellation.
+
+For $i\ge0$ set
+$$
+r_i(t)=R/8+(R/8)(1-2^{-i})+v_0t,\quad
+m_i=\sup_t\int_{|z|\ge r_i(t)}\Theta_c(t,z)\dd z .
+$$
+Take the supremum over the current interval. We prove $m_i\le K2^{-8i}$, starting from mass conservation. For
+$i\ge1$ set
+$$
+\Delta_i=r_i-r_{i-1}=(R/8)2^{-i},\quad
+\alpha_i(t,z)=\varphi\left(\frac{|z|-r_{i-1}(t)}{\Delta_i}\right),
+$$
+where $\varphi$ is a smooth nondecreasing step from zero at $1/2$ to one at $1$. Then
+$$
+|\nabla^j\alpha_i|\la\Delta_i^{-j}\ (j=1,2),\quad
+\partial_t\alpha_i=-v_0|\nabla\alpha_i|,\quad
+\int\alpha_i(0)\Theta_c^0=0.
+$$
+
+On the gradient support the velocity from $\Theta_c$ restricted to $B_{r_{i-1}}$ has modulus at most
+$$
+C K\Delta_1^{-2}+C\sum_{l=0}^{i-2}m_l\Delta_{l+2}^{-2}
+\le C K R^{-2}\le v_0/2 .
+$$
+Indeed the distance to $B_{r_0}$ is at least $\Delta_1/2$. For $l\le i-2$ the corresponding distance to
+$r_l\le|z|<r_{l+1}$ is at least
+$$
+r_{i-1}+\Delta_i/2-r_{l+1}
+=\Delta_i/2+\sum_{h=l+2}^{i-1}\Delta_h\ge\Delta_{l+2}/2 .
+$$
+The inductive estimate therefore gives, including $i=1$,
+$$
+\sum_{l=0}^{i-2} m_l\Delta_{l+2}^{-2}
+\le 64 K R^{-2}\sum_{l\ge0}2^{-8l+2(l+2)}
+\la K R^{-2}.
+$$
+The inner velocity is thus bounded independently of $i$.
+
+Set $P'=\Theta_c\ind_{\{|z|\ge r_{i-1}\}}$ and $u_{\rm in}=\U(\Theta_c-P')$. On the support of
+$\nabla\alpha_i$ we have
+$$
+(\partial_t+(u_{\rm in}+\U G)\cdot\nabla)\alpha_i
+\le(-v_0+|u_{\rm in}|+|\U G|)|\nabla\alpha_i|\le0 .
+$$
+There $\Theta_c=P'$. In particular the true transport equation and \eqref{odd} with $A=\nabla\alpha_i$, $w=1$
+and $\Lambda=C\Delta_i^{-2}$ give
+$$
+\frac{d}{dt}\int\alpha_i\Theta_c
+\le \int P'\nabla\alpha_i\cdot\U P'
+\le C\sqrt K\,\Delta_i^{-2}m_{i-1}^{3/2}.
+$$
+The cutoff need not vanish at infinity because $\Theta_c$ has compact support. The indicator defining $P'$ is
+never differentiated. Integration and nonnegativity now give
+$$
+m_i\le C T\sqrt K\,R^{-2}4^i m_{i-1}^{3/2}
+\le K 2^{-8i}\left(C T K R^{-2} 2^{12-2i}\right)
+\le K 2^{-8i},
+$$
+since $2^{12-2i}\le2^{10}$ and one increase of $R$ suffices. Nonnegativity and continuity imply
+$$
+\int_{|z|\ge R/4+v_0t}\Theta_c(t,z)\dd z\le\inf_i m_i=0,\quad
+\operatorname{supp}\Theta_c(t)\subset\overline B_{R/4+v_0t}.
+$$
+Only the central component required a sign. Both support bounds improve with fixed margins,
+$R/4+v_0T<5R/16<R/2,\quad 9R/2>4R$. For this smooth solution, choose $\delta t>0$ with $\delta
+t\sup_{[0,T]}\norm u_\infty<R/8$. The support conditions therefore hold initially and extend beyond any
+earlier terminal time. This proves \eqref{eq:separated}.
+\end{proof}
+\subsubsection{The strips in a separated background}\label{sec:insertion}
+Use the parameters from Subsection~\ref{inputs} and Section~\ref{sec:construction} with the fixed bounds
+below. In normalized coordinates take $\Theta_c^0=a_1 q_1^0+\sum_{j\ge2}a_j q_j^0$, using the same compact
+product $\mathcal X$ and the original nonnegative first layer with its spatial cutoff. By
+Subsection~\ref{choice} there is a constant $K$ depending on $L_1$ such that
+$$
+\operatorname{supp}\Theta_c^0\subset B_{2R_{\rm cut}},\quad
+\sup_{\mathcal X}\left(\norm{\Theta_c^0}_1+\norm{\Theta_c^0}_\infty\right)\le K .
+$$
+With $L_1$ now fixed, apply Proposition~\ref{prop:critical} of \S\ref{sec:backgeneral} with
+$\epsilon=\sigma^4$. Take $R>16R_{\rm cut}$ above its lower bound, so $2R_{\rm cut}<R/8$. The same $\eta>0$
+works for all larger $R$.
+
+Suppose each candidate is assigned an exterior scalar $G^0$ satisfying the proposition. Require continuity in
+$H^\infty$ after subtraction of a common constant. Assume for contradiction that all the data $\Theta_c^0+G^0$
+admit smooth solutions through $T$. The proposition then gives
+$$
+\operatorname{supp}\Theta_c(t)\subset B_{R/2},\quad
+G(t)|_{B_{4R}}=0,\quad Y_*(G(t))\le\epsilon
+\quad(0\le t\le T).
+$$
+We verify the estimates needed for the fixed point and the contradiction. All integrals in this subsection are
+in the normalized plane. We keep $q_i$ for the individual transported central profiles and now set
+$$
+P_i=G+\sum_{l\le i}a_l(q_l-1),\quad
+F=G+\sum_{l\ge1}a_l(q_l-1).
+$$
+The true velocity is $u=\U F$, since $F$ differs from the total scalar by the constant $\sum_{l\ge1}a_l$. With
+$v_i^+$ as in Subsection~\ref{choice},
+$$
+F=P_i+v_i^+-\sum_{l>i}a_l,\quad
+u=\U(P_i+v_i^+),\quad
+(\partial_t+u\cdot\nabla)P_i=(\partial_t+u\cdot\nabla)F=0 .
+$$
+On $B_{4R}$ the signs used earlier, including $P_i\le0$, still hold. We will only require the sign of $P_i$
+inside this ball.
+
+\paragraph{First wave.}
+Use $\omega_*=(1+|z|^2)^{-7/4}$ in Lemma~\ref{weighted}. The two summable factors become $(r/s)^{11/4}$ and
+$(s/r)^{1/4}$, respectively. Also
+$$
+\int_{|z|\ge1}|z|^{-6}\omega_*^{-1}\dd z
+\le C\int_1^\infty r^{-6+7/2+1}\dd r<\infty.
+$$
+By the Lipschitz bound from the proof of \eqref{eq:criticalY}, oddness of $\U G$ and $G(t,0)=0$,
+$$
+|G(t,z)|+|\U G(t,z)|\le C\epsilon |z|,\quad
+\int\omega_*|\U G|\dd z\le C\epsilon .
+$$
+For $\omega_a$ the first moment and squared dual kernel norm require
+$$
+\int_1^\infty r^{2-a}\dd r<\infty,\quad
+\int_1^\infty r^{a-5}\dd r<\infty
+\quad\Longleftrightarrow\quad 3<a<4.
+$$
+
+Let $f=q_1-W_1$ and write $\Theta=v_1^+$ for the later central layers. With $b=a_1\U_{\rm per}W_1$ the
+comparison equations are
+$$
+\begin{aligned}
+u-b&=a_1\U f+\U\Theta+\U G,\\
+(\partial_t+u\cdot\nabla)f&=-(u-b)\cdot\nabla W_1.
+\end{aligned}
+$$
+Set $h_*(t)=\norm f_{L^2(\omega_*)}$. Since $|f|\le1$, the two new terms in the derivative of $h_*^2$ have
+total modulus bounded by
+$$
+\begin{aligned}
+&\int |f|^2|\U G|\,|\nabla\omega_*|\,dz
++2\int\omega_*|f|\,|\U G|\,|\nabla W_1|\,dz\\
+&\hspace{1cm}\le C(1+Q_1^{100})\int\omega_*|\U G|\,dz
+\le C Q_1^{100}\epsilon .
+\end{aligned}
+$$
+Here we used only the first moment, since $\int\omega_*|z|^2\dd z=\infty$. Remove outer cutoffs for each
+solution as in \eqref{weakerr}. Using $\norm{\U\Theta}_2\la\sigma$ and $2\sigma h_*\le h_*^2+\sigma^2$ for the
+remaining terms gives
+$$
+(h_*^2)'\le C Q_1^{100}\left(h_*^2+\sigma^2+\epsilon\right),\quad
+h_*(0)^2\le C R_{\rm cut}^{-3/2}.
+$$
+Here $R_{\rm cut}^{-3/2}=\sigma^6$ and $\epsilon=\sigma^4$. Gronwall's inequality implies
+$$
+\sup_t h_*(t)^2
+\le C e^{CTQ_1^{100}}\left(\sigma^6+\sigma^2+\epsilon\right)\le\sigma
+$$
+since $TQ_1^{100}=o(Q_1^{300})$. The identity $G\psi_1=G$ and the plateau of $W_1$ give
+$$
+\begin{aligned}
+\ma_1-A_1
+&=a_1\int_{\R^2}Dk(-z)\psi_1(z)f(t,z)\dd z+\der\U G(t,0),\\
+|\ma_1-A_1|
+&\le C_\gamma h_*(t)+C\epsilon
+\le C_\gamma(\sigma^{1/2}+\sigma^4)<\rho_1/2 .
+\end{aligned}
+$$
+We used the squared dual kernel estimate for the first term and \eqref{eq:criticalY} for the second.
+
+Use the rectangle and cutoff of Proposition~\ref{baseclaim}. Since $A=CQ_1^{101}<R_{\rm cut}$, $G=0$ and
+$W_1=1$ there, and initially $q_1=1$. Thus
+$$
+\int_{\mathcal B(t)}(1-q_1)\dd z
+\le h_*(t)\left(\int_{\mathcal B(t)}\omega_*^{-1}\dd z\right)^{1/2}
+\le C\sigma^{1/2}(1+A)^{11/4}\le\sigma^{1/3}.
+$$
+Again take $m_0=\sigma^{1/3}$. For the complementary velocity, separation and \eqref{tail} give the squared
+dual bounds
+$$
+C(1+A)^{7/2}\int_{\gamma/4}^\infty r^{-3}\dd r
+\la_\gamma (1+A)^{7/2},\quad
+C A^2\int_{2A}^\infty r^{-6+7/2+1}\dd r\la A^{3/2}.
+$$
+Including the exterior velocity in Lemma~\ref{lem:masscut} gives $\norm V_\infty\la_\gamma(1+A)^2h_*+\epsilon
+A,\quad \norm Z_p=\norm{\U\Theta}_p\la p\sigma$. Taking $p=\lceil M_1^2\rceil$ in \eqref{eq:masscut},
+$$
+\left(\int_{B_\gamma}(1-q_1)\dd z\right)^{2/p}
+\le C_\gamma T\left(p\sigma^{1/6}+(1+A)^2\sigma^{1/2}
++\epsilon A+p\sigma\right)\le e^{-4}.
+$$
+Indeed $p\le 2Q_1^{20000}$, $T\le Q_1$ and $\sigma=e^{-Q_1^{300}}$. Since $G=0$ on $B_\gamma$, raising to
+$p/2$ yields $\mu_1\le a_1 e^{-2p}\le e^{-M_1^2}$. This supplies the first mass estimate.
+
+\paragraph{Continuity and the observed strain.}
+Let $c_\infty$ be the common constant at infinity. The continuous map $\mathcal X\to H^\infty$,
+$x\mapsto\Theta_c^0+G^0-c_\infty$, has compact image. The smooth existence assumption therefore gives
+continuous dependence of the solution and inverse flow as in Subsection~\ref{choice}. For the true flow,
+$$
+\Theta_c(t)=\Theta_c^0\circ\Phi_t^{-1},\quad
+G(t)-c_\infty=(\Theta_c(t)+G(t)-c_\infty)-\Theta_c^0\circ\Phi_t^{-1}.
+$$
+Both terms on the right depend continuously on the candidate in $C([0,T],H^\infty)$, the second by common
+compact support and uniform derivative convergence. Thus \eqref{truefields} is continuous, allowing fixed
+exterior parameters in \eqref{tail}. Since $V_1$ involves only later central layers, the same history
+selection and fixed point apply as in Subsection~\ref{choice}.
+
+For Lemma~\ref{derivative} the extra cost from the two terms in $Z(r)$ is bounded by
+$$
+\begin{aligned}
+Z_G(r)&=2r^{-2}\norm{G}_{L^2(B_{2r})}
+\le Cr^{-1}\sup_{B_{2r}}|G|,\\
+\sum_{r\in(r_j/2)2^\Z} Z_G(r)
+&\le C Y_*(G)\le C\epsilon .
+\end{aligned}
+$$
+Here \eqref{eq:criticalY} is uniform in the starting radius, $Z_G(r)=0$ for $2r\le4R$ and
+$\sum_rZ(r)\la_\gamma H_j$ as before. For each fixed exterior choice the scalar is bounded, so the boundary
+term is $O(r^{-1})\to0$. This includes the first observation.
+
+\paragraph{Restoration of the later fields.}
+The telescoping identity in the proof of \eqref{taylor} now reads
+$$
+P_{j-1}\psi_{j-1}=G\psi_1+\sum_{i<j}a_i(q_i-1)\psi_i
++\sum_{2\le i<j}P_{i-1}(\psi_i-\psi_{i-1}).
+$$
+All cutoffs equal one on $\operatorname{supp}G$ and the coefficient of $G$ telescopes to $\psi_{j-1}$. For
+$|z|\le\gamma/4$ and $n\ge1$, apply \eqref{ker1} at radii $s=2^lR$, $l\ge0$. This bounds $|D^n\U G(t,z)|$ by
+$C^{n+1}n!\sum_s s^{-n}\sup_{B_{2s}}|G| \le C^{n+1}n!\epsilon$. Here $s^{-n}\le s^{-1}$ and
+\eqref{eq:criticalY} controls the sum. For $n\ge2$ the normalized contribution to \eqref{taylor} is at most
+$C^{n+1}n!\epsilon\delta^{n-1} \le C^{n+1}n!(\delta/r_*)^{n-1}$, since $r_*,\epsilon\le1$. The constant term
+vanishes by oddness. The linear term enters $B=\ma_{j-1}$ by induction, giving the same Taylor estimates.
+
+For the large rectangle, \eqref{oldmass} gives
+$$
+\Omega_{2D_*}\subset B_{C\delta D_*Q^{500}}\subset B_{r_*/2}
+\subset B_{4R}.
+$$
+Thus $-P$ has the required sign and mass there. Since $G(1-\psi)=0$, only $V_{\rm old}$ receives the exterior
+contribution in $u-Bz$. Hence \eqref{inner}, \eqref{leak} and \eqref{far} still give $V_0=V_0^o$. Moreover,
+$$
+G\ind_{\Omega_{D_*}}=0,\quad
+G(\psi_j-\psi_{j-1})=0,\quad
+u-u^\sharp=\U P_{\rm in}+aK_{\delta d}(q-W)+a\ve K_{\delta d_1}v .
+$$
+The common exterior velocity cancels as in \eqref{diff}. Equations \eqref{pair1}--\eqref{pair2} give
+\eqref{matched}, and changing the observation cutoff adds no exterior error. This completes \eqref{ind}.
+
+Finally, the functions $P_j(T)$ have a common $C^2$ bound at this fixed point, since $G(T)$ is a single fixed
+function with bounded derivatives. They vanish at zero and are even. As in Subsection~\ref{last},
+$$
+cH_j\le|\ma_j(T)|\le C_T
+\left(\int_{|z|\le1}|z|^{-1}\dd z+\int_{|z|>1}|z|^{-3}\dd z\right)
+$$
+contradicts $H_j\to\infty$. Hence some modified candidate has $T_*\le T$. The additional bounds use only
+$\epsilon$ and absolute constants, independently of the constant at infinity.
+\subsection{Prescribing the background}\label{sec:prescribe}
+
+We prove Theorem~\ref{thm:insertion} for a real even Schwartz function $b$. Use the constants in
+\S\ref{sec:insertion}, set $A=N\lambda$ with $N\ge1$, $\lambda>0$, and take the physical datum
+$b(0)+A\left(\Theta_c^0+G^0\right)(x/\lambda)$. Here $G^0$ has constant part $-b(0)/A$, so the constant terms
+cancel. For a normalized solution $\Theta$, define
+$$
+\theta(t,x)=b(0)+A\Theta(Nt,x/\lambda),\quad
+\U\theta(t,x)=A(\U\Theta)(Nt,x/\lambda).
+$$
+The velocity formula follows because $\U$ annihilates constants and its multiplier is homogeneous of degree
+zero. Thus
+$$
+(\partial_t+\U\theta\cdot\nabla_x)\theta
+=AN\,\partial_t\Theta(Nt,x/\lambda)
++\frac{A^2}{\lambda}(\U\Theta\cdot\nabla_z\Theta)(Nt,x/\lambda)=0,
+$$
+since $A/\lambda=N$. Conversely, from any physical solution one recovers
+$$
+\Theta(s,z)=A^{-1}\left(\theta(s/N,\lambda z)-b(0)\right),\quad
+\Theta(s,z)+b(0)/A=A^{-1}\theta(s/N,\lambda z).
+$$
+For fixed positive $N,\lambda$, dilation in either direction preserves $H^\infty$ for the remainder. A
+physical solution through $T/N$ therefore gives a normalized solution through $T$.
+
+Let $\chi$ be smooth radial, equal to one on $B_5$, compactly supported in $B_6$ and between zero and one. Set
+$$
+b_{\lambda,N}(z)=\frac{b(\lambda z)-b(0)}{N\lambda},\quad
+\chi_R(z)=\chi(z/R),\quad G^0=(1-\chi_R)b_{\lambda,N}+e .
+$$
+The correction $e$ will vanish on $B_{5R}$. Since $b(\lambda z)=b(0)+A b_{\lambda,N}(z)$, the difference from
+$b$ is
+$$
+\theta_0(\lambda z)-b(\lambda z)
+=A\left(\Theta_c^0(z)-\chi_R(z)b_{\lambda,N}(z)+e(z)\right)
+=A(d+e)(z),
+$$
+where we set
+\begin{equation}\label{eq:physical-d}
+d=\Theta_c^0-\chi_R b_{\lambda,N}.
+\end{equation}
+The constraints $N\ge N_0$ and $0<\lambda\le\lambda_0$ will be independent.
+
+\subsubsection{Common estimates and compact support}
+Dilation and invariance under addition of constants give $Y_*(b_{\lambda,N})\le C Y_*(b)/N$. Since $b$ is
+even, $\nabla b(0)=0$. For $|u|\le6$ Taylor's theorem gives $|b(\lambda Ru)-b(0)|+\lambda R|\nabla b(\lambda
+Ru)| \le C_b(\lambda R)^2$. Set $B(u)=\chi(u)b_{\lambda,N}(Ru)$. Since $(\lambda R)^i\le(\lambda R)^2$ for
+$i\ge2$ and $\lambda R\le1$, the chain and product rules give
+$$
+\norm B_{H^j}+\norm B_{C^j}
+\le C_{b,j}\frac{(\lambda R)^2}{N\lambda}
+=C_{b,j}\frac{\lambda R^2}{N},
+$$
+since $B$ is supported in $B_6$. Now $\chi_R b_{\lambda,N}(z)=B(z/R)$. By \eqref{eq:critinterp} and dilation,
+$$
+\begin{aligned}
+Y_*(B(\cdot/R))&\le CR^{-1}Y_*(B)
+\le CR^{-1}\norm B_2^{1/3}\norm{|D|^3B}_2^{2/3},\\
+\norm{B(\cdot/R)}_1&=R^2\norm B_1,\quad
+\norm{D^j[B(\cdot/R)]}_2=R^{1-j}\norm{D^j B}_2 .
+\end{aligned}
+$$
+In particular
+$$
+Y_*(\chi_R b_{\lambda,N})\le C_b\lambda R/N,\quad
+\norm{\chi_R b_{\lambda,N}}_1\le C_b\lambda R^4/N .
+$$
+Fix $R$ first, also accounting for the correction below, then choose $N_0\ge1$, $0<\lambda_0\le R^{-1}$ with
+$$
+\frac{CY_*(b)+C_b\lambda_0R}{N_0}\le\eta/2,\quad
+C_b\lambda_0R^4/N_0\le1 .
+$$
+Thus for all $N\ge N_0$ and $0<\lambda\le\lambda_0$ independently,
+$Y_*((1-\chi_R)b_{\lambda,N})\le\eta/2,\quad \norm{\chi_R b_{\lambda,N}}_1\le1$. Combining these estimates
+with \eqref{eq:physical-d} gives
+$$
+\operatorname{supp}d\subset B_{6R},\quad
+\|d\|_1\le K+1,\quad
+\|d\|_{H^j}\le C_j\quad(j\ge0).
+$$
+The constants depend on $b,R$ and the strip parameters. The summable bounds in Subsection~\ref{choice} give
+continuity of $d$ in every $H^j$ and in $L^1$ by common support.
+
+Taking $e=0$ now satisfies Proposition~\ref{prop:critical} and changes the physical datum only in
+$B_{6R\lambda}$. In this case
+$$
+\theta_0(\lambda z)=(1-\chi_R(z))b(\lambda z)+\chi_R(z)b(0)+A\Theta_c^0(z).
+$$
+Both the convex combination and the central scalar are nonnegative if $b\ge0$. This requires no upper bound on
+the product $N\lambda$.
+
+\subsubsection{Compact perturbations with exact moments}
+Fix an integer $k\ge0$ and set $\mathcal I_k=\{\alpha\in\mathbb N_0^2:|\alpha|\le k,\ |\alpha|\text{ even}\}$.
+Choose a smooth nonnegative radial $\phi$ supported in $7<|u|<8$, positive on a nonempty open set. Define the
+matrix
+$$
+M_{\alpha\nu}=\int\phi(u)u^{\alpha+\nu}\dd u
+\quad(\alpha,\nu\in\mathcal I_k).
+$$
+For every nonzero real vector $v=(v_\nu)_{\nu\in\mathcal I_k}$,
+$$
+v\tr Mv=\int\phi(u)\left|\sum_{\nu\in\mathcal I_k}v_\nu u^\nu\right|^2\dd u>0,
+$$
+since a polynomial vanishing on an open set is identically zero. Thus $M$ is invertible. Set
+$$
+e(z)=\phi(z/R)\sum_\nu c_\nu(z/R)^\nu,\quad
+\sum_\nu M_{\alpha\nu}c_\nu=-R^{-2}\int (z/R)^\alpha d(z)\dd z.
+$$
+The right side has size at most $6^k(K+1)R^{-2}$ by the support of $d$. Since $M^{-1}$ is fixed,
+$$
+\max_{\nu\in\mathcal I_k}|c_\nu|\le C_k(K+1)R^{-2},\quad
+\operatorname{supp} e\subset\{7R<|z|<8R\}.
+$$
+For each indicated $\alpha$, changing variables gives
+$$
+\int z^\alpha e(z)\,dz
+=R^{2+|\alpha|}\sum_\nu M_{\alpha\nu}c_\nu
+=-\int z^\alpha d(z)\,dz .
+$$
+Central evenness of $d$ and $e$ accounts for all odd total degrees. In physical variables we have
+$\operatorname{supp}(\theta_0-b)\subset B_{8R\lambda}$ and
+$$
+\int x^\alpha(\theta_0(x)-b(x))\dd x
+=A\lambda^{2+|\alpha|}\int z^\alpha(d+e)(z)\dd z=0
+\quad(|\alpha|\le k).
+$$
+Write $\phi_\nu(u)=\phi(u)u^\nu$. Since $e$ is a finite linear combination of $\phi_\nu(\cdot/R)$, we obtain
+$$
+\begin{aligned}
+Y_*(e)&\le C R^{-1}\sum_\nu|c_\nu|Y_*(\phi_\nu)\le C_k(K+1)R^{-3},\\
+\norm{D^j e}_2&\le R^{1-j}\sum_\nu|c_\nu|\norm{D^j\phi_\nu}_2
+\le C_{k,j}(K+1)R^{-1-j}.
+\end{aligned}
+$$
+The coefficient vector depends continuously on $d$ in $L^1(B_{6R})$, hence $e$ varies continuously in every
+$H^j$. Take $R$ large so $Y_*(e)\le\eta/2$ before fixing $N_0,\lambda_0$. Then \S\ref{sec:insertion} applies.
+If $b\ge0$ and $b(0)>0$, a further decrease of $\lambda_0$ ensures on the correction annulus $\theta_0(\lambda
+z)=b(\lambda z)+Ae(z) \ge b(0)/2-A\norm e_\infty$. Thus the corrected datum remains nonnegative if $A\norm
+e_\infty\le b(0)/2$. Only nonnegativity requires this extra condition.
+
+\subsubsection{Agreement on a growing frequency ball}
+For the third prescription take a smooth real radial multiplier $m$ equal to one on the unit ball and zero
+outside $B_2$. Let $P$ have symbol $m(\xi/\rho)$, where $\rho=c/R$ and $c>0$ will be fixed independently of
+the insertion scale. If $p_1$ is the inverse Fourier transform of $m$, then the kernel $p_\rho$ of $P$
+satisfies
+$$
+p_\rho(z)=\rho^2 p_1(\rho z),\quad
+\norm{D^j p_\rho}_\infty\le C_j\rho^{2+j},\quad
+\norm{D^j p_\rho}_2\le C_j\rho^{1+j}.
+$$
+For $h\in L^1$ we have
+$$
+\norm{\chi_R P h}_1\le\norm{\chi_R}_1\norm{p_\rho}_\infty\norm h_1
+\le C R^2\rho^2\norm h_1=C c^2\norm h_1 .
+$$
+Choose $c$ so that $C c^2\le1/2$ and define $h=(1-\chi_R P)^{-1}d,\quad e=-(1-\chi_R)Ph$. The Neumann series
+converges in operator norm on $L^1$, and
+$$
+h=\sum_{i\ge0}(\chi_R P)^i d,\quad
+\norm h_1\le\sum_{i\ge0}2^{-i}\norm d_1\le2(K+1),\quad
+h=d+\chi_R Ph .
+$$
+The series preserves real values and evenness. Since $p_\rho\in\mathcal S$,
+$$
+h\in L^1\ \Longrightarrow\ Ph\in C^\infty
+\ \Longrightarrow\ h=d+\chi_RPh\in C_c^\infty(B_{6R})
+\ \Longrightarrow\ Ph\in\mathcal S .
+$$
+Thus $e\in\mathcal S$ vanishes on $B_{5R}$ and
+$$
+\begin{aligned}
+d+e&=h-\chi_R Ph-(1-\chi_R)Ph=(1-P)h,\\
+\widehat{d+e}(\xi)&=(1-m(\xi/\rho))\widehat h(\xi)=0
+\quad(|\xi|\le c/R).
+\end{aligned}
+$$
+For the derivative bounds, apply Young's inequality to $0\le i\le j$. This gives
+$$
+\begin{aligned}
+\norm{D^i(1-\chi_R)D^{j-i}(Ph)}_2
+&\le C_j R^{-i}\norm{D^{j-i}p_\rho}_2\norm h_1\\
+&\le C_{j,c}(K+1)R^{-1-j}.
+\end{aligned}
+$$
+Thus the product rule at orders zero and three and \eqref{eq:critinterp} give
+$$
+Y_*(e)\le C_c\left((K+1)R^{-1}\right)^{1/3}
+\left((K+1)R^{-4}\right)^{2/3}=C_c(K+1)R^{-3}.
+$$
+As before, choose $R$ large enough for this to be at most $\eta/2$ before fixing $N_0,\lambda_0$. For two
+candidates the same inverse and convolution bounds give
+$$
+\norm{h-\widetilde h}_1\le 2\norm{d-\widetilde d}_1,\quad
+\norm{D^j(e-\widetilde e)}_2
+\le C_{j,c}R^{-1-j}\norm{d-\widetilde d}_1 .
+$$
+This is the required continuity in all Sobolev norms. In physical variables
+$$
+\widehat{\theta_0-b}(\xi)=A\lambda^2\,\widehat{d+e}(\lambda\xi)=0
+\quad (|\xi|\le c/(R\lambda)).
+$$
+Since $\theta_0-b$ is Schwartz, for every multi-index $\alpha$ we obtain
+$$
+\int x^\alpha(\theta_0(x)-b(x))\dd x
+=i^{|\alpha|}\partial_\xi^\alpha\widehat{\theta_0-b}(0)=0 .
+$$
+Here the perturbation and its transported exterior component are allowed to have unbounded support.
+
+\paragraph{Conclusion.}
+For the chosen prescription first take $R$ so that
+$$
+\norm d_1\le K+1\quad\Longrightarrow\quad
+Y_*(e)\le C(K+1)R^{-3}\le\eta/2 .
+$$
+Here $C$ uses only the fixed cutoffs and the prescription. Then choose $N_0,\lambda_0$. Uniformly in the
+candidate for every allowed $(N,\lambda)$,
+$$
+\begin{aligned}
+G^0+b(0)/A &= b(\lambda\cdot)/A-\chi_R b_{\lambda,N}+e,\\
+G^0|_{B_{5R}}&=0,\quad
+Y_*(G^0)\le Y_*((1-\chi_R)b_{\lambda,N})+Y_*(e)\le\eta.
+\end{aligned}
+$$
+For fixed $(N,\lambda)$ the constant part is common and the first line depends continuously on the candidate
+in $H^\infty$, with Schwartz values. Thus \S\ref{sec:insertion} gives a candidate that cannot continue through
+$T$ in normalized variables. For this candidate set $d_\lambda=d+e$. Scaling back gives
+$$
+\sup_{N\ge N_0,\ 0<\lambda\le\lambda_0}\norm{d_\lambda}_{H^j}\le C_j,\quad
+T_*\left(b+N\lambda d_\lambda(\cdot/\lambda)\right)\le T/N .
+$$
+The support and moment conclusions follow from the respective constructions. For the frequency prescription
+take $c_b=c/R$. This proves
+Theorem~\ref{thm:insertion}. \qed
+\subsection{Approximation and growth below the critical norm}\label{sec:weights}
+
+\subsubsection{Weighted Sobolev approximation}
+Let $w:[0,\infty)\to(0,1]$ be nonincreasing with $w(r)\to0$. Define $X_w$ as the completion of Schwartz
+functions in the norm
+$$
+\|f\|_{X_w}^2=(2\pi)^{-2}\int_{\R^2}
+(1+|\xi|^2)^2 w(|\xi|)^2 |\widehat f(\xi)|^2\,d\xi .
+$$
+The weighted transform definition also allows decay faster than any power.
+
+\begin{corollary}\label{cor:dense}
+For any such $w$, the real centrally even $C_c^\infty$ data of maximal smooth lifetime less than any given
+positive number are dense in the real centrally even subspace of $X_w$. This includes every $H^s$ with real
+$s<2$. For a fixed real smooth compactly supported even background the approximants can be chosen to agree
+with it outside any prescribed neighborhood of the origin and to preserve any finite list of polynomial
+moments. Alternatively, Schwartz approximants can keep its Fourier transform on balls of arbitrarily large
+radius.
+\end{corollary}
+
+\begin{proof}
+For fixed $N$ let $\lambda\downarrow0$ in Theorem~\ref{thm:insertion}. The perturbation $u_\lambda=N\lambda
+d_\lambda(x/\lambda)$, where $d_\lambda$ includes the chosen correction, satisfies, by change of variables in
+two dimensions, $\norm{D^i u_\lambda}_2=N\lambda^{2-i}\norm{D^i d_\lambda}_2 \quad(0\le i\le2)$. In particular
+$\norm{u_\lambda}_2\le CN\lambda^2$ and $\norm{u_\lambda}_{H^2}\le CN$ for $\lambda\le1$. For $R'>1$ let
+$J_{R'}$ be the orthogonal projection onto the frequency ball of that radius. For any $v\in H^2$,
+orthogonality gives
+$$
+\begin{aligned}
+|\langle u_\lambda,v\rangle_{H^2}|
+&\le (1+R'^2)\norm{u_\lambda}_2\norm v_{H^2}
++\norm{u_\lambda}_{H^2}\norm{(1-J_{R'})v}_{H^2}\\
+&\le CN\left((1+R'^2)\lambda^2\norm v_{H^2}
++\norm{(1-J_{R'})v}_{H^2}\right).
+\end{aligned}
+$$
+First letting $\lambda\downarrow0$ and then $R'\to\infty$ proves weak convergence to zero in $H^2$. In $X_w$,
+monotonicity gives
+$$
+\begin{aligned}
+\norm{u_\lambda}_{X_w}
+&\le (1+R'^2)\norm{u_\lambda}_2+w(R')\norm{u_\lambda}_{H^2}\\
+&\le CN\left((1+R'^2)\lambda^2+w(R')\right).
+\end{aligned}
+$$
+For a target lifespan $\tau>0$ and accuracy $\varepsilon>0$, choose successively
+$$
+T/N<\tau,\quad CNw(R')<\varepsilon/4,\quad
+CN(1+R'^2)\lambda^2<\varepsilon/4.
+$$
+For compact smooth even $b$ one may also shrink the perturbation support into any prescribed neighborhood
+while preserving the specified moments. In the Schwartz alternative the radius of Fourier agreement tends to
+infinity.
+
+To pass to the completion, on Schwartz functions set $\mathcal P f(x)=\tfrac12\operatorname{Re}(f(x)+f(-x))$.
+Radiality makes reflection and conjugation isometries. Thus $\mathcal P$ extends to a bounded real-linear
+projection. For Schwartz approximants $f_n$ to a real even $f$ and expanding even cutoffs $\eta_R$,
+$$
+\mathcal P f_n\to f\ \text{in }X_w,\quad
+\eta_R\mathcal P f_n\to\mathcal P f_n\ \text{in }\mathcal S
+\ \text{for fixed }n .
+$$
+Since $w\le1$, choose $b=\eta_R\mathcal P f_n$ with $\norm{f-b}_{X_w}<\varepsilon/2$. Applying the compact
+construction yields
+$$
+T_*(b+u_\lambda)<\tau,\quad
+\norm{f-b-u_\lambda}_{X_w}\le\norm{f-b}_{X_w}+\norm{u_\lambda}_{X_w}
+<\varepsilon .
+$$
+For any real $s<2$,
+$$
+w(r)=(1+r^2)^{(s-2)/2}\quad\Longrightarrow\quad
+(1+r^2)^2w(r)^2=(1+r^2)^s .
+$$
+This weight is positive, nonincreasing and tends to zero, including for negative $s$.
+\end{proof}
+
+For compact perturbations one also obtains approximation in $W^{s,p}$, $1\le p<\infty$, $0\le s<1+2/p$. The
+normalized profiles have common compact support and uniform bounds on all derivatives. For $s=k+\alpha$,
+$0<\alpha<1$, set $g_\lambda=D^kd_\lambda$. Integrating derivatives along segments for small translations
+gives $\norm{g_\lambda(\cdot+h)-g_\lambda}_p \le\min\left\{|h|\norm{\nabla
+g_\lambda}_p,2\norm{g_\lambda}_p\right\}$. Hence
+$$
+\begin{aligned}
+[g_\lambda]_{W^{\alpha,p}}^p
+&=\int_{\R^2}\frac{\norm{g_\lambda(\cdot+h)-g_\lambda}_p^p}
+{|h|^{2+\alpha p}}\dd h\\
+&\le C_{k,p}\left(\int_0^1r^{(1-\alpha)p-1}\dd r+
+\int_1^\infty r^{-1-\alpha p}\dd r\right)<\infty .
+\end{aligned}
+$$
+Changing both variables by $\lambda$ gives $[D^ku_\lambda]_{W^{\alpha,p}}
+=N\lambda^{1+2/p-k-\alpha}[D^kd_\lambda]_{W^{\alpha,p}}$. For integer derivatives and H\"older seminorms the
+corresponding bounds are
+$$
+\norm{D^i u_\lambda}_p\la_{i,p}N\lambda^{1+2/p-i},\quad
+[u_\lambda]_{C^{0,\alpha}}\la_\alpha N\lambda^{1-\alpha}.
+$$
+For fixed $N$ and each real even Schwartz background $b$ this yields $b+u_\lambda\to b$ in $C^{0,\alpha}$,
+$0<\alpha<1$. At $(i,p)=(2,2)$ the scale factor is $N$ and the argument gives only weak approximation for
+fixed $N$.
+
+\subsubsection{A criterion for norm growth}
+
+\begin{corollary}\label{cor:osgood}
+Suppose in addition that, with $B(n)=(1+\sum_{j=0}^n w(2^{j+1})^{-2})^{1/2}$,
+\begin{equation}\label{eq:osgood}
+\sum_{n=1}^\infty B(n)^{-1}=\infty .
+\end{equation}
+Each finite lifetime solution constructed above satisfies
+$$
+\int_0^{T_*}\|\theta(t)\|_{X_w}\dd t=\infty .
+$$
+In particular the $X_w$ norm can become arbitrarily large in arbitrarily short time for smooth data
+arbitrarily close in $X_w$ to any given real centrally even element.
+\end{corollary}
+
+\begin{proof}
+This is a continuation argument, independent of the construction. Use disjoint Fourier annuli
+$2^j\le|\xi|<2^{j+1}$ and denote the restriction to such an annulus by $P_j$. Set
+$y(t)=\log_2(e+\|\theta(t)\|_{H^4})$. For $n=\lceil y(t)\rceil$, Cauchy--Schwarz in frequency and on the
+dyadic scales gives
+$$
+\begin{aligned}
+\|\nabla\theta\|_\infty+\|\nabla u\|_\infty
+&\le C\left(\|\theta_0\|_2+\sum_{j=0}^n 2^{2j}\|P_j\theta\|_2
++2^{-2n}\|\theta\|_{H^4}\right)\\
+&\le C\left(1+\|\theta_0\|_2+B(n)\|\theta\|_{X_w}\right).
+\end{aligned}
+$$
+Indeed, monotonicity and disjointness give $\sum_{j=0}^n \left(2^{2j}w(2^{j+1})\norm{P_j\theta}_2\right)^2
+\le\norm\theta_{X_w}^2$. Since $2^{-2n}\norm\theta_{H^4}\le1$, \eqref{energy} gives $y'\le C B(\lceil
+y\rceil)(1+\norm{\theta_0}_2+\norm\theta_{X_w})$. At finite $T_*$ local existence forces
+$\sup_{t<T_*}y(t)=\infty$. For integers $n>y(0)+1$, set
+$$
+t_n=\min\{t:y(t)=n\},\quad s_n=\max\{t<t_n:y(t)=n-1\}.
+$$
+Then $s_{n+1}\ge t_n$ and $\lceil y\rceil=n$ on $(s_n,t_n)$, so
+$$
+1=y(t_n)-y(s_n)
+\le C B(n)\int_{s_n}^{t_n}(1+\norm{\theta_0}_2+\norm{\theta(t)}_{X_w})\dd t .
+$$
+Summing over disjoint intervals and using \eqref{eq:osgood} gives divergence since the constant terms are
+integrable. Corollary~\ref{cor:dense} yields the short-time growth assertion.
+\end{proof}
+
+For example one can take $w(r)=\frac1{\sqrt{1+\log(1+r)}\,[1+\log(1+\log(1+r))]}$. Indeed
+$$
+w(2^{j+1})^{-2}\la(j+2)\log^2(j+2)
+\ \Longrightarrow\ B(n)\la(n+2)\log(n+2)
+\ \Longrightarrow\ \sum_{n\ge1}B(n)^{-1}=\infty.
+$$
+Density itself holds for all the vanishing weights above.
+\appendix
+\section{The strip and stretching theorems used in the construction}\label{sec:strip-interface}
+
+\subsection{The periodic wave and the linear flow}
+Paths below are relative to \texttt{Sqg/} in revision \texttt{755e0e1} of \cite{lean}. The cutoff appears in
+\texttt{Skeleton/\allowbreak Bump.lean}, lines 15--23, and \texttt{exists\_gevreyBump} on line 375.
+
+In \texttt{Strip/\allowbreak Assembly.lean}, lines 10295--10297, the theorem \texttt{strip\_propositions}
+gives a common tuple of wave constants for \texttt{FirstStripProp} and \texttt{OneStripProp}. In particular
+the matrix bounds, limiting shear and plateau width agree. The first assertion in \texttt{Skeleton/\allowbreak
+Strip.lean}, lines 121--175, chooses $a_1$ and $q^0$ before the exterior field. Taking that field to be zero
+as in \S\ref{sec:firstjoint} satisfies every derivative and continuity condition. The initial scalar and its
+associated velocity therefore satisfy \texttt{FirstStripSolution}.
+
+The conventions in \texttt{Defs.lean}, lines 19--43, give for $k\in\Z^2$
+$$
+\widehat{W_1}(k)=\frac{1}{(2\pi)^2}
+\int_{[0,2\pi]^2}W_1(t,z)e^{-ik\cdot z}\dd z,\quad
+\widehat{\U_{\rm per}W_1}(k)=
+\begin{cases}
+iJk\,\widehat{W_1}(k)/|k|&k\ne0,\\
+0&k=0 .
+\end{cases}
+$$
+This agrees with Lemma~\ref{weighted}. Joint $C^1$ regularity on a compact cell and the lemma applied to
+differences give
+$$
+W_1\in C([0,T],C^1(\T^2))\quad\Longrightarrow\quad
+b\in C([0,T],C(\T^2)).
+$$
+The supremum in \eqref{drift1} is taken on a compact strip and inherits the supplied integral majorant.
+
+In \texttt{Skeleton/\allowbreak LinearFlow.lean}, lines 141--164 and 184--226 give the old hypotheses, wave
+bounds, error bounds and conclusion used in Lemma~\ref{growth}. Theorem \texttt{stretch} in lines 1992--2012
+chooses a positive threshold for $\tau$, then for each allowed $\tau$ chooses one pair of old constants, one
+accuracy order and one lower bound on $L_1$ for both the initial and recursive cases. \S\ref{stretchpart} uses
+the full additional Lipschitz hypothesis for the latter, as in \texttt{matLipOn\_next} in lines 1942--1951.
+
+For the later waves the local theorem fixes a single function $\lambda_f(L)$ between the positive wave bounds.
+Take $\tau$, $K=(c,C)$ and $n_0$ as in Lemma~\ref{growth}, and choose the constants in \eqref{amps} and
+\eqref{fields} before increasing $L_1$. Here $K$ denotes the pair of old constants, independently of the mass
+bound used in Subsection~\ref{sec:outer}.
+
+\subsection{Admissible histories}
+We use the notions of input and convergence defined in lines 179--218 of \texttt{Skeleton/\allowbreak
+Strip.lean}. Use $L_1$ and $j\ge2$ with the original, uncontracted width $w^\circ=e^{-\sqrt{\ell}}$. The
+source definitions in \texttt{Params.lean} and \texttt{LinearFlow.lean} give $L=L_1^{(5/4)^{j-1}}$, the
+product $H=\prod_{i=2}^j Q_i$ and exactly the remaining normalized parameters of Subsection~\ref{inputs}. Set
+$$
+(h.M,h.F,h.b0,h.V0,h.V1)=(B,F_{j-1},b_0,V_0,V_1).
+$$
+In particular
+$$
+\dot F_{j-1}=BF_{j-1},\quad F_{j-1}(0)=\mathrm{Id},\quad
+\det F_{j-1}=\exp\left(\int_0^t\operatorname{tr}B(s)\dd s\right)=1 .
+$$
+This gives \texttt{IsLinearFlow} with one-sided endpoint derivatives. The frame, $g,\chi,b_*$ and the interval
+$I_{j-1}$ for $b_0$ agree with \eqref{old}. The norm \texttt{frob} is Euclidean on the entries. Thus
+\texttt{OldHyp} holds, with no error derivative in $b_0$.
+
+The source uses the maximum norm on the spatial product. For an $n$th derivative and vectors $v_i$ of maximum
+norm at most one, multilinearity gives, componentwise,
+$$
+\begin{aligned}
+|D^n V[v_1,\ldots,v_n]|
+&\le\sum_{i_1,\ldots,i_n=1}^2
+|\partial_{i_1}\cdots\partial_{i_n} V|
+\prod_{l=1}^n |(v_l)_{i_l}|\\
+&\le 2^n\max_{|\alpha|=n}|\partial^\alpha V|.
+\end{aligned}
+$$
+We absorb this factor and the fixed output norm conversion into the Gevrey base before choosing $L_1$. The two
+\texttt{GevreyField} bounds are then \eqref{fields} with sizes $D^{-9/10},e^{-c_1L}$ and lengths $d,1$.
+
+For derivatives extended continuously to the boundary of the square, the segment identity
+$D^iV(x+h)-D^iV(x)=\int_0^1D^{i+1}V(x+th)[h]\dd t$ extends by continuity from the interior. This gives unique
+relative derivatives regardless of the exterior representatives.
+
+The convergence in \texttt{StripInput.Tendsto} is exactly that of the history seminorms in
+Subsection~\ref{inputs}. The flow is determined by $B$ with no extra convergence test. Since the product in
+Subsection~\ref{choice} is compact metrizable and each history map continuous, every sequence in its image has
+a subsequence converging in these seminorms.
+
+\subsection{Order of choices and strip outputs}
+In the same file, the relevant selection is given by \texttt{OneStripProp} in lines 306--321. Its outputs
+satisfy the conditions of \texttt{StripOutput.Good} in lines 246--291. With the above parameters fixed, the
+theorem supplies a sequence $(C_i)$ and a threshold for $L_1$. For each requested order $m$ it then supplies a
+threshold $L(m)$ for $L$. Replace these thresholds by their running maxima and take $m=m_j\ge\max(7,n_0)$ as
+in Subsection~\ref{choice}.
+
+At each allowed $(L_1,j,m_j)$ the order of quantification in \cite{lean} is
+$$
+\exists\,(B_{j,m_j,i})_{i\ge0}\quad
+\forall\,\text{compact history families }\mathcal K\quad
+\exists\,\text{a selection on }\mathcal K .
+$$
+Absorb fixed-order norm conversions into the bounds. Thus $\mathcal X$ is formed before the histories. On each
+compact image the selected data converge uniformly at every derivative order and the matrices uniformly in
+time. This gives continuity on the metrizable product without requiring continuity of the intermediate scalar
+in the history.
+
+For an output $o$ the function $o.W$ is measurable and takes values in $[0,1]$ at each time. On the open
+square of radius $R_b/10$ it is continuous in space and time, even in space, has the stated plateau and
+vanishing properties and is $C^1$ on each of the three closed time pieces in the relative sense. On compact
+subsquares these derivatives are bounded, which suffices for the tests.
+
+To obtain bounded derivatives throughout the open square, take a smooth even cutoff $\zeta$ equal to one on
+the square of radius $R_b/20$ and supported in the square of radius $R_b/12$. Choose an even smooth profile
+$b(Y)$ between zero and one, equal to one for $|Y|\le4\gamma$ and zero for $|Y|\ge3$. Set
+$$
+W(t,X,Y)=\zeta(X,Y)o.W(t,X,Y)+(1-\zeta(X,Y))b(Y).
+$$
+On $\Omega_{3D}$ in normalized coordinates and on a neighborhood of its enlargement by $[-d,d]^2$ this scalar
+is unchanged, since $3D\max(1,B_*)+2d\le 3D Q^{500}+2d<R_b/20$. Consequently this replacement preserves the
+initial match, residual, near-field velocity, drift and matrix output everywhere they are used.
+
+For the near operator we use the definitions in the same file, lines 41--56 and 226--241. The columns of
+\texttt{jac} are the derivatives in the two coordinate directions, in the order used in \eqref{prediction}. In
+the notation of Subsection~\ref{kernel}, the potential is $G_d*W$. Its value as a convolution is independent
+of the chosen kernel value at zero. For $Z$ in the indicated region and $h$ in the kernel support, the
+function $W(Z-h)$ is locally $C^1$ in space. Thus
+$$
+\begin{aligned}
+J\nabla_Z(G_d*W)(Z)
+&=\int G_d(h)J\nabla W(Z-h)\dd h\\
+&=\lim_{\varepsilon\downarrow0}
+\int_{|h|>\varepsilon}k_d(h)(W(Z-h)-W(Z))\dd h.
+\end{aligned}
+$$
+Oddness cancels the constant part of the circular boundary term. The remainder is bounded by
+$$
+\int_{|h|=\varepsilon}|G_d(h)|\,|W(Z-h)-W(Z)|\dd S
+\la\varepsilon^{-1}\varepsilon\norm{\nabla W}_\infty\varepsilon\to0 .
+$$
+
+Near the origin $W=1$. Since $K_d$ kills constants, differentiation away from the singularity gives
+$$
+D_Z(K_dW)(0)=\int D k_d(-Z')(W(Z')-1)\dd Z' .
+$$
+The integral is absolutely convergent. Thus both Fr\'echet derivatives in \texttt{Kd} and \texttt{jac} are
+ordinary derivatives here.
+
+The definition \texttt{stripResidual} is the residual of \eqref{local} with the given affine velocity. The
+dual of the maximum norm on scalar differentials is the $\ell^1$ norm. Consequently $|\nabla
+W|_2\le|\partial_XW|+|\partial_YW|\le Q^{100}$. The two joining times do not affect the integrated identities.
+The archived drift bound gives an integrable majorant $m_2$ for the absolute vertical component on the
+indicated region. With $f_2$ as in Subsection~\ref{last}, we have
+$$
+0\le f_2\le m_2,\quad
+\int_0^T f_2(t)\dd t\le\int_0^T m_2(t)\dd t\le\gamma/4,\quad
+\gamma_0'(t)=f_2(t)\quad\text{a.e.}
+$$
+Continuity on each time piece and approximation by interior rational points give measurability of the
+supremum, bounded on each piece by the modified representative. The nonnegative majorant thus gives absolutely
+continuous cutoff heights and the almost everywhere chain rule in both tests.
+
+Finally \texttt{WaveHyp} supplies \eqref{wave}, continuity, the trace condition, the bound on the Lipschitz
+constant in the $s$ variable and early shear accuracy $Q^{-m_j}\le Q^{-n_0}$. The datum $(q^\circ)^0=o.q0$
+satisfies the support and plateau requirements at width $w^\circ$. Its match is asserted at $w^\circ Z$ for
+$Z$ in the dimensionless initial rectangle. Set $\widetilde q_j^0(z)=(q^\circ)^0(z/\sigma)$, as in
+\S\ref{scalechange}. Since $F_{j-1}(0)=\mathrm{Id}$, $O(0)=\mathrm{Id}$ and $g(0)=1$, the point $z=w_j Z$ is
+taken to $w^\circ Z$ and $w_j^i\|D^i\widetilde q_j^0\|_\infty=(w^\circ)^i\|D^i(q^\circ)^0\|_\infty$. The
+normalized $\nu,s,B_*$ and the matrix output stay the same. This verifies the normalized input and initial
+matching used in the paper.
+
+\paragraph{Scope of the external results.}
+The two strip theorems and the finite-dimensional stretching theorem are external inputs at the revision
+specified above. Their statements determine the hypotheses and the order of choices used here. The estimates
+on the plane, including the comparison with an evolving exterior scalar, are proved in this article. We make
+no claim of a machine-checked proof of either planar theorem.
+
+\noindent\textbf{AI disclosure.} The author used ChatGPT and Codex to explore proof strategies and assist
+in drafting and checking parts of the mathematical arguments. After reviewing and verifying the arguments
+in the final manuscript, the author takes full responsibility for its contents.
+
+\begin{thebibliography}{99}
+\small
+
+\bibitem{Adams} E. Adams, On weighted norm inequalities for the Riesz transforms of functions with vanishing
+moments, Studia Math. {\bf 78} (1984), 107--153.
+
+\vspace{-0.3cm}
+
+\bibitem{AB} D. Albritton and Z. Bradshaw, Non-decaying solutions to the critical surface quasi-geostrophic
+equations with symmetries, Trans. Amer. Math. Soc. {\bf 375} (2022), 587--625.
+
+\vspace{-0.3cm}
+
+\bibitem{CC} \'A. Castro and D. C\'ordoba, Infinite energy solutions of the surface quasi-geostrophic equation,
+Adv. Math. {\bf 225} (2010), 1820--1829.
+
+\vspace{-0.3cm}
+
+\bibitem{CCZ} \'A. Castro, D. C\'ordoba and F. Zheng, The lifespan of classical solutions for the inviscid
+surface quasi-geostrophic equation, Ann. Inst. H. Poincar\'e C Anal. Non Lin\'eaire {\bf 38} (2021), 1583--1603.
+
+\vspace{-0.3cm}
+
+\bibitem{CMX} Q. Chen, C. Miao and Y. Xie, Instantaneous gap loss of Sobolev regularity for the surface
+quasi-geostrophic equation, arXiv: 2610.12011v1.
+
+\vspace{-0.3cm}
+
+\bibitem{CMT} P. Constantin, A.~J. Majda and E. Tabak, Formation of strong fronts in the 2-D quasigeostrophic
+thermal active scalar, Nonlinearity {\bf 7} (1994), 1495--1533.
+
+\vspace{-0.3cm}
+
+\bibitem{CDLM} D. C\'ordoba, \'O. Dom\'inguez, J. Lucas-Manch\'on and L. Mart\'inez-Zoroa, Blow-up at finite
+time for the generalized SQG equations in the Sobolev well-posedness regime, arXiv: 2608.17192v1.
+
+\vspace{-0.3cm}
+
+\bibitem{CM} D. C\'ordoba and L. Mart\'inez-Zoroa, Non existence and strong ill-posedness in $C^k$ and Sobolev
+spaces for SQG, Adv. Math. {\bf 407} (2022), Paper No. 108570, 74 pp.
+
+\vspace{-0.3cm}
+
+\bibitem{CMO} D. C\'ordoba, L. Mart\'inez-Zoroa and W.~S. O\.za\'nski, Instantaneous continuous loss of
+regularity for the SQG equation, Adv. Math. {\bf 481} (2025), Paper No. 110553, 49 pp.
+
+\vspace{-0.3cm}
+
+\bibitem{CHR} E. Cozzi, N. Harrison and Z. Radke, Strong ill-posedness for the surface quasi-geostrophic
+equations in $W^{k,1}(\R^2)$, arXiv: 2611.34893v2.
+
+\vspace{-0.3cm}
+
+\bibitem{HK} S. He and A. Kiselev, Small-scale creation for solutions of the SQG equation, Duke Math. J. {\bf
+170} (2021), 1027--1041.
+
+\vspace{-0.3cm}
+
+\bibitem{Inci} H. Inci, On the well-posedness of the inviscid SQG equation, J. Differential Equations {\bf 264}
+(2018), 2660--2683.
+
+\vspace{-0.3cm}
+
+\bibitem{JK} I.-J. Jeong and J. Kim, Strong ill-posedness for SQG in critical Sobolev spaces, Anal. PDE {\bf 17}
+(2024), 133--170.
+
+\vspace{-0.3cm}
+
+\bibitem{S} L. Silvestre (communicator), Formation of singularities for the surface quasi-geostrophic equation,
+preliminary manuscript, Hexagon 2612.02082v1 (2026).
+
+\vspace{-0.3cm}
+
+\bibitem{lean} L. Silvestre, {\it Lean 4 formalization of singularity formation for SQG}, GitHub,
+\texttt{luissilvestre/}\allowbreak\texttt{sqg-lean}, revision \texttt{755e0e1} (2026).
+
+\end{thebibliography}
+\end{document}
