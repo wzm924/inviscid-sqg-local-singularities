@@ -1,13 +1,18 @@
 # Local insertion of finite-time singularities for inviscid surface quasi-geostrophic flow
 
-> Finite-time blow-up and local insertion of singularities for the inviscid surface quasi-geostrophic (SQG) equation in the plane.
+> For inviscid SQG on the plane, a perturbation can make the smooth lifespan arbitrarily short near a prescribed centrally even Schwartz background while preserving the low frequencies.
 
-Author: Ziming Wang. Preprint, 2026. The PDF matches the Zenodo deposit.
+Ziming Wang · Preprint · 22 Dec 2026
+
+First posted 21 December 2026. This revision details the strip hypotheses, the projected fixed point and the estimates for the prescribed background.
 
 ## Paper
-- [Abstract and theorems](https://wzm924.github.io/inviscid-sqg-local-singularities/)
-- [English and Chinese research summary](https://wzm924.github.io/inviscid-sqg-local-singularities/paper.md)
+
+- [Paper website](https://wzm924.github.io/inviscid-sqg-local-singularities/)
 - [Full text PDF](https://wzm924.github.io/inviscid-sqg-local-singularities/main.pdf)
 - [LaTeX source](https://wzm924.github.io/inviscid-sqg-local-singularities/main.tex)
-- [Zenodo DOI](https://doi.org/10.5281/zenodo.25473357)
 - [BibTeX](https://wzm924.github.io/inviscid-sqg-local-singularities/citation.bib)
+- [Citation file](https://wzm924.github.io/inviscid-sqg-local-singularities/CITATION.cff)
+- [DOI 10.5281/zenodo.25514305](https://doi.org/10.5281/zenodo.25514305)
+- [Research summary](https://wzm924.github.io/inviscid-sqg-local-singularities/paper.md)
+- [Repository](https://github.com/wzm924/inviscid-sqg-local-singularities)

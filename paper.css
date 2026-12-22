@@ -1,4 +1,9 @@
-:root{--ink:#132c38;--quiet:#485d65;--rule:#c6d0cd;--paper:#fbfaf6;--serif:Cambria,"Charter",Georgia,"Songti SC","SimSun",serif;--sans:"Segoe UI",system-ui,"Microsoft YaHei",sans-serif}
+:root{--accent:#095e63;--ink:#132c38;--quiet:#485d65;--rule:#c6d0cd;--paper:#fbfaf6;--serif:Cambria,"Charter",Georgia,"Songti SC","SimSun",serif;--sans:"Segoe UI",system-ui,"Microsoft YaHei",sans-serif}
+body.indigo{--accent:#3d4685}body.rust{--accent:#893b1c}body.wine{--accent:#813354}body.green{--accent:#205f44}
+.byline{margin:0;padding:0;list-style:none}.byline li{margin-bottom:.18rem}
+.byline a{font-size:.86rem}.lead{font-size:1.07rem;color:var(--quiet);line-height:1.55}
+.caption a{display:inline-block}.file-link{display:block}
+.rail section,.cols article,.cols aside,.result p,.result a{min-width:0}
 *{box-sizing:border-box}html{scroll-padding-top:1rem}body{border-top:5px solid var(--accent);background:var(--paper);color:var(--ink);margin:0;font:1.2rem/1.6 var(--serif);overflow-wrap:anywhere}
 .frame{width:min(90%,1120px);margin:auto}
 a{color:var(--accent);text-underline-offset:.2em;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px;color:#793421}a:focus-visible{outline:3px double currentColor;outline-offset:4px}
@@ -33,4 +38,3 @@ section:lang(zh) h2{font-weight:600;font-size:1.25rem;line-height:1.55;letter-sp
 .caption{margin-top:15px;color:var(--quiet);font-weight:400}
 @media(max-width:790px){.cols{grid-template-columns:1fr;gap:0}.hero{grid-template-columns:1fr;padding:32px 0}.hero svg{display:none}.rail{margin-top:29px;border-top:1px solid var(--rule);padding-top:24px}.rail ul.tags{display:flex;gap:0 16px;flex-wrap:wrap}.rail ul.tags li{margin-bottom:6px}.result{grid-template-columns:1fr;gap:7px}.num span{display:inline;margin-left:10px}body{font-size:1.13rem}.actions{column-gap:18px;font-size:.9rem}.tools{gap:12px}header{gap:9px}.by{line-height:1.6}h1{font-size:clamp(2rem,6vw,2.7rem)}}
 @media print{.hero svg,header,.tools,.actions,footer{display:none}.hero,.cols{display:block;padding:1rem 0}.rail{margin-top:1.5rem}h1{font-size:25pt}body{font-size:11pt;background:white}.result,section:lang(zh){break-inside:avoid}a{color:inherit;text-decoration:none}}
-

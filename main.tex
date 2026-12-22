@@ -68,13 +68,13 @@ quasi-geostrophic flow%
 \begin{center}
 \begin{minipage}{13cm}
 \small\textbf{Abstract}\quad
-We construct nonnegative initial data in $C^\infty_c(\R^2)$ for which the unforced inviscid surface
-quasi-geostrophic equation develops a singularity in finite time. This answers the planar blow-up question
-discussed by Castro, C\'ordoba and Zheng \cite[Section~1.1]{CCZ} using estimates from the periodic
-construction communicated by Silvestre \cite{S}. We can also perturb any real centrally even Schwartz
-function to obtain arbitrarily short smooth lifespan while preserving its Fourier transform on any
-prescribed ball about zero. Such short-lifespan data are dense in the real centrally even subspace of
-$H^s$ for every $s<2$.
+We construct arbitrarily short-lived smooth solutions of the unforced inviscid surface
+quasi-geostrophic equation near every real centrally even Schwartz background on $\R^2$.
+The perturbation can preserve all frequencies in a prescribed ball about zero.
+Such initial data are dense in the real centrally even subspace of $H^s$ for each $s<2$.
+We also obtain finite-time singularity formation from nonnegative compactly supported smooth data.
+We use strip estimates from the periodic
+construction communicated by Silvestre \cite{S}.
 \end{minipage}
 \end{center}
 
@@ -88,16 +88,20 @@ We consider the unforced inviscid surface quasi-geostrophic (SQG) equation on $\
 u=\U\theta=J\nabla(-\Delta)^{-1/2}\theta,\quad J(x_1,x_2)=(-x_2,x_1),
 \end{equation}
 with real initial datum $\theta(0)=f$. For $f\in\mathcal S(\R^2)$, let $T_*(f)$ denote the maximal
-forward lifespan of the smooth solution. Can $T_*(f)$ be finite for some $f\in C_c^\infty(\R^2)$?
+forward lifespan in $\bigcap_{m\ge4}C([0,b];H^m(\R^2))$ on compact time intervals
+$[0,b]\subset[0,T_*(f))$. For data with a constant part we impose this condition on the
+remainder and keep the constant fixed. Can $T_*(f)$ be finite for some $f\in C_c^\infty(\R^2)$?
 This is the compactly supported case of the smooth blow-up problem discussed by Castro, C\'ordoba and
 Zheng \cite[Section 1.1]{CCZ}.
 
 Let $\Phi$ be the flow of $u$. Differentiating $\theta(t,\Phi(t,z))=f(z)$ gives
 $\nabla\theta(t,\Phi(t,z))=D\Phi(t,z)^{-\mathsf T}\nabla f(z)$.
 Since $u$ is divergence free, $v=J\nabla\theta$ satisfies the stretching equation
-$(\partial_t+u\cdot\nabla)v=(v\cdot\nabla)u$ \cite[Section 2]{CMT}.
-The continuation criterion of Constantin, Majda and Tabak \cite[Theorem 2.1]{CMT} implies that
-$\int_0^{T_*(f)}\|\nabla\theta(t)\|_\infty\dd t$ diverges if $T_*(f)<\infty$.
+$(\partial_t+u\cdot\nabla)v=(v\cdot\nabla)u$ \cite[(2.4)]{CMT}.
+For integer $k\ge3$, Constantin, Majda and Tabak \cite[Theorem 2.1, (2.22)]{CMT} give a
+continuation criterion for the maximal $H^k(\R^2)$ solution. We prove its smooth version in
+Subsection~\ref{sec:smooth}. If $T_*(f)<\infty$, then
+$\int_0^{T_*(f)}\|\nabla\theta(t)\|_\infty\dd t=\infty$.
 
 Derivative growth \cite{HK} and norm inflation \cite{CM,JK,CMX,CHR} can occur while the solution remains
 smooth. Data of finite regularity can also lose regularity instantaneously \cite{CMO,CMX,CHR}.
@@ -118,7 +122,8 @@ point of \Sref\ together with the two strip theorems and the finite-dimensional 
 from revision \texttt{755e0e1} of \cite{lean}.
 
 \subsection{Main results}
-Throughout, evenness means $f(-x)=f(x)$. Our first result answers the planar question affirmatively.
+Throughout, evenness means $f(-x)=f(x)$. We first construct a compactly supported datum.
+We then use the same strips to perturb a prescribed background in Theorem~\ref{thm:insertion}.
 \begin{theorem}\label{main}
 There exists an even nonnegative $f\in C^\infty_c(\R^2)$ with $0<T_*(f)<\infty$ and
 $$
@@ -128,8 +133,8 @@ Its unique maximum is at the origin, where all derivatives of strictly positive 
 \end{theorem}
 
 The velocity is odd for even data, so the flow fixes the origin. The maximum in Theorem~\ref{main}
-remains flat as long as the solution is smooth. As in \cite[Theorem 1.1]{S}, the location of the first
-singularity remains open.
+remains flat as long as the solution is smooth. As in the periodic construction
+\cite[Theorem 1.1]{S}, the argument does not locate the first singularity.
 
 To control the cutoff error we use the oddness of the velocity kernel and a weighted estimate for
 transported mass of one sign. Two moving weights control the errors from the current and subsequent
@@ -197,7 +202,8 @@ We use the following notation throughout the paper.
 \section{Smooth solutions, planar velocities and strip estimates}\label{sec:prelim}
 
 \subsection{Smooth solutions and continuation}\label{sec:smooth}
-The local theory for $s>2$ is given in \cite[Theorem 1.1]{Inci}. We record the common existence interval and
+For local well-posedness in $H^s(\R^2)$, $s>2$, see Inci \cite{Inci}.
+We prove the common existence interval and
 continuous dependence needed in Subsection~\ref{choice} for $H^\infty=\bigcap_{m\ge0}H^m(\R^2)$. For integers
 $m\ge4$ we use
 \begin{equation}\label{energy}
@@ -210,7 +216,18 @@ $$
 =-\sum_{0<\beta\le\alpha}\binom{\alpha}{\beta}
 \langle D^\beta u\cdot\nabla D^{\alpha-\beta}\theta,D^\alpha\theta\rangle .
 $$
-For $k=|\alpha|\ge2$ set $\alpha_0=(|\beta|-1)/(k-1)$. Interpolation gives
+For $k=|\alpha|\ge2$ set $l=k-1$. For $v=\nabla u$ or $\nabla\theta$ let
+$p_i=2l/i$ ($p_0=\infty$), $X_i=\norm{D^iv}_{p_i}$. For $0<i<l$ integrate one
+derivative in $\int|D^iv|^{p_i}$ by parts. Since $1/p_{i-1}+1/p_{i+1}=2/p_i$,
+$$
+X_i^{p_i}\le C_l\int|D^{i-1}v|\,|D^iv|^{p_i-2}|D^{i+1}v|\dd z
+\le C_l X_{i-1}X_i^{p_i-2}X_{i+1}.
+$$
+One can first use compactly supported smooth functions and then approximate in $H^{l+2}$,
+which controls all the displayed norms. For nonzero $v$ each $X_i>0$ by Plancherel.
+Choosing $C_l\ge1$, the sequence $\log X_i-\frac12 i(l-i)\log C_l$ is convex.
+Comparison with the chord gives $X_i\la_l X_0^{1-i/l}X_l^{i/l}$, also valid for $v=0$.
+With $\alpha_0=(|\beta|-1)/(k-1)$ this yields
 $$
 \begin{aligned}
 \norm{D^\beta u}_{2/\alpha_0}
@@ -354,7 +371,7 @@ $$
 \ \Longrightarrow\
 \operatorname{supp}\theta(t)\subset B_{R+\int_0^t\norm u_\infty\dd s}.
 $$
-Reflection preserves \eqref{eq}. For even data, uniqueness gives even $\theta$, odd $u$ and $\Phi(t,0)=0$.
+Central inversion $x\mapsto-x$ preserves \eqref{eq}. For even data, uniqueness gives even $\theta$, odd $u$ and $\Phi(t,0)=0$.
 
 Let $P_{<1},P_j$ be smooth low and dyadic frequency cutoffs with $P_j$ localized at $2^j$. Bernstein and the
 uniform $L^1$ kernel bound for localized Riesz transforms give $\norm{P_{<1}\nabla
@@ -436,8 +453,12 @@ locally $C^1$. The subtracted term below vanishes on every centered annulus. For
 \le C\norm f_\infty |z|/R .
 \end{equation}
 Indeed $|Dk(y)|\la |y|^{-3}$ and changing the center of the outer cutoff costs $C\norm f_\infty
-R^{-2}|B_R(z)\mathbin\triangle B_R(0)| \la\norm f_\infty |z|/R$. This prescription kills constants and agrees
-with $\U$ on smooth compactly supported even inputs. On any disk of constancy subtract the constant first,
+R^{-2}|B_R(z)\mathbin\triangle B_R(0)| \la\norm f_\infty |z|/R$. This prescription kills constants.
+For even $f=c+f_0$ with $f_0\in H^\infty$ it agrees
+with the Fourier multiplier applied to $f_0$. Indeed, for $f_0$ the observation-centered
+truncations converge in $L^2$ by the preceding estimate and locally uniformly by the outer
+tail estimate and the inner error $Cr\norm{\nabla f_0}_\infty$. On any disk of constancy
+subtract the constant first,
 then differentiate in the interior using $D^n k\in L^1(\{|z|>1\})$ for $n\ge1$.
 
 The moment estimates of Adams \cite{Adams} and the treatment of nondecaying symmetric data in \cite[Section
@@ -500,18 +521,51 @@ vanishes on $|z|\le d/2$ and
 |D^n k(z)|&\le C^{n+1}n! |z|^{-2-n},\label{ker1}\\
 |D^n(k-k_d)(z)|&\le C^{n+1}(n!)^2(d+|z|)^{-2-n}.\label{ker2}
 \end{align}
-Use analyticity away from zero, the cutoff bounds, the product rule and dilation. Expanding rotated
-derivatives costs at most a fixed exponential in $n$. Uniformly in $d$ and orientation we have
+Indeed, on the unit circle $G$ extends analytically to complex polydisks of a fixed radius.
+Cauchy's estimates and homogeneity give \eqref{ker1}. For \eqref{ker2} first take $d=1$.
+On $1/2\le |z|\le2$ each derivative of order $i$ of the cutoff product costs
+$C^{i+1}(i!)^2$. For a derivative of order $n+1$ of the potential, the Leibniz sum is bounded by
+$$
+C^{n+2}\sum_{i=0}^{n+1}\binom{n+1}{i}(i!)^2(n+1-i)!
+\le C^{n+2}(n+2)((n+1)!)^2\le C_0^{n+1}(n!)^2 .
+$$
+Outside this annulus the difference either vanishes or equals $k$. Dilation introduces
+$d^{-2-n}$ and the expansion of rotated derivatives costs at most a fixed exponential in $n$.
+Uniformly in $d$ and orientation we have
 \begin{equation}\label{Lp}
 \norm{K_d f}_p+\norm{\U f}_p\le Cp\norm f_p,\quad 2\le p<\infty .
 \end{equation}
-By dilation $\norm{k_d-k\ind_{\{|z|<d/2\}}}_1\la1$. The annular multiplier bounds give $L^2$ boundedness. The
-Calder\'on--Zygmund size and first derivative bounds give weak type one, hence by interpolation and duality,
-for $T=K_d,\U$,
+By dilation $\norm{k_d-k\ind_{\{|z|<d/2\}}}_1\la1$, so the annular multiplier bounds
+give uniform $L^2$ bounds. To keep track of the dependence on $p$, let $T$ be one
+component of either operator. Both $T$ and its adjoint have kernels $k_T$ with
+$|Dk_T(z)|\le C|z|^{-3}$ off zero, by \eqref{ker1}--\eqref{ker2}.
+
+For $f\in L^1\cap L^2$ and height $a>0$, take maximal dyadic squares $S$ on which
+the average of $|f|$ exceeds $a$. The squares are disjoint, their total area is at most
+$\norm f_1/a$, and comparison with the parent bounds each average by $4a$.
+Write $b_S=(f-f_S)\ind_S$, with $f_S$ the average of $f$, and $g=f-\sum_S b_S$.
+Dyadic differentiation gives $\norm g_\infty\le4a$ and $\norm g_1\le\norm f_1$.
+Thus $|\{|Tg|>a\}|\la a^{-2}\norm g_2^2\la a^{-1}\norm f_1$.
+If $z_S$ is the center and $l_S$ the side of $S$, cancellation gives
 $$
-\norm{T}_{L^p\to L^p}=\norm{T^*}_{L^{p'}\to L^{p'}}\la (p'-1)^{-1}\le p
-\quad (2\le p<\infty).
+\int_{(4S)^c}|Tb_S(x)|\dd x
+\le C\norm{b_S}_1\,l_S\int_{|x-z_S|>2l_S}|x-z_S|^{-3}\dd x
+\le C'\norm{b_S}_1.
 $$
+By disjointness and $\sum_S\norm{b_S}_2^2\le\norm f_2^2$ the series converges in $L^2$.
+Also $\sum_S\norm{b_S}_1\le2\norm f_1$. Summing off the enlarged squares and adding their
+areas gives $|\{|Tf|>2a\}|\la a^{-1}\norm f_1$, also for $T^*$.
+
+For $1<q\le3/2$ apply this bound to $f\ind_{\{|f|>a\}}$ and the $L^2$ bound
+to $f\ind_{\{|f|\le a\}}$. Integrating in $a$ and using Tonelli gives
+$$
+\norm{Tf}_q^q\la q\int |f|^q\left(\frac1{q-1}+\frac1{2-q}\right)\dd z .
+$$
+This gives $\norm T_{q\to q}\la(q-1)^{-1}$ by density, also for $T^*$. By duality the
+bound at $3/2$ gives an $L^3$ bound. Using it on $|f|\le a$ in the same computation
+replaces $(2-q)^{-1}$ by $(3-q)^{-1}$, giving uniform bounds on $[3/2,2]$.
+Applying these bounds to $T^*$
+with $q=p/(p-1)$ proves \eqref{Lp} since $(q-1)^{-1}=p-1$.
 
 \subsection{Strip parameters and the local input}\label{inputs}
 We use the statements of \cite{lean} in the notation of \Sref, with a common change of physical scale. Set
@@ -584,7 +638,7 @@ supplied \texttt{WaveHyp} with $s=t-T$, $\lambda_f=1$ and time parameter one giv
 continuity assertions, and the Lipschitz bound for every $0<\tau\le1$. Here $S>T$ for large $L_1$, so no early
 shear estimate is needed at this step.
 
-\subsubsection{The recursive data}
+\noindent\emph{The recursive data.}
 Set $\mh_1=A_1$. After each prediction $\mh_j$ we may set
 \begin{equation}\label{errors}
 \M_j=\mh_j+E_j,\quad
@@ -609,11 +663,12 @@ frame. The admissibility bounds of \cite[(2.12)--(2.14)]{S} are
 \begin{aligned}
 |B|&\le CH_p,\quad e^{c\ell}\le R\le e^{C\ell},\quad
 \sup_{0\le u\le t\le T}g(u)/g(t)\le L,\\
-\chi&\sim H_p/\ell^{11},\quad b_*\sim H_p,\quad
-|b_*-b_0|\le2\rho_{j-1},\quad
-{\rm Lip}_{I_{j-1}} b_0\le CH_p^2/\ell^{22}\quad(t\in I_{j-1}).
+cH_p/\ell^{11}&\le\chi\le CH_p/\ell^{11},\quad cH_p\le b_*\le CH_p,\\
+|b_*-b_0|&\le2\rho_{j-1},\quad {\rm Lip}_{I_{j-1}} b_0\le CH_p^2/\ell^{22}.
 \end{aligned}
 \end{equation}
+The first line holds on $[0,T]$ and the last two on $I_{j-1}$. Here and in
+\eqref{stretch} we keep the same pair $(c,C)$ supplied by the stretching theorem.
 Let $t_p=\min I_{j-1}$. Trace zero and \eqref{old} give
 $$
 \det F_{j-1}=1,\quad \dot g/g=\chi,\quad L^{-1}\le g(t)\le LR,\quad
@@ -663,9 +718,10 @@ O\tr BO-b_{21}J+\chi\,{\rm Id}
 $$
 Thus the corresponding transport operator is $\calA=\partial_t+(2\chi X+b_*Y)\partial_X$.
 
-\subsubsection{The local strip input}
-Use \texttt{SQG.OneStripProp} of \cite{lean}, corresponding to \cite[Proposition 2.1]{S}. Fix the same
-$\lambda_f(L)\in[c_*,C_*]$ at all later layers and the exact constants $c,C$ of the stretching theorem in
+\noindent\emph{The local strip input.}
+Use \texttt{SQG.OneStripProp} of \cite{lean}, corresponding to \cite[Proposition 2.1]{S}. Fix a single
+function $\lambda_f$ with $\lambda_f(L)\in[c_*,C_*]$ for all later layers and the constants
+$c,C$ of the stretching theorem in
 \eqref{old}. The Lipschitz bounds on $A_j,b_0$ use $s$ and physical time on $I_{j-1}$, respectively. See
 Appendix~\ref{sec:strip-interface}. For odd, divergence-free $V_0,V_1\in C([0,T],C^\infty([-2R_b,2R_b]^2))$
 require
@@ -673,6 +729,9 @@ require
 |D^n V_0|\le D^{-9/10} C_G^{n+1}(n!)^2 d^{-n},\quad
 |D^n V_1|\le e^{-c_1L} C_G^{n+1}(n!)^2,\quad n\ge0.
 \end{equation}
+These are bounds on each partial derivative of order $n$. We use $C_V=4\max(1,C_G)$
+for the multilinear norms in the source, as verified in Appendix~\ref{sec:strip-interface}.
+The source requires oddness and the Gevrey bounds. Our fields are also divergence free.
 Under \eqref{old} and \eqref{fields} the theorem supplies an even continuous scalar $W$ on $|X|,|Y|<R_b/10$
 with bounded first derivatives on each of three time intervals. It satisfies
 $$
@@ -795,7 +854,7 @@ later amplitudes and profiles in a compact convex set.
 
 \subsection{Localization of the first strip}\label{base}
 
-\subsubsection{A mass estimate with a single moving cutoff}
+\noindent\emph{A mass estimate with a single moving cutoff.}
 The following estimate will be used twice. It improves a small mass bound on an outer set to a much smaller
 one in an interior region initially free of mass. We first record a weighted cancellation.
 
@@ -898,7 +957,7 @@ proof applies to cutoffs absolutely continuous in time with integrably bounded t
 spatial support.
 \end{proof}
 
-\subsubsection{Cutting off the periodic lift}
+\noindent\emph{Cutting off the periodic lift.}
 Set $R_{\rm cut}=\sigma^{-4}$ and $q_1^0(z)=\eta(z/R_{\rm cut})W_1(0,z)$ with a smooth radial $\eta$ between
 zero and one, equal to one on the unit ball and supported in the open ball of radius two. This datum is smooth
 by the initial regularity in the first strip theorem. Consider any smooth planar solution on $[0,T]$ with
@@ -909,7 +968,7 @@ $B_\gamma$. Set
 $$
 P_1=a_1(q_1-1),\quad \ma_1(t)=\der\U(P_1\psi_1)(t,0).
 $$
-\begin{proposition}\label{baseclaim}
+\begin{proposition}\label{prop:first-localization}
 Uniformly over these solutions, for sufficiently large $L_1$,
 $$
 \sup_{0\le t\le T}\int_{B_\gamma}|P_1|\dd z\le e^{-M_1^2},
@@ -987,11 +1046,11 @@ $$
 C_\gamma T\left(p\sigma^{1/6}+A^{3/2}\sigma^{1/2}+p\sigma\right)\le e^{-4}
 $$
 uniformly in time. The final inequality uses $\sigma=e^{-Q_1^{300}}$ and only fixed powers of $Q_1$ outside
-the small factors. Raising to $p/2$ absorbs the bounded factor $a_1$ and proves the claim.
+the small factors. Raising to $p/2$ absorbs the bounded factor $a_1$ and gives the required bound.
 \end{proof}
 \subsection{Choosing the data}\label{choice}
 
-\subsubsection{A compact product}
+\noindent\emph{A compact product.}
 Keep $a_1,q_1^0$ fixed. For $j\ge2$ let the amplitudes and profiles vary independently. Use the amplitude
 intervals
 \begin{equation}\label{amps}
@@ -1059,7 +1118,7 @@ $$
 Indeed all the summands in the difference are nonnegative, and $z$ lies outside the support of $q_j^0$ for
 every sufficiently large $j$.
 
-\subsubsection{A map on arbitrary candidates}
+\noindent\emph{A map on arbitrary candidates.}
 Assume for contradiction that all these data generate smooth solutions through time $T$. For each candidate
 transport the profiles by its common flow and set
 $$
@@ -1118,8 +1177,12 @@ A_{\rm min}\in\mathcal C_i,\quad
 \norm{A_{\rm min}-A_0}_{L^2(I_i)}
 =\min_{D\in\mathcal C_i}\norm{D-A_0}_{L^2(I_i)}.
 $$
-The Lipschitz and size bounds make $\mathcal C_i$ compact in the uniform norm. It is convex and contains zero.
-Hilbert projection gives unique continuous representatives and
+The Lipschitz and size bounds make $\mathcal C_i$ compact in the uniform norm. It is convex
+and contains zero. The minimum is attained, and strict convexity of squared distance gives
+uniqueness since continuous paths agreeing almost everywhere coincide. Differentiation along
+the segment from $A_{\rm min}$ to $D\in\mathcal C_i$ gives
+$\langle A_0-A_{\rm min},D-A_{\rm min}\rangle_{L^2}\le0$.
+Use this twice, taking each minimizer as the comparison path for the other. Addition gives
 $$
 \norm{A_{\rm min}-\widetilde A_{\rm min}}_{L^2(I_i)}
 \le\norm{A_0-\widetilde A_0}_{L^2(I_i)}.
@@ -1228,10 +1291,41 @@ matrices on this image, then \eqref{prediction} and \eqref{project}. Lemma~\ref{
 the next step for every projected error. No continuity of $W$ in the candidate is required. By \eqref{amps}
 and the derivative bounds chosen before the histories, $\mathcal T:\mathcal X\to\mathcal X,\quad
 x\mapsto(\widetilde a_j(x),\widetilde q_j^0(x))_{j\ge2}$ is coordinatewise continuous, hence continuous in the
-product topology. This product is nonempty, compact and convex in a locally convex space. Schauder--Tychonoff
-gives $x_*=\mathcal T(x_*)$.
+product topology. This product is nonempty, compact and convex in a locally convex space.
 
-\subsubsection{Scale comparisons at the fixed point}
+The Schauder--Tychonoff argument here reduces to a finite simplex. For differences of candidates let
+$$
+p_n(x-x')=\max_{2\le j\le n+1}
+\left(|a_j-a'_j|+\max_{0\le i\le n}\norm{D^i(q_j^0-(q'_j)^0)}_\infty\right)
+\quad(n\ge1).
+$$
+Choose a finite $1/n$-net $(x_i)_{i=1}^r$ for $p_n$,
+using open balls. Normalize $(1/n-p_n(y-x_i))_+$ by the sum over $i$ to obtain continuous
+weights $\lambda_i(y)$ summing to one. By the finite-dimensional Brouwer fixed point theorem
+the continuous self-map of the closed probability simplex
+$$
+(t_i)_{i=1}^r\longmapsto
+\left(\lambda_i\left(\mathcal T\left(\sum_{h=1}^r t_h x_h\right)\right)\right)_{i=1}^r
+$$
+has a fixed point $t$. The point $y_n=\sum_i t_i x_i$ belongs to $\mathcal X$ and satisfies
+$p_n(y_n-\mathcal T(y_n))\le1/n$ by convexity of the seminorm. Along a convergent
+subsequence $y_n\to x_*$, continuity gives $p_m(x_*-\mathcal T(x_*))=0$ for every fixed $m$
+since $p_m\le p_n$ for $n\ge m$. Hence $x_*=\mathcal T(x_*)$.
+
+To see the simplex assertion directly, write $S$ for the displayed map. On each barycentric
+subdivision, unless a vertex $t$ is fixed, label it by an index $i$ with $t_i>S_i(t)$.
+Such an index exists since both coordinate sums equal one, and $t_i>0$.
+The number of simplices with all labels is odd. Indeed this holds for a point.
+In dimension $r-1$ count incidences of top simplices with facets carrying labels
+$1,\ldots,r-1$. Interior facets contribute twice, and the boundary contribution is odd by
+induction on the face $t_r=0$, the only possible boundary face. Each top simplex contributes
+zero or two unless it has all $r$ labels, in which case it contributes once.
+Repeated barycentric subdivision shrinks the mesh by a factor at most $(r-1)/r$ each time,
+by comparing barycenters of nested faces. Take a subsequence of fully labeled simplices
+whose vertices converge to one point $t$. Then $t_i\ge S_i(t)$ for every $i$ by continuity,
+so equality holds throughout.
+
+\noindent\emph{Scale comparisons at the fixed point.}
 We now have $a_j/\delta_j=\nu_j$ for $j\ge2$. In particular $a_i/r_i\le C_\gamma H_i$ for every $i$. We will
 use the following bounds.
 \begin{equation}\label{tiny}
@@ -1354,9 +1448,9 @@ $$
 \norm{\Theta^0}_1+\norm{\Theta^0}_\infty\le
 (1+\pi\sigma^2)\sum_{i>1}a_i\la\sigma .
 $$
-Proposition~\ref{baseclaim} now gives \eqref{ind} at $j=1$.
+Proposition~\ref{prop:first-localization} now gives \eqref{ind} at $j=1$.
 
-\subsubsection{The older scalar}
+\noindent\emph{The older scalar.}
 Assume \eqref{ind} for $i<j$ with $j\ge2$. Suppress $j$ as in Subsection~\ref{inputs}. Write
 $$
 P=P_{j-1},\quad q=q_j,\quad a=a_j,\quad
@@ -1380,7 +1474,7 @@ v|_{\{|Y|\ge\gamma\}}=0,\quad q|_{\{|Y|\ge3\}}=0 .
 $$
 Here we used the older plateaus, the decreasing supports and \eqref{match}.
 
-Set $V_{\rm old}=\U(P\psi)$. On $|z|\le r_*/4$ we claim for $n\ge2$
+Set $V_{\rm old}=\U(P\psi)$. On $|z|\le r_*/4$ we obtain, for $n\ge2$,
 \begin{equation}\label{taylor}
 \delta^{n-1}|D^n V_{\rm old}(z)|
 \le C^{n+1}n! Q^{100}(\delta/r_*)^{n-1}.
@@ -1453,7 +1547,7 @@ $$
 Now $\mu_{j-1}\delta^{-3}=o(1)$ by \eqref{oldmass} and \eqref{tiny}. The constants exponential in $n$ are
 absorbed into a single choice of $C_G$.
 
-\subsubsection{Mass entering the larger rectangle}
+\noindent\emph{Mass entering the larger rectangle.}
 Set $P_{\rm in}=P\ind_{\Omega_{D_*}}$. We prove
 \begin{equation}\label{inner}
 \sup_t\norm{P_{\rm in}}_1\le e^{-M^2}.
@@ -1507,7 +1601,8 @@ CTpH/D_*&\la Q^{20004}D^{-100}=o(1).
 \end{aligned}
 $$
 One threshold in $L_1$ thus suffices. Raising to $p/2$ gives $e^{-2p}\le e^{-M^2}$.
-\subsubsection{The far velocity of the current strip}
+
+\noindent\emph{The far velocity of the current strip.}
 On $|X|+|Y|\le D_*^{3/4}$, separation and \eqref{linear} imply $|\U(P-P_{\rm in})-Bz|\le \delta
 D_*^{-2}+C\delta^{-2}e^{-\sqrt M}$. Let $\Phi_{s,t}(z)$ be the position at $s$ of the trajectory ending at $z$
 at a fixed time $t$. By Minkowski and area preservation,
@@ -1603,7 +1698,7 @@ $$
 To compare $q,W$ to accuracy better than $\ve$, we combine an exponential weight with a vertical test,
 replacing the nested comparisons in \cite[Lemma 4.3]{S}.
 
-\subsubsection{Comparison with two moving weights}
+\noindent\emph{Comparison with two moving weights.}
 We give a single energy argument for the two conclusions needed from the comparison. As in
 Subsection~\ref{restoration}, use product cutoffs made from $|X|/B_*$ and $|Y|$, now on the scale $D$. Take
 smooth cutoffs $\chi_0,\eta_0$ with values in $[0,1]$, nonincreasing in both arguments, such that
@@ -1686,7 +1781,7 @@ $\int_{\Omega_{2D}}h\beta_* v^2\le m+\xi|\Omega_{2D}|$.
 
 \paragraph{The energy inequalities.}
 Both initial integrals are $O(\xi)$, by \eqref{match} and the initial support $|Y|\le\gamma$ of the later
-tail. We claim that almost everywhere
+tail. We show that almost everywhere
 \begin{align}
 E'&\le C Q^{600}(E+\ve^2 m+\xi),\label{pair1}\\
 m'&\le C_\gamma Q^{600}
@@ -1704,8 +1799,14 @@ m'&=\int(\mathcal D\alpha)\beta_*v\,dz
 (u-u^\sharp)\cdot\nabla_z\beta_*\right)\,dz .
 \end{aligned}
 $$
-Integration by parts uses the divergence-free true velocity. Compact test support and matching traces at the
-two joins give absolutely continuous energies on $[0,T]$. Take $p=\lceil M^2\rceil$.
+Integration by parts uses the divergence-free true velocity. For each fixed layer the union
+of the test supports lies in a bounded set, $\inf_t\delta(t)>0$, and in the moving frame
+the support stays in a compact subsquare of the domain of $W$. On each closed time piece
+the time derivatives of the integrands are bounded in modulus by
+$C_j(1+f_2(t))$ there, with $C_j$ allowed to depend on the fixed smooth solution.
+The traces of $W$ agree at both joins. Integration on the pieces therefore gives absolutely
+continuous energies on $[0,T]$ without a boundary term at either join.
+Take $p=\lceil M^2\rceil$.
 
 First treat the derivative of $\alpha$ in either integral, writing $x=E$ or $m$ and $G=|q-W|^2$ or $\beta_*
 v$. On $\Omega_{2D}$ one has $0\le G\le1$. The positive contribution is bounded by
@@ -1764,7 +1865,8 @@ where $U(0)\le C\xi$, $M\ve=o(1)$ and $TQ^{600}=o(M)$. Since $\alpha=1$ on $\Ome
 \begin{equation}\label{matched}
 \int_{\Omega_D}|q-W|^2\dd z\le e^{-M/8}.
 \end{equation}
-\subsubsection{Restoring the matrices}
+
+\noindent\emph{Restoring the matrices.}
 Since $B_{r_j}\subset\Omega_D\subset\Omega_{D_*}$ and $W=1$ on $B_{r_j}$, the identity $P_j=P+a(q-1)$ and
 \eqref{inner}--\eqref{matched} give $\mu_j\le e^{-M^2}+Ca\sup_t r_j(t)e^{-M/16}\le e^{-M/30}$. Set
 $\Delta\psi=\psi_j-\psi_{j-1}$. The older source costs
@@ -1802,7 +1904,7 @@ $$
 Lemma~\ref{derivative} and \eqref{stretch} supply the Lipschitz bound in \eqref{errors} using only earlier
 masses. Thus $\M_j=\ma_j$ by \eqref{project}, completing \eqref{ind}.
 
-\subsubsection{End of the proof}
+\noindent\emph{End of the proof.}
 At this single fixed point $|\ma_j(T)|\ge c H_j\to\infty$ by \eqref{stretch}. On the other hand the derivative
 estimates of Subsection~\ref{choice} give $C_*'=\sup_j\norm{P_j(0)}_{C^2}<\infty$ for the fixed $L_1,\sigma$.
 Write $\Psi$ for the inverse flow at $T$. Its first two derivatives are bounded. Since
@@ -1964,7 +2066,7 @@ $$
 Y_*(V)\le CK(R^{-1})^{1/3}(R^{-4})^{2/3}=CKR^{-3},\quad
 Y_*(U)\le C\left(Y_*(G)+KR^{-3}\right).
 $$
-To control the transport equation for $G$, we claim
+To control the transport equation for $G$, we prove
 \begin{equation}\label{eq:critcomm}
 \sum_k2^{2k}\|[\Delta_k,U\cdot\nabla]G\|_2\le C Y_*(U)Y_*(G) .
 \end{equation}
@@ -2205,7 +2307,8 @@ $$
 $$
 We used the squared dual kernel estimate for the first term and \eqref{eq:criticalY} for the second.
 
-Use the rectangle and cutoff of Proposition~\ref{baseclaim}. Since $A=CQ_1^{101}<R_{\rm cut}$, $G=0$ and
+Use the rectangle and cutoff of Proposition~\ref{prop:first-localization}.
+Since $A=CQ_1^{101}<R_{\rm cut}$, $G=0$ and
 $W_1=1$ there, and initially $q_1=1$. Thus
 $$
 \int_{\mathcal B(t)}(1-q_1)\dd z
@@ -2283,14 +2386,17 @@ $$
 The common exterior velocity cancels as in \eqref{diff}. Equations \eqref{pair1}--\eqref{pair2} give
 \eqref{matched}, and changing the observation cutoff adds no exterior error. This completes \eqref{ind}.
 
-Finally, the functions $P_j(T)$ have a common $C^2$ bound at this fixed point, since $G(T)$ is a single fixed
-function with bounded derivatives. They vanish at zero and are even. As in Subsection~\ref{last},
+Finally write $P_j^c=P_j-G$. At this fixed point the central sums $P_j^c(T)$
+have a common $C^2$ bound by the inverse flow estimate in Subsection~\ref{last}.
+They vanish at zero and are even. Moreover $G\psi_j=G$, so the exterior contribution
+to $\ma_j$ is exactly $\der\U G(t,0)$, bounded by $C\epsilon$ by \eqref{eq:criticalY}.
+Thus
 $$
-cH_j\le|\ma_j(T)|\le C_T
+cH_j\le|\ma_j(T)|\le C\epsilon+C_T
 \left(\int_{|z|\le1}|z|^{-1}\dd z+\int_{|z|>1}|z|^{-3}\dd z\right)
 $$
-contradicts $H_j\to\infty$. Hence some modified candidate has $T_*\le T$. The additional bounds use only
-$\epsilon$ and absolute constants, independently of the constant at infinity.
+contradicts $H_j\to\infty$. Here $C_T$ may depend on the single smooth flow but is independent
+of $j$. Hence some modified candidate has $T_*\le T$.
 \subsection{Prescribing the background}\label{sec:prescribe}
 
 We prove Theorem~\ref{thm:insertion} for a real even Schwartz function $b$. Use the constants in
@@ -2334,7 +2440,7 @@ d=\Theta_c^0-\chi_R b_{\lambda,N}.
 \end{equation}
 The constraints $N\ge N_0$ and $0<\lambda\le\lambda_0$ will be independent.
 
-\subsubsection{Common estimates and compact support}
+\noindent\emph{Common estimates and compact support.}
 Dilation and invariance under addition of constants give $Y_*(b_{\lambda,N})\le C Y_*(b)/N$. Since $b$ is
 even, $\nabla b(0)=0$. For $|u|\le6$ Taylor's theorem gives $|b(\lambda Ru)-b(0)|+\lambda R|\nabla b(\lambda
 Ru)| \le C_b(\lambda R)^2$. Set $B(u)=\chi(u)b_{\lambda,N}(Ru)$. Since $(\lambda R)^i\le(\lambda R)^2$ for
@@ -2382,7 +2488,7 @@ $$
 Both the convex combination and the central scalar are nonnegative if $b\ge0$. This requires no upper bound on
 the product $N\lambda$.
 
-\subsubsection{Compact perturbations with exact moments}
+\noindent\emph{Compact perturbations with exact moments.}
 Fix an integer $k\ge0$ and set $\mathcal I_k=\{\alpha\in\mathbb N_0^2:|\alpha|\le k,\ |\alpha|\text{ even}\}$.
 Choose a smooth nonnegative radial $\phi$ supported in $7<|u|<8$, positive on a nonempty open set. Define the
 matrix
@@ -2431,7 +2537,7 @@ If $b\ge0$ and $b(0)>0$, a further decrease of $\lambda_0$ ensures on the correc
 z)=b(\lambda z)+Ae(z) \ge b(0)/2-A\norm e_\infty$. Thus the corrected datum remains nonnegative if $A\norm
 e_\infty\le b(0)/2$. Only nonnegativity requires this extra condition.
 
-\subsubsection{Agreement on a growing frequency ball}
+\noindent\emph{Agreement on a growing frequency ball.}
 For the third prescription take a smooth real radial multiplier $m$ equal to one on the unit ball and zero
 outside $B_2$. Let $P$ have symbol $m(\xi/\rho)$, where $\rho=c/R$ and $c>0$ will be fixed independently of
 the insertion scale. If $p_1$ is the inverse Fourier transform of $m$, then the kernel $p_\rho$ of $P$
@@ -2526,7 +2632,7 @@ take $c_b=c/R$. This proves
 Theorem~\ref{thm:insertion}. \qed
 \subsection{Approximation and growth below the critical norm}\label{sec:weights}
 
-\subsubsection{Weighted Sobolev approximation}
+\noindent\emph{Weighted Sobolev approximation.}
 Let $w:[0,\infty)\to(0,1]$ be nonincreasing with $w(r)\to0$. Define $X_w$ as the completion of Schwartz
 functions in the norm
 $$
@@ -2715,6 +2821,12 @@ chooses a positive threshold for $\tau$, then for each allowed $\tau$ chooses on
 accuracy order and one lower bound on $L_1$ for both the initial and recursive cases. \S\ref{stretchpart} uses
 the full additional Lipschitz hypothesis for the latter, as in \texttt{matLipOn\_next} in lines 1942--1951.
 
+The recursive hypothesis of \texttt{stretch} at lines 2005--2007 concerns the full matrix
+$B$, in physical time, on $I_{j-1}$. In contrast, \texttt{OldHyp.b0\_lip} concerns only
+the scalar obtained from the predicted matrix in the frame of the full flow. We obtain
+the former by adding the bounds for $\mh_{j-1}$ and $E_{j-1}$, and the latter directly
+from \texttt{StretchConclusion.next}. The two bounds have distinct powers of $\ell$.
+
 For the later waves the local theorem fixes a single function $\lambda_f(L)$ between the positive wave bounds.
 Take $\tau$, $K=(c,C)$ and $n_0$ as in Lemma~\ref{growth}, and choose the constants in \eqref{amps} and
 \eqref{fields} before increasing $L_1$. Here $K$ denotes the pair of old constants, independently of the mass
@@ -2748,8 +2860,11 @@ $$
 &\le 2^n\max_{|\alpha|=n}|\partial^\alpha V|.
 \end{aligned}
 $$
-We absorb this factor and the fixed output norm conversion into the Gevrey base before choosing $L_1$. The two
-\texttt{GevreyField} bounds are then \eqref{fields} with sizes $D^{-9/10},e^{-c_1L}$ and lengths $d,1$.
+Explicitly, keep $C_G$ for the componentwise bounds in \eqref{fields} and take
+$C_V=4\max(1,C_G)$ in the multilinear bounds supplied to the strip theorem. Indeed
+$\sqrt2\,2^n C_G^{n+1}\le C_V^{n+1}$ for every $n\ge0$. Both bases are fixed before $L_1$.
+The sizes $D^{-9/10},e^{-c_1L}$ and the lengths $d,1$ in the two \texttt{GevreyField}
+bounds are unchanged.
 
 For derivatives extended continuously to the boundary of the square, the segment identity
 $D^iV(x+h)-D^iV(x)=\int_0^1D^{i+1}V(x+th)[h]\dd t$ extends by continuity from the interior. This gives unique
@@ -2780,8 +2895,12 @@ in the history.
 
 For an output $o$ the function $o.W$ is measurable and takes values in $[0,1]$ at each time. On the open
 square of radius $R_b/10$ it is continuous in space and time, even in space, has the stated plateau and
-vanishing properties and is $C^1$ on each of the three closed time pieces in the relative sense. On compact
-subsquares these derivatives are bounded, which suffices for the tests.
+vanishing properties and is $C^1$ on each of the three closed time pieces in the relative sense.
+The field \texttt{pieces} gives $0<t_0<t_e<T$ with
+$t_0\in I_{j-1}$, $\lambda_f(L)R^2/g(t_0)^2=Q^{3000}$ and $s(t_e)=-S$.
+The residual estimate is used only in the interiors of $[0,t_0]$, $[t_0,t_e]$ and
+$[t_e,T]$. On compact subsquares the first derivatives are bounded on each piece,
+which suffices for the tests.
 
 To obtain bounded derivatives throughout the open square, take a smooth even cutoff $\zeta$ equal to one on
 the square of radius $R_b/20$ and supported in the square of radius $R_b/12$. Choose an even smooth profile
@@ -2845,8 +2964,8 @@ matching used in the paper.
 \paragraph{Scope of the external results.}
 The two strip theorems and the finite-dimensional stretching theorem are external inputs at the revision
 specified above. Their statements determine the hypotheses and the order of choices used here. The estimates
-on the plane, including the comparison with an evolving exterior scalar, are proved in this article. We make
-no claim of a machine-checked proof of either planar theorem.
+on the plane, including the comparison with an evolving exterior scalar, are proved in this article. Neither
+planar theorem has been formally verified here.
 
 \noindent\textbf{AI disclosure.} The author used ChatGPT and Codex to explore proof strategies and assist
 in drafting and checking parts of the mathematical arguments. After reviewing and verifying the arguments
